@@ -1,0 +1,17 @@
+{
+  "name": "@inx/brand",
+  "version": "0.1.0",
+  "private": true,
+  "description": "INX logo geometry and brand constants shared by apps/web and (later) apps/games.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./assets/*": "./assets/*"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "devDependencies": {
+    "typescript": "^5"
+  }
+}

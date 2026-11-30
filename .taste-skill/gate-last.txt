@@ -1,0 +1,102 @@
+gate: rounds used up; 31 FAIL open (page unchanged since the last run)
+  FAIL no-visual        section#services "12 practices. Each one starts from the a"  [1440, 390]
+       no picture, effect or mock in this section; a feature section needs a visual
+       fix: give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits
+  FAIL no-visual        section#engagement "4 engagement models"  [1440, 390]
+       no picture, effect or mock in this section; a feature section needs a visual
+       fix: give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits
+  FAIL no-visual        section#commitments "5 commitments in every contract"  [1440, 390]
+       no picture, effect or mock in this section; a feature section needs a visual
+       fix: give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits
+  FAIL card-layout      section#industries > div.wrap > div.group > div.grid "SaaS Multi-tenant platforms, billing  [1440]
+       4 of 4 cards drawn one way (one panel, ground, placement and fragment): copies of one card
+       fix: a card layout at most twice on a page: build the other sections another way
+  FAIL card-layout      section#industries > div.wrap > div.grid "Healthcare Technology Clinical and admin"  [1440]
+       4 of 4 cards drawn one way (one panel, ground, placement and fragment): copies of one card
+       fix: a card layout at most twice on a page: build the other sections another way
+  FAIL ui-centre        div.panel > div.stage > div.at-rise.fit > div.ui.ui-panel "p95 API response time 240 ms fr  [1440]
+       a fragment meant for the middle sits off the middle of its panel: 74px of ground at the left, 32px at the right
+       fix: centre the fragment (equal side gaps), or anchor it at a corner and cut it by the panel's edge
+  FAIL button-styles    footer#contact > div.wrap > div.closing__cta.close--type > a.btn.btn--primary "Start a pro  [1440]
+       one button style (pill, fill #d0106f) with labels in 2 sizes: 16, 32px ("Start a project", "Start a project")
+       fix: one primary and one secondary button: one shape, one height per size, one label size
+  FAIL same-action      header.nav > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary "Start a project"  [1440]
+       "Start a project" appears 3 times in different looks: 43px and 44px tall, labels at 15px and 32px
+       fix: draw one action the same way everywhere (only the nav copy may be one size smaller)
+  FAIL heading-scale    h2#lbf-h "Make t Perform."  [1440]
+       an h2 at 137px, as large as the h1 (62.7px) or larger
+       fix: size headings by level: the h1 largest, one size per level, each level below the one above
+  FAIL heading-scale    div.group > div.grid > a.tile.tile--portrait:nth-of-type(1) > h3 "SaaS"  [1440, 390]
+       h3 headings in 2 sizes, 18px ("Compliance SaaS platform") to 28px (x1.56)
+       fix: size headings by level: the h1 largest, one size per level, each level below the one above
+  FAIL section-gaps     section#technologies / section#commitments  [1440, 390]
+       1107px between these sections (never on one screen), +157% against the median 430px
+       fix: use one gap between sections (all within 25% of each other)
+  FAIL photo-upscale    div.grid > a.tile.tile--portrait:nth-of-type(1) > div.tile__media > img "img: Server racks  [1440]
+       photo-f120800147-500.webp: 360x239 shown at 302x378, blown up 1.58x
+       fix: use a source at least as wide as the picture is shown (twice that for sharp screens)
+  FAIL photo-upscale    div.grid > a.tile.tile--portrait:nth-of-type(2) > div.tile__media > img "img: Container cr  [1440]
+       photo-f202328617-500.webp: 360x212 shown at 302x378, blown up 1.78x
+       fix: use a source at least as wide as the picture is shown (twice that for sharp screens)
+  FAIL photo-upscale    div.grid > a.tile.tile--portrait:nth-of-type(3) > div.tile__media > img "img: A grocery st  [1440]
+       photo-f180612733-500.webp: 360x202 shown at 302x378, blown up 1.87x
+       fix: use a source at least as wide as the picture is shown (twice that for sharp screens)
+  FAIL photo-upscale    div.grid > a.tile.tile--portrait:nth-of-type(4) > div.tile__media > img "img: An open rest  [1440]
+       photo-f116065686-500.webp: 360x270 shown at 302x378, blown up 1.40x
+       fix: use a source at least as wide as the picture is shown (twice that for sharp screens)
+  FAIL empty-area       section#technologies "Technologies and platforms we deliver"  [1440]
+       54% of the section is empty: 880px under its last (li:nth-of-type(4)), in its 1620px of rows (WARN over 35%, FAIL over 50%)
+       fix: fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)
+  FAIL no-visual        main#top > section.sc "Make It Perform."  [390]
+       no picture, effect or mock in this section; a feature section needs a visual
+       fix: give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits
+  FAIL card-layout      section#industries > div.wrap > div.group > div.grid "SaaS"  [390]
+       4 of 4 cards drawn one way (one panel, ground, placement and fragment): copies of one card
+       fix: a card layout at most twice on a page: build the other sections another way
+  FAIL card-layout      section#industries > div.wrap > div.grid "Healthcare Technology"  [390]
+       4 of 4 cards drawn one way (one panel, ground, placement and fragment): copies of one card
+       fix: a card layout at most twice on a page: build the other sections another way
+  FAIL dark-ground      section#architecture-sprint > div.wrap > div.grid.grid--top > div.frame.frame--fill  [390]
+       the ground behind the UI is only 1.0:1 lighter than its card (0.1% against 0.0% luminance; needs 3:1)
+       fix: light the ground behind the UI (a daylight data-fx-palette): at least 3:1 against the card
+  FAIL heading-scale    h2#lbf-h "Make It Perform."  [390]
+       an h2 at 74.1px, as large as the h1 (39.2px) or larger
+       fix: size headings by level: the h1 largest, one size per level, each level below the one above
+  FAIL section-gaps     main#top > section.hero.hero--collage / main#top > section.sc  [390]
+       111px between these sections, -62% against the median 290px
+       fix: use one gap between sections (all within 25% of each other)
+  FAIL section-gaps     section#architecture-sprint / section#services  [390]
+       143px between these sections, -65% against the median 412px of gaps at a change of ground
+       fix: use one gap between sections (all within 25% of each other)
+  FAIL collide          div.grid.grid--top > ul.rows.span-6 > li:nth-of-type(5) > span.rows__name "Post-deployment  [320]
+       the words "Post-deployment warranty" lie over "Tell us what you’re building" of another section: two lines in one place (they run out of their own section, which is shorter than what it holds)
+       fix: on a phone nothing lies on anything else: let the section grow with its content (min-height for its screens, never a fixed height; --hm: 2 when it needs two) or cut what it holds; keep pictures and cards off the buttons;
+  FAIL collide          div.grid.grid--top > ul.rows.span-6 > li:nth-of-type(5) > p "Defects found after go-live a  [320]
+       the words "Defects found after go-live are " lie over "We reply within one business day" of another section: two lines in one place (they run out of their own section, which is shorter than what it holds)
+       fix: on a phone nothing lies on anything else: let the section grow with its content (min-height for its screens, never a fixed height; --hm: 2 when it needs two) or cut what it holds; keep pictures and cards off the buttons;
+  FAIL bleed-one-side   #technologies ul.mo-mq__track "ReactNext.jsAngularVueTypeScript"  [1440]
+       runs from x 80 out to the right viewport edge; the left side stays at 80
+       fix: bleed the visual to both edges or keep it on the .wrap lines
+  FAIL bleed-one-side   #technologies ul.mo-mq__track.mo-mq__clone "ReactNext.jsAngularVueTypeScript"  [1440]
+       runs from x 6573.4 out to the right viewport edge; the left side stays at 80
+       fix: bleed the visual to both edges or keep it on the .wrap lines
+  FAIL sparse           #technologies section.section "Technologies and platforms we de"  [1440]
+       its content fills 39% of its screen; merge it or give it its visual (0.55 is the aim)
+       fix: fill the section or make it a screen shorter
+  FAIL sparse           #commitments section.section "5 commitments in every contractE"  [1440]
+       its content fills 46% of its screen; merge it or give it its visual (0.55 is the aim)
+       fix: fill the section or make it a screen shorter
+  FAIL hero-fold        section.hero.hero--collage section.hero.hero--collage "Software and AI engineering, arc"  [390]
+       ends at y 855, past the fold (844): 1.01 screens tall
+       fix: the hero fills the first screen alone, its button inside it
+  FAIL hero-maxchars    section.hero.hero--collage section.hero.hero--collage "Software and AI engineering, arc"  [390]
+       with a 47-character h1 (heroes.json maxChars): ends at y 855, past the fold (844): 1.01 screens tall
+       fix: shorten the h1 or give the hero room for the longest headline
+  WAIVED no-visual main#top > section.sc "Make t Perform.": The big scene (letter-bar-floods-the-ground) is the page's one effect: by design it holds one statement and no picture (its index entry: 'no pictures').
+  WAIVED copy-headings h2#lbf-h "Make t Perform.": The scene statement is the client's tagline 'Make It Perform.' (BRIEF.md section 5, D25): the page's one brand line; the h1 names the category.
+  WAIVED empty-area main#top > section.sc "Make t Perform.": The big scene centres one display statement on an empty ground at rest; the space is the scene's stage before the stem floods it.
+  WAIVED container-edges main#top > section.sc "Make It Perform.Architecture first, then": The big scene's statement is centred on the screen so its pivot letter sits on the centre line, as the scene requires; it is not a wrap-aligned block.
+  WAIVED row-lines section#technologies > div.wrap > div.mo-mq > div.mo-mq__rail "ReactNext.jsAngul: The marquee-row is a dealt moment that scrolls a row of tool names past the screen edge by design; it pauses under the pointer and has a pause button.
+  52 WARN (not blocking), first: overlap-text div.at-rise.fit > div.ui.ui-doc > aside.; overlap-text section#technologies > div.wrap > div.mo; cut-text div.ui-win__main > ul.ui-win__rows > li.; scroll-reveal section#how-we-work "The 5 phases of eve; pinned main#top > section.sc > div.sc__stage "M
+Stop fixing: put these open FAILs and the waivers in your report, then finish.
+GATE: OPEN 31 (rounds used up)

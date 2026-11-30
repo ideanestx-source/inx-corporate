@@ -1,0 +1,1776 @@
+{
+ "start": "2026-11-27T07:37:29.565Z",
+ "round": 3,
+ "idle": 0,
+ "errors": 0,
+ "status": "open",
+ "history": [
+  {
+   "at": "2026-11-27T08:28:18.297Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 10,
+   "round": 1,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-11-27T09:52:44.710Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 36,
+   "round": 2,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-11-27T09:53:22.583Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 36,
+   "round": 2,
+   "reused": true,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-11-27T12:04:11.588Z",
+   "mode": "manual",
+   "status": "open",
+   "fails": 31,
+   "round": 3,
+   "reused": true,
+   "stopHookActive": false
+  }
+ ],
+ "max": 3,
+ "marker": {
+  "page": null,
+  "dir": "D:\\INX website Revamp",
+  "kind": "software",
+  "start": "2026-11-27T07:37:29.565Z",
+  "by": "start.mjs",
+  "url": "http://localhost:3100/",
+  "category": "software and AI engineering services",
+  "primary": "Start a project"
+ },
+ "manual": true,
+ "roundKey": "5d2e430e886875ea:119d897f",
+ "roundFree": false,
+ "idleFree": false,
+ "blockKey": null,
+ "fp": "5d2e430e886875ea",
+ "page": "http://localhost:3100/",
+ "found": {
+  "fails": [
+   {
+    "check": "no-visual",
+    "where": "main#top > section.sc \"Make t Perform.\"",
+    "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "no-visual"
+    ],
+    "wheres": [
+     "main#top > section.sc \"Make t Perform.\""
+    ]
+   },
+   {
+    "check": "no-visual",
+    "where": "section#services \"12 practices. Each one starts from the a\"",
+    "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "no-visual"
+    ],
+    "wheres": [
+     "section#services \"12 practices. Each one starts from the a\""
+    ]
+   },
+   {
+    "check": "no-visual",
+    "where": "section#engagement \"4 engagement models\"",
+    "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "no-visual"
+    ],
+    "wheres": [
+     "section#engagement \"4 engagement models\""
+    ]
+   },
+   {
+    "check": "no-visual",
+    "where": "section#commitments \"5 commitments in every contract\"",
+    "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "no-visual"
+    ],
+    "wheres": [
+     "section#commitments \"5 commitments in every contract\""
+    ]
+   },
+   {
+    "check": "card-layout",
+    "where": "section#industries > div.wrap > div.group > div.grid \"SaaS Multi-tenant platforms, billing and\"",
+    "msg": "4 of 4 cards drawn one way (one panel, ground, placement and fragment): copies of one card",
+    "fix": "a card layout at most twice on a page: build the other sections another way",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "card-layout"
+    ],
+    "wheres": [
+     "section#industries > div.wrap > div.group > div.grid \"SaaS Multi-tenant platforms, billing and\""
+    ]
+   },
+   {
+    "check": "card-layout",
+    "where": "section#industries > div.wrap > div.grid \"Healthcare Technology Clinical and admin\"",
+    "msg": "4 of 4 cards drawn one way (one panel, ground, placement and fragment): copies of one card",
+    "fix": "a card layout at most twice on a page: build the other sections another way",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "card-layout"
+    ],
+    "wheres": [
+     "section#industries > div.wrap > div.grid \"Healthcare Technology Clinical and admin\""
+    ]
+   },
+   {
+    "check": "ui-centre",
+    "where": "div.panel > div.stage > div.at-rise.fit > div.ui.ui-panel \"p95 API response time 240 ms from 1.8 s \"",
+    "msg": "a fragment meant for the middle sits off the middle of its panel: 74px of ground at the left, 32px at the right",
+    "fix": "centre the fragment (equal side gaps), or anchor it at a corner and cut it by the panel's edge",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "ui-centre"
+    ],
+    "wheres": [
+     "div.panel > div.stage > div.at-rise.fit > div.ui.ui-panel \"p95 API response time 240 ms from 1.8 s \""
+    ]
+   },
+   {
+    "check": "button-styles",
+    "where": "footer#contact > div.wrap > div.closing__cta.close--type > a.btn.btn--primary \"Start a project\"",
+    "msg": "one button style (pill, fill #d0106f) with labels in 2 sizes: 16, 32px (\"Start a project\", \"Start a project\")",
+    "fix": "one primary and one secondary button: one shape, one height per size, one label size",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "button-styles"
+    ],
+    "wheres": [
+     "footer#contact > div.wrap > div.closing__cta.close--type > a.btn.btn--primary \"Start a project\""
+    ]
+   },
+   {
+    "check": "same-action",
+    "where": "header.nav > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"Start a project\"",
+    "msg": "\"Start a project\" appears 3 times in different looks: 43px and 44px tall, labels at 15px and 32px",
+    "fix": "draw one action the same way everywhere (only the nav copy may be one size smaller)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "same-action"
+    ],
+    "wheres": [
+     "header.nav > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"Start a project\""
+    ]
+   },
+   {
+    "check": "copy-headings",
+    "where": "h2#lbf-h \"Make t Perform.\"",
+    "msg": "\"Make t Perform.\" names no product, part, place or section (8 headings like it; at most one brand line per page) (and 7 more like it: \"SaaS\", \"Logistics\", \"Retail & eCommerce\", \"Hospitality\", ...)",
+    "fix": "name the thing in every heading: the product, a part, the place or a section noun",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "copy-headings"
+    ],
+    "wheres": [
+     "h2#lbf-h \"Make t Perform.\""
+    ]
+   },
+   {
+    "check": "heading-scale",
+    "where": "h2#lbf-h \"Make t Perform.\"",
+    "msg": "an h2 at 137px, as large as the h1 (62.7px) or larger",
+    "fix": "size headings by level: the h1 largest, one size per level, each level below the one above",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "heading-scale"
+    ],
+    "wheres": [
+     "h2#lbf-h \"Make t Perform.\""
+    ]
+   },
+   {
+    "check": "heading-scale",
+    "where": "div.group > div.grid > a.tile.tile--portrait:nth-of-type(1) > h3 \"SaaS\"",
+    "msg": "h3 headings in 2 sizes, 18px (\"Compliance SaaS platform\") to 28px (x1.56)",
+    "fix": "size headings by level: the h1 largest, one size per level, each level below the one above",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "heading-scale"
+    ],
+    "wheres": [
+     "div.group > div.grid > a.tile.tile--portrait:nth-of-type(1) > h3 \"SaaS\""
+    ]
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#technologies / section#commitments",
+    "msg": "1107px between these sections (never on one screen), +157% against the median 430px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-gaps"
+    ],
+    "wheres": [
+     "section#technologies / section#commitments"
+    ]
+   },
+   {
+    "check": "photo-upscale",
+    "where": "div.grid > a.tile.tile--portrait:nth-of-type(1) > div.tile__media > img \"img: Server racks in a data centre in Am\"",
+    "msg": "photo-f120800147-500.webp: 360x239 shown at 302x378, blown up 1.58x",
+    "fix": "use a source at least as wide as the picture is shown (twice that for sharp screens)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "photo-upscale"
+    ],
+    "wheres": [
+     "div.grid > a.tile.tile--portrait:nth-of-type(1) > div.tile__media > img \"img: Server racks in a data centre in Am\""
+    ]
+   },
+   {
+    "check": "photo-upscale",
+    "where": "div.grid > a.tile.tile--portrait:nth-of-type(2) > div.tile__media > img \"img: Container cranes over stacked conta\"",
+    "msg": "photo-f202328617-500.webp: 360x212 shown at 302x378, blown up 1.78x",
+    "fix": "use a source at least as wide as the picture is shown (twice that for sharp screens)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "photo-upscale"
+    ],
+    "wheres": [
+     "div.grid > a.tile.tile--portrait:nth-of-type(2) > div.tile__media > img \"img: Container cranes over stacked conta\""
+    ]
+   },
+   {
+    "check": "photo-upscale",
+    "where": "div.grid > a.tile.tile--portrait:nth-of-type(3) > div.tile__media > img \"img: A grocery store aisle with stocked \"",
+    "msg": "photo-f180612733-500.webp: 360x202 shown at 302x378, blown up 1.87x",
+    "fix": "use a source at least as wide as the picture is shown (twice that for sharp screens)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "photo-upscale"
+    ],
+    "wheres": [
+     "div.grid > a.tile.tile--portrait:nth-of-type(3) > div.tile__media > img \"img: A grocery store aisle with stocked \""
+    ]
+   },
+   {
+    "check": "photo-upscale",
+    "where": "div.grid > a.tile.tile--portrait:nth-of-type(4) > div.tile__media > img \"img: An open restaurant kitchen with a c\"",
+    "msg": "photo-f116065686-500.webp: 360x270 shown at 302x378, blown up 1.40x",
+    "fix": "use a source at least as wide as the picture is shown (twice that for sharp screens)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "photo-upscale"
+    ],
+    "wheres": [
+     "div.grid > a.tile.tile--portrait:nth-of-type(4) > div.tile__media > img \"img: An open restaurant kitchen with a c\""
+    ]
+   },
+   {
+    "check": "empty-area",
+    "where": "main#top > section.sc \"Make t Perform.\"",
+    "msg": "87% of the section is empty: 1232px above its first content, 336px under its last (h2#lbf-h), in its 1800px of rows (WARN over 35%, FAIL over 50%)",
+    "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "empty-area"
+    ],
+    "wheres": [
+     "main#top > section.sc \"Make t Perform.\""
+    ]
+   },
+   {
+    "check": "empty-area",
+    "where": "section#technologies \"Technologies and platforms we deliver\"",
+    "msg": "54% of the section is empty: 880px under its last (li:nth-of-type(4)), in its 1620px of rows (WARN over 35%, FAIL over 50%)",
+    "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "empty-area"
+    ],
+    "wheres": [
+     "section#technologies \"Technologies and platforms we deliver\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "main#top > section.sc \"Make It Perform.Architecture first, then\"",
+    "msg": "the content of section 2 runs 231px from the left and 231px from the right (read from its outermost blocks: no .wrap): the page's container starts at 80px; the margin is 64-120px at 1440px (one container, equal margins, 2px either way) (SR-6)",
+    "fix": "use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "main#top > section.sc \"Make It Perform.Architecture first, then\""
+    ]
+   },
+   {
+    "check": "row-lines",
+    "where": "section#technologies > div.wrap > div.mo-mq > div.mo-mq__rail \"ReactNext.jsAngularVueTypeScriptNode.jsP\"",
+    "msg": "a clipped carousel: 1 item cut at rest (SR-7)",
+    "fix": "show every item inside the container, or stack them: no sideways scroller, no half-cut carousel",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "row-lines"
+    ],
+    "wheres": [
+     "section#technologies > div.wrap > div.mo-mq > div.mo-mq__rail \"ReactNext.jsAngularVueTypeScriptNode.jsP\""
+    ]
+   },
+   {
+    "check": "no-visual",
+    "where": "main#top > section.sc \"Make It Perform.\"",
+    "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "no-visual"
+    ],
+    "wheres": [
+     "main#top > section.sc \"Make It Perform.\""
+    ]
+   },
+   {
+    "check": "card-layout",
+    "where": "section#industries > div.wrap > div.group > div.grid \"SaaS\"",
+    "msg": "4 of 4 cards drawn one way (one panel, ground, placement and fragment): copies of one card",
+    "fix": "a card layout at most twice on a page: build the other sections another way",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "card-layout"
+    ],
+    "wheres": [
+     "section#industries > div.wrap > div.group > div.grid \"SaaS\""
+    ]
+   },
+   {
+    "check": "card-layout",
+    "where": "section#industries > div.wrap > div.grid \"Healthcare Technology\"",
+    "msg": "4 of 4 cards drawn one way (one panel, ground, placement and fragment): copies of one card",
+    "fix": "a card layout at most twice on a page: build the other sections another way",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "card-layout"
+    ],
+    "wheres": [
+     "section#industries > div.wrap > div.grid \"Healthcare Technology\""
+    ]
+   },
+   {
+    "check": "dark-ground",
+    "where": "section#architecture-sprint > div.wrap > div.grid.grid--top > div.frame.frame--fill",
+    "msg": "the ground behind the UI is only 1.0:1 lighter than its card (0.1% against 0.0% luminance; needs 3:1)",
+    "fix": "light the ground behind the UI (a daylight data-fx-palette): at least 3:1 against the card",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "dark-ground"
+    ],
+    "wheres": [
+     "section#architecture-sprint > div.wrap > div.grid.grid--top > div.frame.frame--fill"
+    ]
+   },
+   {
+    "check": "heading-scale",
+    "where": "h2#lbf-h \"Make It Perform.\"",
+    "msg": "an h2 at 74.1px, as large as the h1 (39.2px) or larger",
+    "fix": "size headings by level: the h1 largest, one size per level, each level below the one above",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "heading-scale"
+    ],
+    "wheres": [
+     "h2#lbf-h \"Make It Perform.\""
+    ]
+   },
+   {
+    "check": "section-gaps",
+    "where": "main#top > section.hero.hero--collage / main#top > section.sc",
+    "msg": "111px between these sections, -62% against the median 290px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-gaps"
+    ],
+    "wheres": [
+     "main#top > section.hero.hero--collage / main#top > section.sc"
+    ]
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#architecture-sprint / section#services",
+    "msg": "143px between these sections, -65% against the median 412px of gaps at a change of ground",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-gaps"
+    ],
+    "wheres": [
+     "section#architecture-sprint / section#services"
+    ]
+   },
+   {
+    "check": "collide",
+    "where": "div.grid.grid--top > ul.rows.span-6 > li:nth-of-type(5) > span.rows__name \"Post-deployment warranty\"",
+    "msg": "the words \"Post-deployment warranty\" lie over \"Tell us what you’re building\" of another section: two lines in one place (they run out of their own section, which is shorter than what it holds)",
+    "fix": "on a phone nothing lies on anything else: let the section grow with its content (min-height for its screens, never a fixed height; --hm: 2 when it needs two) or cut what it holds; keep pictures and cards off the buttons; pad the page under a fixed bar by the bar's height (top: the first section; end: the footer)",
+    "widths": [
+     320
+    ],
+    "from": "consistency",
+    "ids": [
+     "collide"
+    ],
+    "wheres": [
+     "div.grid.grid--top > ul.rows.span-6 > li:nth-of-type(5) > span.rows__name \"Post-deployment warranty\""
+    ]
+   },
+   {
+    "check": "collide",
+    "where": "div.grid.grid--top > ul.rows.span-6 > li:nth-of-type(5) > p \"Defects found after go-live are fixed un\"",
+    "msg": "the words \"Defects found after go-live are \" lie over \"We reply within one business day\" of another section: two lines in one place (they run out of their own section, which is shorter than what it holds)",
+    "fix": "on a phone nothing lies on anything else: let the section grow with its content (min-height for its screens, never a fixed height; --hm: 2 when it needs two) or cut what it holds; keep pictures and cards off the buttons; pad the page under a fixed bar by the bar's height (top: the first section; end: the footer)",
+    "widths": [
+     320
+    ],
+    "from": "consistency",
+    "ids": [
+     "collide"
+    ],
+    "wheres": [
+     "div.grid.grid--top > ul.rows.span-6 > li:nth-of-type(5) > p \"Defects found after go-live are fixed un\""
+    ]
+   },
+   {
+    "check": "bleed-one-side",
+    "where": "#technologies ul.mo-mq__track \"ReactNext.jsAngularVueTypeScript\"",
+    "msg": "runs from x 80 out to the right viewport edge; the left side stays at 80",
+    "fix": "bleed the visual to both edges or keep it on the .wrap lines",
+    "widths": [
+     1440
+    ],
+    "from": "layout",
+    "ids": [
+     "bleed-one-side"
+    ],
+    "wheres": [
+     "#technologies ul.mo-mq__track \"ReactNext.jsAngularVueTypeScript\""
+    ]
+   },
+   {
+    "check": "bleed-one-side",
+    "where": "#technologies ul.mo-mq__track.mo-mq__clone \"ReactNext.jsAngularVueTypeScript\"",
+    "msg": "runs from x 6573.4 out to the right viewport edge; the left side stays at 80",
+    "fix": "bleed the visual to both edges or keep it on the .wrap lines",
+    "widths": [
+     1440
+    ],
+    "from": "layout",
+    "ids": [
+     "bleed-one-side"
+    ],
+    "wheres": [
+     "#technologies ul.mo-mq__track.mo-mq__clone \"ReactNext.jsAngularVueTypeScript\""
+    ]
+   },
+   {
+    "check": "sparse",
+    "where": "#technologies section.section \"Technologies and platforms we de\"",
+    "msg": "its content fills 39% of its screen; merge it or give it its visual (0.55 is the aim)",
+    "fix": "fill the section or make it a screen shorter",
+    "widths": [
+     1440
+    ],
+    "from": "layout",
+    "ids": [
+     "sparse"
+    ],
+    "wheres": [
+     "#technologies section.section \"Technologies and platforms we de\""
+    ]
+   },
+   {
+    "check": "sparse",
+    "where": "#commitments section.section \"5 commitments in every contractE\"",
+    "msg": "its content fills 46% of its screen; merge it or give it its visual (0.55 is the aim)",
+    "fix": "fill the section or make it a screen shorter",
+    "widths": [
+     1440
+    ],
+    "from": "layout",
+    "ids": [
+     "sparse"
+    ],
+    "wheres": [
+     "#commitments section.section \"5 commitments in every contractE\""
+    ]
+   },
+   {
+    "check": "hero-fold",
+    "where": "section.hero.hero--collage section.hero.hero--collage \"Software and AI engineering, arc\"",
+    "msg": "ends at y 855, past the fold (844): 1.01 screens tall",
+    "fix": "the hero fills the first screen alone, its button inside it",
+    "widths": [
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "hero-fold"
+    ],
+    "wheres": [
+     "section.hero.hero--collage section.hero.hero--collage \"Software and AI engineering, arc\""
+    ]
+   },
+   {
+    "check": "hero-maxchars",
+    "where": "section.hero.hero--collage section.hero.hero--collage \"Software and AI engineering, arc\"",
+    "msg": "with a 47-character h1 (heroes.json maxChars): ends at y 855, past the fold (844): 1.01 screens tall",
+    "fix": "shorten the h1 or give the hero room for the longest headline",
+    "widths": [
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "hero-maxchars"
+    ],
+    "wheres": [
+     "section.hero.hero--collage section.hero.hero--collage \"Software and AI engineering, arc\""
+    ]
+   }
+  ],
+  "warns": [
+   {
+    "check": "overlap-text",
+    "where": "div.at-rise.fit > div.ui.ui-doc > aside.ui-doc__note.ui-panel > div.ui-doc__where \"Risk register, item 4\"",
+    "msg": "inside div.ui.ui-doc, a box sits on the mock's own text and hides it mid-line (\"The proof of concept covers th\")",
+    "fix": "move the box off the text (or the text off the box)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "overlap-text",
+    "where": "section#technologies > div.wrap > div.mo-mq > button.loop-pause.mo-mq__pause",
+    "msg": "lies over the text \"Java\" (ul.mo-mq__track:nth-of-type(1) > li:nth-of-type(8)) (inside a held section or scroll scene, whose motion --quick does not check)",
+    "fix": "move the box off the text (or the text off the box)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cut-text",
+    "where": "div.ui-win__main > ul.ui-win__rows > li.ui-win__row:nth-of-type(1) > span.ui-win__sub \"Architecture document v1\"",
+    "msg": "shortened with an ellipsis (and 4 more like it: \"API layer and ERP sync\", \"Offline orders on Androi\", \"Regression suite, releas\", \"Staging release with rol\")",
+    "fix": "give the text room: no overflow clipping a line, no line past its box",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "scroll-reveal",
+    "where": "section#how-we-work \"The 5 phases of every engagement 01 Disc\"",
+    "msg": "starts \"border-left-color\" (0.3 s) the moment it is scrolled into view (an IntersectionObserver) on li.mo-pc__step:nth-of-type(1) (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "pinned",
+    "where": "main#top > section.sc > div.sc__stage \"Make t Perform.\"",
+    "msg": "held on screen for 1 screen of scroll (position: sticky) while the page moves on (a big scene on a software page: allowed, one scene at most, house rule; its still is judged under reduced motion)",
+    "fix": "let the section scroll with the page",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "pinned",
+    "where": "section#how-we-work > div.wrap.mo-pc__grid \"The 5 phases of every engagement 01 Disc\"",
+    "msg": "held on screen for 1 screen of scroll (position: sticky) while the page moves on (inside a dealt moment's section, [data-moment]: expected on every kind, two moments at most, house rule; its still is judged under reduced motion)",
+    "fix": "let the section scroll with the page",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "no-visual",
+    "where": "section#architecture-sprint \"The Architecture Sprint\"",
+    "msg": "pictures, effects and mocks cover 18% of this section; a feature section needs a visual (about 25% or more)",
+    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "same-action",
+    "where": "div.grid.grid--top > div.span-5.stack-4 > p:nth-of-type(2) > a.link \"Book an Architecture Sprint\"",
+    "msg": "\"Book an Architecture Sprint\" is a button in one place and a text link in another: one action in two looks",
+    "fix": "show one action one way: the same button wherever it repeats, or a text link everywhere",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cta",
+    "where": "main#top > section.sc \"Make t Perform.\"",
+    "msg": "a section over 1.5 screens long with no link or button in it",
+    "fix": "add the action: a button in the hero, one on every priced item, one in the closing section",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cta",
+    "where": "section#how-we-work \"The 5 phases of every engagement\"",
+    "msg": "a section over 1.5 screens long with no link or button in it",
+    "fix": "add the action: a button in the hero, one on every priced item, one in the closing section",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "off-grid",
+    "where": "h2#lbf-h \"Make t Perform.\"",
+    "msg": "the section's heading starts at 231px, 151px off the page margin (80px), and no other section starts there (inside a held section or scroll scene, whose motion --quick does not check)",
+    "fix": "move it onto the page margin, or the column edge its section uses",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "text-contrast",
+    "where": "li.ui-note:nth-of-type(2) > span.ui-note__text > span.ui-note__title > time \"2h\"",
+    "msg": "2 lines of text in drawn mocks read under 4.5:1 (1 colour pair), the worst \"2h\" in #7f7f7b on #ebebe8 at 3.37:1",
+    "fix": "lift the mocks' muted text (labels, meta, initials) to 4.5:1 on their own panel, or set it larger",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#architecture-sprint / section#services",
+    "msg": "188px between these sections, -37% against the median 299px of gaps at a change of ground",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#services / section#work",
+    "msg": "298px between these sections, -31% against the median 430px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#work / section#how-we-work",
+    "msg": "454px between these sections, +52% against the median 299px of gaps at a change of ground",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#how-we-work / section#engagement",
+    "msg": "295px between these sections, -31% against the median 430px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#engagement / section#industries",
+    "msg": "uneven space at the edge of a band: 116px outside its edge, 183px inside it (the space on either side of a change of ground reads as one gap only when the two match)",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "links",
+    "where": "div.hero-text.grid > div.hero__text.span-5 > div.btn-row > a.btn.btn--secondary \"Book an Architecture Sprint\"",
+    "msg": "\"Book an Architecture Sprint\" only scrolls to #architecture-sprint, where nothing completes it",
+    "fix": "point every link at a real section, page or file",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "links",
+    "where": "div.wrap.nav__bar > nav.nav__links > div.nav__item:nth-of-type(1) > a.nav__link \"Services\"",
+    "msg": "\"Services\" goes to /services, which does not exist here",
+    "fix": "point every link at a real section, page or file",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "links",
+    "where": "div.nav__menu > div.wrap.grid > div.menu-col.span-3:nth-of-type(1) > a:nth-of-type(1) \"Technology ConsultingArchitecture Sprint\"",
+    "msg": "\"Technology ConsultingArchitecture Sprint\" goes to /services/technology-consulting, which does not exist here",
+    "fix": "point every link at a real section, page or file",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "links",
+    "where": "div.nav__menu > div.wrap.grid > div.menu-col.span-3:nth-of-type(1) > a:nth-of-type(2) \"Custom Software DevelopmentWeb platforms\"",
+    "msg": "\"Custom Software DevelopmentWeb platforms\" goes to /services/custom-software-development, which does not exist here",
+    "fix": "point every link at a real section, page or file",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "links",
+    "where": "div.nav__menu > div.wrap.grid > div.menu-col.span-3:nth-of-type(1) > a:nth-of-type(3) \"AI & Intelligent AutomationLLM integrati\"",
+    "msg": "\"AI & Intelligent AutomationLLM integrati\" goes to /services/ai-intelligent-automation, which does not exist here",
+    "fix": "point every link at a real section, page or file",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "links",
+    "where": "div.nav__menu > div.wrap.grid > div.menu-col.span-3:nth-of-type(1) > a:nth-of-type(4) \"Enterprise ApplicationsCRM and ERP imple\"",
+    "msg": "\"Enterprise ApplicationsCRM and ERP imple\" goes to /services/enterprise-applications, which does not exist here",
+    "fix": "point every link at a real section, page or file",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "links",
+    "where": "div.nav__menu > div.wrap.grid > div.menu-col.span-3:nth-of-type(2) > a:nth-of-type(1) \"UI/UX & Product DesignProduct discovery,\"",
+    "msg": "\"UI/UX & Product DesignProduct discovery,\" goes to /services/ui-ux-design, which does not exist here",
+    "fix": "point every link at a real section, page or file",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "links",
+    "where": "div.nav__menu > div.wrap.grid > div.menu-col.span-3:nth-of-type(2) > a:nth-of-type(2) \"Data & AnalyticsData pipelines, Warehous\"",
+    "msg": "\"Data & AnalyticsData pipelines, Warehous\" goes to /services/data-analytics, which does not exist here",
+    "fix": "point every link at a real section, page or file",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "links",
+    "where": "div.nav__menu > div.wrap.grid > div.menu-col.span-3:nth-of-type(2) > a:nth-of-type(3) \"Quality EngineeringTest strategy, Automa\"",
+    "msg": "\"Quality EngineeringTest strategy, Automa\" goes to /services/quality-engineering, which does not exist here",
+    "fix": "point every link at a real section, page or file",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "photo-credit",
+    "where": "(the page text)",
+    "msg": "1 library source (wikimedia): the page credits wikimedia; confirm each shows the client's own product, place or people",
+    "fix": "confirm the library photograph shows the client's own product, place or people; otherwise replace it",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "label-centre",
+    "where": "header.nav > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"Start a project\"",
+    "msg": "its label sits 18px off-centre (25px of room at the left, 43px at the right)",
+    "fix": "centre the label in its button, or fill the empty side with an icon",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "fade-cut",
+    "where": "div.ui-win__main > ul.ui-win__rows > li.ui-win__row:nth-of-type(6) > span.ui-avatar \"OP\"",
+    "msg": "2 lines of div.ui.ui-panel fade out under its edge (\"OP\", \"DevOps\"): drawn at a fraction of #355c3c on #b5ccb4, half-erased",
+    "fix": "fit the mock's rows inside its panel (fewer rows, a taller panel), or end the fade below the last whole row: no row half-erased",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-length",
+    "where": "section#services \"12 practices. Each one starts from the a\"",
+    "msg": "2 sections over 90 words a screen outside the UI mocks (\"12 practices. Each one s\" 144, \"4 engagement models\" 98); 59 words a screen across the page (826 words in 14 screens): a tech page says it in about 80 or fewer",
+    "fix": "cut every section to its heading, one line and the product UI: the UI says the rest; no second paragraph, no list of feature sentences",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "button-contrast",
+    "where": "div.hero-text.grid > div.hero__text.span-5 > div.btn-row > a.btn.btn--secondary \"Book an Architecture Sprint\"",
+    "msg": "the button \"Book an Architecture Sprint\" (#dddddb) stands only 1.27:1 off the ground around it: it reads as part of the ground, or as switched off",
+    "fix": "give the button a fill that stands at least 1.5:1 off what is around it, or an outline in the ink",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "empty-area",
+    "where": "section#commitments \"5 commitments in every contract\"",
+    "msg": "36% of the section is empty: 256px under its last (li:nth-of-type(5)), in its 720px of rows (WARN over 35%, FAIL over 50%)",
+    "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "share-meta",
+    "where": "head",
+    "msg": "the head lacks og:image: a shared link shows no picture or title of its own",
+    "fix": "copy the head block of starter.html: og tags, twitter:card, the icon and theme-color (references/system.md, Head)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "action-repeat",
+    "where": "header.nav > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"start a project\"",
+    "msg": "\"start a project\" shows 2 times on the first screen at 1440px (nav, hero): the nav's button and the hero's; nothing else on the screen may repeat it",
+    "fix": "show the action once a screen besides the nav's button: the hero's, the close's or the phone bar's, never all at once",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "hidden-content",
+    "where": "div.ui-diff__sug > div.ui-diff__ln > span.ui-diff__code > span.k:nth-of-type(2) \"const\"",
+    "msg": "with scripts switched off (a blocked or failed script) 4 lines stay hidden on screen 7, 1.5 s after load (opacity 0) inside a drawn mock: \"await\", \"plan\", \"cfg.timeout\": the page shows it only when a script reveals it",
+    "fix": "show the content at rest: the hidden state only under a class the script adds on its live path, never in the plain CSS (prefers-reduced-motion and a script that never runs show the finished page)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "hidden-content",
+    "where": "div.ui.ui-panel > div.ui-diff__lines > div.ui-diff__ln:nth-of-type(4) > i:nth-of-type(2) \"40\"",
+    "msg": "with reduced motion asked for it stays hidden on screen 7, 0.7 s after it was scrolled to (transparent letters) inside a drawn mock: the page shows it only when a script reveals it",
+    "fix": "show the content at rest: the hidden state only under a class the script adds on its live path, never in the plain CSS (prefers-reduced-motion and a script that never runs show the finished page)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-air",
+    "where": "section#commitments \"5 commitments in every contractEvery eng\"",
+    "msg": "the content fills 44.5% of the section's height (401 of 900px): 55% or more (40% WARN) (SR-3)",
+    "fix": "fill the section to 55%: more content, a picture or a background layer, or merge it into the section above as its last block",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "container-edges",
+    "where": "div.wrap.mo-pc__grid > div.mo-pc__text > ol.mo-pc__steps > li.mo-pc__step:nth-of-type(1) \"01 DiscoveryScope, constraints and risks\"",
+    "msg": "5 text blocks start on a left line at x 106, 26px from the container's left: text starts on the container's left, or on one split line (x 623, 732, 841) (also \"02 ArchitectureComponents, data \", \"03 EngineeringSenior-led deliver\", \"04 DeploymentReleased in stages \") (it is in a scroll scene: told as a WARN) (SR-6)",
+    "fix": "start the text on the container's left, or on the one split line every split shares",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav",
+    "where": "header.nav > div.wrap.nav__bar > button.nav__toggle",
+    "msg": "the nav is lopsided: its last item ends 13px inside the content's edge (366px), while its first starts on the other edge",
+    "fix": "start the nav's first item and end its last on the content's two edges",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "overlap-text",
+    "where": "div.at-rise.fit > div.ui.ui-doc > aside.ui-doc__note.ui-panel > div.ui-doc__msg \"The ERP vendor limits API calls per hour\"",
+    "msg": "inside div.ui.ui-doc, a box sits on the mock's own text and hides it mid-line (\"4. Data and integration\") (and 1 more like it: \"Risk The ERP vendor limi\")",
+    "fix": "move the box off the text (or the text off the box)",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cut-text",
+    "where": "div.ui-win__main > ul.ui-win__rows > li.ui-win__row:nth-of-type(1) > span.ui-win__st \"Approved\"",
+    "msg": "cut 7px at the right by the overflow of section.hero.hero--collage > div.wrap > div.hero-text.grid > div.hero__art.span-6: a fragment run out through its panel's edge (and 2 more like it: \"Approved\", \"Reviewing\")",
+    "fix": "give the text room: no overflow clipping a line, no line past its box",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cut-text",
+    "where": "div.at-rise.fit > div.ui.ui-doc > article.ui-doc__page > div.ui-doc__text:nth-of-type(4) \"Stock moves from a nightly export to cha\"",
+    "msg": "cut 5px at the bottom by the overflow of section#architecture-sprint > div.wrap > div.grid.grid--top > div.frame.frame--fill: a fragment run out through its panel's edge",
+    "fix": "give the text room: no overflow clipping a line, no line past its box",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cta",
+    "where": "section#technologies \"Technologies and platforms we deliver\"",
+    "msg": "a section over 1.5 screens long with no link or button in it",
+    "fix": "add the action: a button in the hero, one on every priced item, one in the closing section",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "heading-scale",
+    "where": "div.wrap > div.grid > a.card.card--open:nth-of-type(1) > h3 \"Compliance SaaS platform, 1.8 s to 240 m\"",
+    "msg": "the h3s (24px) are only 1.25x smaller than the h2s (30px): one level a clear step (1.3x or more) below the other",
+    "fix": "size headings by level: the h1 largest, one size per level, each level below the one above",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "text-contrast",
+    "where": "div.at-rise.fit > div.ui.ui-doc > article.ui-doc__page > div.ui-doc__title:nth-of-type(6) \"5. Delivery estimate\"",
+    "msg": "3 lines of text in drawn mocks read under 4.5:1 (2 colour pairs), the worst \"5. Delivery estimate\" in #f7f7f5 on #f7f7f5 at 1:1",
+    "fix": "lift the mocks' muted text (labels, meta, initials) to 4.5:1 on their own panel, or set it larger",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#commitments / footer#contact",
+    "msg": "167px between these sections, -42% against the median 290px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "proximity",
+    "where": "section#industries > div.wrap > div.group > div.grid \"SaaS\"",
+    "msg": "the rows sit 12px apart, about as close as a picture to its own caption (16px): a caption reads with the row below (and 1 more like it: \"Healthcare Technology\")",
+    "fix": "set the gap between rows at twice the gap between a picture and its caption or more",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "photo-set",
+    "where": "div.grid > a.tile.tile--portrait:nth-of-type(2) > div.tile__media > img \"photo-f202328617-500.webp\"",
+    "msg": "8 photographs in more than one look: saturation from 0.03 to 0.63; warm and cool photographs mixed (b* -20 to +16); the odd one out is photo-f202328617-500.webp",
+    "fix": "grade the photographs to one look (light, colour, warmth), or replace the odd one out",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "heading-align",
+    "where": "h2#lbf-h \"Make It Perform.\"",
+    "msg": "6 section headings sit on the left, 2 centred: \"Make It Perform.\", \"Architecture first, then\"",
+    "fix": "set every section heading in one place: all on the left grid, or all centred",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "empty-area",
+    "where": "main#top > section.sc \"Make It Perform.\"",
+    "msg": "47% of the section is empty: 176px of empty rows between its content, 176px under its last (p), in its 748px of rows (WARN over 35%, FAIL over 50%)",
+    "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "empty-area",
+    "where": "section#technologies \"Technologies and platforms we deliver\"",
+    "msg": "39% of the section is empty: 608px under its last (div.mo-mq), in its 1544px of rows (WARN over 35%, FAIL over 50%)",
+    "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "collide",
+    "where": "div.grid.grid--top > ul.rows.span-6 > li:nth-of-type(4) > p \"Decisions recorded with their reasons, s\"",
+    "msg": "the words \"Decisions recorded with their re\" run out of their section into the next one (footer#contact): the section is shorter than what it holds",
+    "fix": "on a phone nothing lies on anything else: let the section grow with its content (min-height for its screens, never a fixed height; --hm: 2 when it needs two) or cut what it holds; keep pictures and cards off the buttons; pad the page under a fixed bar by the bar's height (top: the first section; end: the footer)",
+    "widths": [
+     320
+    ],
+    "from": "consistency"
+   }
+  ],
+  "crashed": [],
+  "seconds": {
+   "consistency": 246,
+   "layout": 15
+  }
+ },
+ "open": [
+  {
+   "check": "no-visual",
+   "where": "section#services \"12 practices. Each one starts from the a\"",
+   "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+   "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "no-visual"
+   ],
+   "wheres": [
+    "section#services \"12 practices. Each one starts from the a\""
+   ]
+  },
+  {
+   "check": "no-visual",
+   "where": "section#engagement \"4 engagement models\"",
+   "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+   "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "no-visual"
+   ],
+   "wheres": [
+    "section#engagement \"4 engagement models\""
+   ]
+  },
+  {
+   "check": "no-visual",
+   "where": "section#commitments \"5 commitments in every contract\"",
+   "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+   "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "no-visual"
+   ],
+   "wheres": [
+    "section#commitments \"5 commitments in every contract\""
+   ]
+  },
+  {
+   "check": "card-layout",
+   "where": "section#industries > div.wrap > div.group > div.grid \"SaaS Multi-tenant platforms, billing and\"",
+   "msg": "4 of 4 cards drawn one way (one panel, ground, placement and fragment): copies of one card",
+   "fix": "a card layout at most twice on a page: build the other sections another way",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "card-layout"
+   ],
+   "wheres": [
+    "section#industries > div.wrap > div.group > div.grid \"SaaS Multi-tenant platforms, billing and\""
+   ]
+  },
+  {
+   "check": "card-layout",
+   "where": "section#industries > div.wrap > div.grid \"Healthcare Technology Clinical and admin\"",
+   "msg": "4 of 4 cards drawn one way (one panel, ground, placement and fragment): copies of one card",
+   "fix": "a card layout at most twice on a page: build the other sections another way",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "card-layout"
+   ],
+   "wheres": [
+    "section#industries > div.wrap > div.grid \"Healthcare Technology Clinical and admin\""
+   ]
+  },
+  {
+   "check": "ui-centre",
+   "where": "div.panel > div.stage > div.at-rise.fit > div.ui.ui-panel \"p95 API response time 240 ms from 1.8 s \"",
+   "msg": "a fragment meant for the middle sits off the middle of its panel: 74px of ground at the left, 32px at the right",
+   "fix": "centre the fragment (equal side gaps), or anchor it at a corner and cut it by the panel's edge",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "ui-centre"
+   ],
+   "wheres": [
+    "div.panel > div.stage > div.at-rise.fit > div.ui.ui-panel \"p95 API response time 240 ms from 1.8 s \""
+   ]
+  },
+  {
+   "check": "button-styles",
+   "where": "footer#contact > div.wrap > div.closing__cta.close--type > a.btn.btn--primary \"Start a project\"",
+   "msg": "one button style (pill, fill #d0106f) with labels in 2 sizes: 16, 32px (\"Start a project\", \"Start a project\")",
+   "fix": "one primary and one secondary button: one shape, one height per size, one label size",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "button-styles"
+   ],
+   "wheres": [
+    "footer#contact > div.wrap > div.closing__cta.close--type > a.btn.btn--primary \"Start a project\""
+   ]
+  },
+  {
+   "check": "same-action",
+   "where": "header.nav > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"Start a project\"",
+   "msg": "\"Start a project\" appears 3 times in different looks: 43px and 44px tall, labels at 15px and 32px",
+   "fix": "draw one action the same way everywhere (only the nav copy may be one size smaller)",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "same-action"
+   ],
+   "wheres": [
+    "header.nav > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"Start a project\""
+   ]
+  },
+  {
+   "check": "heading-scale",
+   "where": "h2#lbf-h \"Make t Perform.\"",
+   "msg": "an h2 at 137px, as large as the h1 (62.7px) or larger",
+   "fix": "size headings by level: the h1 largest, one size per level, each level below the one above",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "heading-scale"
+   ],
+   "wheres": [
+    "h2#lbf-h \"Make t Perform.\""
+   ]
+  },
+  {
+   "check": "heading-scale",
+   "where": "div.group > div.grid > a.tile.tile--portrait:nth-of-type(1) > h3 \"SaaS\"",
+   "msg": "h3 headings in 2 sizes, 18px (\"Compliance SaaS platform\") to 28px (x1.56)",
+   "fix": "size headings by level: the h1 largest, one size per level, each level below the one above",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "heading-scale"
+   ],
+   "wheres": [
+    "div.group > div.grid > a.tile.tile--portrait:nth-of-type(1) > h3 \"SaaS\""
+   ]
+  },
+  {
+   "check": "section-gaps",
+   "where": "section#technologies / section#commitments",
+   "msg": "1107px between these sections (never on one screen), +157% against the median 430px",
+   "fix": "use one gap between sections (all within 25% of each other)",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-gaps"
+   ],
+   "wheres": [
+    "section#technologies / section#commitments"
+   ]
+  },
+  {
+   "check": "photo-upscale",
+   "where": "div.grid > a.tile.tile--portrait:nth-of-type(1) > div.tile__media > img \"img: Server racks in a data centre in Am\"",
+   "msg": "photo-f120800147-500.webp: 360x239 shown at 302x378, blown up 1.58x",
+   "fix": "use a source at least as wide as the picture is shown (twice that for sharp screens)",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "photo-upscale"
+   ],
+   "wheres": [
+    "div.grid > a.tile.tile--portrait:nth-of-type(1) > div.tile__media > img \"img: Server racks in a data centre in Am\""
+   ]
+  },
+  {
+   "check": "photo-upscale",
+   "where": "div.grid > a.tile.tile--portrait:nth-of-type(2) > div.tile__media > img \"img: Container cranes over stacked conta\"",
+   "msg": "photo-f202328617-500.webp: 360x212 shown at 302x378, blown up 1.78x",
+   "fix": "use a source at least as wide as the picture is shown (twice that for sharp screens)",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "photo-upscale"
+   ],
+   "wheres": [
+    "div.grid > a.tile.tile--portrait:nth-of-type(2) > div.tile__media > img \"img: Container cranes over stacked conta\""
+   ]
+  },
+  {
+   "check": "photo-upscale",
+   "where": "div.grid > a.tile.tile--portrait:nth-of-type(3) > div.tile__media > img \"img: A grocery store aisle with stocked \"",
+   "msg": "photo-f180612733-500.webp: 360x202 shown at 302x378, blown up 1.87x",
+   "fix": "use a source at least as wide as the picture is shown (twice that for sharp screens)",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "photo-upscale"
+   ],
+   "wheres": [
+    "div.grid > a.tile.tile--portrait:nth-of-type(3) > div.tile__media > img \"img: A grocery store aisle with stocked \""
+   ]
+  },
+  {
+   "check": "photo-upscale",
+   "where": "div.grid > a.tile.tile--portrait:nth-of-type(4) > div.tile__media > img \"img: An open restaurant kitchen with a c\"",
+   "msg": "photo-f116065686-500.webp: 360x270 shown at 302x378, blown up 1.40x",
+   "fix": "use a source at least as wide as the picture is shown (twice that for sharp screens)",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "photo-upscale"
+   ],
+   "wheres": [
+    "div.grid > a.tile.tile--portrait:nth-of-type(4) > div.tile__media > img \"img: An open restaurant kitchen with a c\""
+   ]
+  },
+  {
+   "check": "empty-area",
+   "where": "section#technologies \"Technologies and platforms we deliver\"",
+   "msg": "54% of the section is empty: 880px under its last (li:nth-of-type(4)), in its 1620px of rows (WARN over 35%, FAIL over 50%)",
+   "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "empty-area"
+   ],
+   "wheres": [
+    "section#technologies \"Technologies and platforms we deliver\""
+   ]
+  },
+  {
+   "check": "no-visual",
+   "where": "main#top > section.sc \"Make It Perform.\"",
+   "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+   "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "no-visual"
+   ],
+   "wheres": [
+    "main#top > section.sc \"Make It Perform.\""
+   ]
+  },
+  {
+   "check": "card-layout",
+   "where": "section#industries > div.wrap > div.group > div.grid \"SaaS\"",
+   "msg": "4 of 4 cards drawn one way (one panel, ground, placement and fragment): copies of one card",
+   "fix": "a card layout at most twice on a page: build the other sections another way",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "card-layout"
+   ],
+   "wheres": [
+    "section#industries > div.wrap > div.group > div.grid \"SaaS\""
+   ]
+  },
+  {
+   "check": "card-layout",
+   "where": "section#industries > div.wrap > div.grid \"Healthcare Technology\"",
+   "msg": "4 of 4 cards drawn one way (one panel, ground, placement and fragment): copies of one card",
+   "fix": "a card layout at most twice on a page: build the other sections another way",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "card-layout"
+   ],
+   "wheres": [
+    "section#industries > div.wrap > div.grid \"Healthcare Technology\""
+   ]
+  },
+  {
+   "check": "dark-ground",
+   "where": "section#architecture-sprint > div.wrap > div.grid.grid--top > div.frame.frame--fill",
+   "msg": "the ground behind the UI is only 1.0:1 lighter than its card (0.1% against 0.0% luminance; needs 3:1)",
+   "fix": "light the ground behind the UI (a daylight data-fx-palette): at least 3:1 against the card",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "dark-ground"
+   ],
+   "wheres": [
+    "section#architecture-sprint > div.wrap > div.grid.grid--top > div.frame.frame--fill"
+   ]
+  },
+  {
+   "check": "heading-scale",
+   "where": "h2#lbf-h \"Make It Perform.\"",
+   "msg": "an h2 at 74.1px, as large as the h1 (39.2px) or larger",
+   "fix": "size headings by level: the h1 largest, one size per level, each level below the one above",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "heading-scale"
+   ],
+   "wheres": [
+    "h2#lbf-h \"Make It Perform.\""
+   ]
+  },
+  {
+   "check": "section-gaps",
+   "where": "main#top > section.hero.hero--collage / main#top > section.sc",
+   "msg": "111px between these sections, -62% against the median 290px",
+   "fix": "use one gap between sections (all within 25% of each other)",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-gaps"
+   ],
+   "wheres": [
+    "main#top > section.hero.hero--collage / main#top > section.sc"
+   ]
+  },
+  {
+   "check": "section-gaps",
+   "where": "section#architecture-sprint / section#services",
+   "msg": "143px between these sections, -65% against the median 412px of gaps at a change of ground",
+   "fix": "use one gap between sections (all within 25% of each other)",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-gaps"
+   ],
+   "wheres": [
+    "section#architecture-sprint / section#services"
+   ]
+  },
+  {
+   "check": "collide",
+   "where": "div.grid.grid--top > ul.rows.span-6 > li:nth-of-type(5) > span.rows__name \"Post-deployment warranty\"",
+   "msg": "the words \"Post-deployment warranty\" lie over \"Tell us what you’re building\" of another section: two lines in one place (they run out of their own section, which is shorter than what it holds)",
+   "fix": "on a phone nothing lies on anything else: let the section grow with its content (min-height for its screens, never a fixed height; --hm: 2 when it needs two) or cut what it holds; keep pictures and cards off the buttons; pad the page under a fixed bar by the bar's height (top: the first section; end: the footer)",
+   "widths": [
+    320
+   ],
+   "from": "consistency",
+   "ids": [
+    "collide"
+   ],
+   "wheres": [
+    "div.grid.grid--top > ul.rows.span-6 > li:nth-of-type(5) > span.rows__name \"Post-deployment warranty\""
+   ]
+  },
+  {
+   "check": "collide",
+   "where": "div.grid.grid--top > ul.rows.span-6 > li:nth-of-type(5) > p \"Defects found after go-live are fixed un\"",
+   "msg": "the words \"Defects found after go-live are \" lie over \"We reply within one business day\" of another section: two lines in one place (they run out of their own section, which is shorter than what it holds)",
+   "fix": "on a phone nothing lies on anything else: let the section grow with its content (min-height for its screens, never a fixed height; --hm: 2 when it needs two) or cut what it holds; keep pictures and cards off the buttons; pad the page under a fixed bar by the bar's height (top: the first section; end: the footer)",
+   "widths": [
+    320
+   ],
+   "from": "consistency",
+   "ids": [
+    "collide"
+   ],
+   "wheres": [
+    "div.grid.grid--top > ul.rows.span-6 > li:nth-of-type(5) > p \"Defects found after go-live are fixed un\""
+   ]
+  },
+  {
+   "check": "bleed-one-side",
+   "where": "#technologies ul.mo-mq__track \"ReactNext.jsAngularVueTypeScript\"",
+   "msg": "runs from x 80 out to the right viewport edge; the left side stays at 80",
+   "fix": "bleed the visual to both edges or keep it on the .wrap lines",
+   "widths": [
+    1440
+   ],
+   "from": "layout",
+   "ids": [
+    "bleed-one-side"
+   ],
+   "wheres": [
+    "#technologies ul.mo-mq__track \"ReactNext.jsAngularVueTypeScript\""
+   ]
+  },
+  {
+   "check": "bleed-one-side",
+   "where": "#technologies ul.mo-mq__track.mo-mq__clone \"ReactNext.jsAngularVueTypeScript\"",
+   "msg": "runs from x 6573.4 out to the right viewport edge; the left side stays at 80",
+   "fix": "bleed the visual to both edges or keep it on the .wrap lines",
+   "widths": [
+    1440
+   ],
+   "from": "layout",
+   "ids": [
+    "bleed-one-side"
+   ],
+   "wheres": [
+    "#technologies ul.mo-mq__track.mo-mq__clone \"ReactNext.jsAngularVueTypeScript\""
+   ]
+  },
+  {
+   "check": "sparse",
+   "where": "#technologies section.section \"Technologies and platforms we de\"",
+   "msg": "its content fills 39% of its screen; merge it or give it its visual (0.55 is the aim)",
+   "fix": "fill the section or make it a screen shorter",
+   "widths": [
+    1440
+   ],
+   "from": "layout",
+   "ids": [
+    "sparse"
+   ],
+   "wheres": [
+    "#technologies section.section \"Technologies and platforms we de\""
+   ]
+  },
+  {
+   "check": "sparse",
+   "where": "#commitments section.section \"5 commitments in every contractE\"",
+   "msg": "its content fills 46% of its screen; merge it or give it its visual (0.55 is the aim)",
+   "fix": "fill the section or make it a screen shorter",
+   "widths": [
+    1440
+   ],
+   "from": "layout",
+   "ids": [
+    "sparse"
+   ],
+   "wheres": [
+    "#commitments section.section \"5 commitments in every contractE\""
+   ]
+  },
+  {
+   "check": "hero-fold",
+   "where": "section.hero.hero--collage section.hero.hero--collage \"Software and AI engineering, arc\"",
+   "msg": "ends at y 855, past the fold (844): 1.01 screens tall",
+   "fix": "the hero fills the first screen alone, its button inside it",
+   "widths": [
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "hero-fold"
+   ],
+   "wheres": [
+    "section.hero.hero--collage section.hero.hero--collage \"Software and AI engineering, arc\""
+   ]
+  },
+  {
+   "check": "hero-maxchars",
+   "where": "section.hero.hero--collage section.hero.hero--collage \"Software and AI engineering, arc\"",
+   "msg": "with a 47-character h1 (heroes.json maxChars): ends at y 855, past the fold (844): 1.01 screens tall",
+   "fix": "shorten the h1 or give the hero room for the longest headline",
+   "widths": [
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "hero-maxchars"
+   ],
+   "wheres": [
+    "section.hero.hero--collage section.hero.hero--collage \"Software and AI engineering, arc\""
+   ]
+  }
+ ],
+ "waived": [
+  {
+   "check": "no-visual",
+   "where": "main#top > section.sc \"Make t Perform.\"",
+   "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+   "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "no-visual"
+   ],
+   "wheres": [
+    "main#top > section.sc \"Make t Perform.\""
+   ],
+   "reason": "The big scene (letter-bar-floods-the-ground) is the page's one effect: by design it holds one statement and no picture (its index entry: 'no pictures')."
+  },
+  {
+   "check": "copy-headings",
+   "where": "h2#lbf-h \"Make t Perform.\"",
+   "msg": "\"Make t Perform.\" names no product, part, place or section (8 headings like it; at most one brand line per page) (and 7 more like it: \"SaaS\", \"Logistics\", \"Retail & eCommerce\", \"Hospitality\", ...)",
+   "fix": "name the thing in every heading: the product, a part, the place or a section noun",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "copy-headings"
+   ],
+   "wheres": [
+    "h2#lbf-h \"Make t Perform.\""
+   ],
+   "reason": "The scene statement is the client's tagline 'Make It Perform.' (BRIEF.md section 5, D25): the page's one brand line; the h1 names the category."
+  },
+  {
+   "check": "empty-area",
+   "where": "main#top > section.sc \"Make t Perform.\"",
+   "msg": "87% of the section is empty: 1232px above its first content, 336px under its last (h2#lbf-h), in its 1800px of rows (WARN over 35%, FAIL over 50%)",
+   "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "empty-area"
+   ],
+   "wheres": [
+    "main#top > section.sc \"Make t Perform.\""
+   ],
+   "reason": "The big scene centres one display statement on an empty ground at rest; the space is the scene's stage before the stem floods it."
+  },
+  {
+   "check": "container-edges",
+   "where": "main#top > section.sc \"Make It Perform.Architecture first, then\"",
+   "msg": "the content of section 2 runs 231px from the left and 231px from the right (read from its outermost blocks: no .wrap): the page's container starts at 80px; the margin is 64-120px at 1440px (one container, equal margins, 2px either way) (SR-6)",
+   "fix": "use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "main#top > section.sc \"Make It Perform.Architecture first, then\""
+   ],
+   "reason": "The big scene's statement is centred on the screen so its pivot letter sits on the centre line, as the scene requires; it is not a wrap-aligned block."
+  },
+  {
+   "check": "row-lines",
+   "where": "section#technologies > div.wrap > div.mo-mq > div.mo-mq__rail \"ReactNext.jsAngularVueTypeScriptNode.jsP\"",
+   "msg": "a clipped carousel: 1 item cut at rest (SR-7)",
+   "fix": "show every item inside the container, or stack them: no sideways scroller, no half-cut carousel",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "row-lines"
+   ],
+   "wheres": [
+    "section#technologies > div.wrap > div.mo-mq > div.mo-mq__rail \"ReactNext.jsAngularVueTypeScriptNode.jsP\""
+   ],
+   "reason": "The marquee-row is a dealt moment that scrolls a row of tool names past the screen edge by design; it pauses under the pointer and has a pause button."
+  }
+ ],
+ "warnCount": 52,
+ "at": "2026-11-27T12:04:11.591Z",
+ "openTold": true
+}

@@ -1,0 +1,36 @@
+# dependencies
+node_modules/
+.pnp
+.pnp.*
+
+# builds
+.next/
+out/
+build/
+dist/
+.turbo/
+*.tsbuildinfo
+next-env.d.ts
+
+# env (never commit secrets)
+.env
+.env.*
+!.env.example
+
+# vercel
+.vercel
+
+# logs / os
+*.log
+.DS_Store
+Thumbs.db
+coverage/
+# Playwright CLI output (may contain credentials)
+.playwright-cli/
+
+# rejected phase 1 components, kept locally for rollback
+.archive/
+.taste-skill/chrome-*/
+
+# Local Chrome profile used by the taste-skill checks (may hold cookies)
+.taste-skill/chrome-check/

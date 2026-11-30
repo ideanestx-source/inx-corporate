@@ -1,0 +1,431 @@
+consistency  http://localhost:3100/
+
+1440x900  16 screens, 2 held sections  15 FAIL  49 WARN
+  FAIL off-viewport    (the page)
+       the page is 1445px wide on a 1440px screen and scrolls sideways
+       fix: keep it inside the screen at this width: let it shrink, wrap or stack
+  FAIL no-visual       main#top > section.sc  "Make It Perform."
+       no picture, effect or mock in this section; a feature section needs a visual  [1440-13-no-visual.jpg]
+       fix: give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits
+  FAIL no-visual       section#services  "12 practices. Each one starts from the a"
+       no picture, effect or mock in this section; a feature section needs a visual  [1440-21-no-visual.jpg]
+       fix: give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits
+  FAIL no-visual       section#engagement  "4 engagement models"
+       no picture, effect or mock in this section; a feature section needs a visual  [1440-26-no-visual.jpg]
+       fix: give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits
+  FAIL card-layout     section#industries > div.wrap > div.grid.fill  "SaaS"
+       8 of 8 cards drawn one way (one panel, ground, placement and fragment): copies of one card  [1440-29-card-layout.jpg]
+       fix: a card layout at most twice on a page: build the other sections another way
+  FAIL copy-headings   h2#lbf-h  "Make t Perform."
+       "Make t Perform." names no product, part, place or section (8 headings like it; at most one brand line per page) (and 7 more like it: "SaaS", "Logistics", "Retail & eCommerce", "Hospitality", ...)  [1440-07-copy-headings.jpg]
+       fix: name the thing in every heading: the product, a part, the place or a section noun
+  FAIL heading-scale   h2#lbf-h  "Make t Perform."
+       an h2 at 137px, as large as the h1 (62.7px) or larger  [1440-08-heading-scale.jpg]
+       fix: size headings by level: the h1 largest, one size per level, each level below the one above
+  FAIL heading-scale   h2#lbf-h  "Make t Perform."
+       h2 headings in 2 sizes, 48px ("The Architecture Sprint") to 137px (x2.85)  [1440-09-heading-scale.jpg]
+       fix: size headings by level: the h1 largest, one size per level, each level below the one above
+  FAIL empty-area      main#top > section.sc  "Make t Perform."
+       87% of the section is empty: 1232px above its first content, 336px under its last (h2#lbf-h), in its 1800px of rows (WARN over 35%, FAIL over 50%)  [1440-10-empty-area.jpg]
+       fix: fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)
+  WARN overlap-text    div.at-rise.fit > div.ui.ui-doc > aside.ui-doc__note.ui-panel > div.ui-doc__where  "Risk register, item 4"
+       inside div.ui.ui-doc, a box sits on the mock's own text and hides it mid-line ("The proof of concept covers th")  [1440-15-overlap-text.jpg]
+       fix: move the box off the text (or the text off the box)
+  WARN cut-text        div.ui-win__main > ul.ui-win__rows > li.ui-win__row:nth-of-type(1) > span.ui-win__sub  "Architecture document v1"
+       shortened with an ellipsis (and 4 more like it: "API layer and ERP sync", "Offline orders on Androi", "Regression suite, releas", "Staging release with rol")  [1440-01-cut-text.jpg]
+       fix: give the text room: no overflow clipping a line, no line past its box
+  WARN marquee         div.wrap > div.mo-mq > div.mo-mq__rail > ul.mo-mq__track:nth-of-type(1)  "React Next.js Angular Vue TypeScript Nod"
+       a running line of text, cut mid-word at the edge of the screen in every still (under an edge fade)  [1440-32-marquee.jpg]
+       fix: drop the running line, or set it as full words that fit the screen
+  WARN scroll-linked   main#top > section.sc > div.sc__stage  "Make t Perform."
+       held on screen for 1 screen of scroll (position: sticky), and 4 parts inside change as the page scrolls through it (moves, clip, opacity): h2#lbf-h, div.lbf__stem, div.lbf__ground (a big scene on a software page: allowed, one scene at most, house rule; its still is judged under reduced motion)  [1440-33-scroll-linked.jpg]
+       fix: remove the scroll-driven motion; motion lives inside a visual as a small loop
+  WARN scroll-linked   section#how-we-work > div.wrap.mo-pc__grid  "The 5 phases of every engagement 01 Disc"
+       held on screen for 1 screen of scroll (position: sticky), and 9 parts inside change as the page scrolls through it (colour, opacity, moves): h3, h3, figure.mo-pc__visual.mo-pc__visual--lit:nth-of-type(1), figure.mo-pc__visual.mo-pc__visual--lit:nth-of-type(2), ... (inside a dealt moment's section, [data-moment]: expected on every kind, two moments at most, house rule; its still is judged under reduced motion)  [1440-34-scroll-linked.jpg]
+       fix: remove the scroll-driven motion; motion lives inside a visual as a small loop
+  WARN scroll-reveal   section#how-we-work  "The 5 phases of every engagement 01 Disc"
+       starts "border-left-color" (0.3 s) the moment it is scrolled into view (an IntersectionObserver) on li.mo-pc__step:nth-of-type(1) (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)  [1440-23-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  WARN no-visual       section#architecture-sprint  "The Architecture Sprint"
+       pictures, effects and mocks cover 18% of this section; a feature section needs a visual (about 25% or more)  [1440-17-no-visual.jpg]
+       fix: give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits
+  WARN same-action     div.grid.grid--top > div.span-5.stack-4 > p:nth-of-type(2) > a.link  "Book an Architecture Sprint"
+       "Book an Architecture Sprint" is a button in one place and a text link in another: one action in two looks  [1440-18-same-action.jpg]
+       fix: show one action one way: the same button wherever it repeats, or a text link everywhere
+  WARN cta             main#top > section.sc  "Make t Perform."
+       a section over 1.5 screens long with no link or button in it  [1440-14-cta.jpg]
+       fix: add the action: a button in the hero, one on every priced item, one in the closing section
+  WARN cta             section#how-we-work  "The 5 phases of every engagement"
+       a section over 1.5 screens long with no link or button in it  [1440-24-cta.jpg]
+       fix: add the action: a button in the hero, one on every priced item, one in the closing section
+  WARN cta             section#engagement  "4 engagement models"
+       a section over 1.5 screens long with no link or button in it  [1440-27-cta.jpg]
+       fix: add the action: a button in the hero, one on every priced item, one in the closing section
+  WARN off-grid        h2#lbf-h  "Make t Perform."
+       the section's heading starts at 231px, 151px off the page margin (80px), and no other section starts there (caught mid-way through a scroll-linked animation)  [1440-11-off-grid.jpg]
+       fix: move it onto the page margin, or the column edge its section uses
+  WARN text-contrast   li.ui-note:nth-of-type(2) > span.ui-note__text > span.ui-note__title > time  "2h"
+       2 lines of text in drawn mocks read under 4.5:1 (1 colour pair), the worst "2h" in #7f7f7b on #ebebe8 at 3.37:1  [1440-25-text-contrast.jpg]
+       fix: lift the mocks' muted text (labels, meta, initials) to 4.5:1 on their own panel, or set it larger
+  WARN section-gaps    main#top > section.hero.hero--collage / main#top > section.sc
+       430px between these sections, +45% against the median 297px  [1440-12-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  WARN section-gaps    main#top > section.sc / section#architecture-sprint
+       435px between these sections, +47% against the median 297px  [1440-16-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  WARN section-gaps    section#architecture-sprint / section#services
+       188px between these sections, -55% against the median 414px of gaps at a change of ground  [1440-19-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  WARN section-gaps    section#industries / section#technologies
+       213px between these sections, -28% against the median 297px  [1440-30-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  WARN section-gaps    section#technologies / footer#contact
+       207px between these sections, -30% against the median 297px  [1440-35-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  WARN section-gaps    section#architecture-sprint / section#services
+       uneven space at the edge of a band: 116px outside its edge, 72px inside it (the space on either side of a change of ground reads as one gap only when the two match)  [1440-20-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  WARN section-gaps    section#engagement / section#industries
+       uneven space at the edge of a band: 116px outside its edge, 383px inside it (the space on either side of a change of ground reads as one gap only when the two match)  [1440-28-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  WARN links           div.hero-text.grid > div.hero__text.span-5 > div.btn-row > a.btn.btn--secondary  "Book an Architecture Sprint"
+       "Book an Architecture Sprint" only scrolls to #architecture-sprint, where nothing completes it  [1440-02-links.jpg]
+       fix: point every link at a real section, page or file
+  WARN links           div.wrap.nav__bar > nav.nav__links > div.nav__item:nth-of-type(1) > a.nav__link  "Services"
+       "Services" goes to /services, which does not exist here  [1440-03-links.jpg]
+       fix: point every link at a real section, page or file
+  WARN links           div.nav__menu > div.wrap.grid > div.menu-col.span-3:nth-of-type(1) > a:nth-of-type(1)  "Technology ConsultingArchitecture Sprint"
+       "Technology ConsultingArchitecture Sprint" goes to /services/technology-consulting, which does not exist here
+       fix: point every link at a real section, page or file
+  WARN links           div.nav__menu > div.wrap.grid > div.menu-col.span-3:nth-of-type(1) > a:nth-of-type(2)  "Custom Software DevelopmentWeb platforms"
+       "Custom Software DevelopmentWeb platforms" goes to /services/custom-software-development, which does not exist here
+       fix: point every link at a real section, page or file
+  WARN links           div.nav__menu > div.wrap.grid > div.menu-col.span-3:nth-of-type(1) > a:nth-of-type(3)  "AI & Intelligent AutomationLLM integrati"
+       "AI & Intelligent AutomationLLM integrati" goes to /services/ai-intelligent-automation, which does not exist here
+       fix: point every link at a real section, page or file
+  WARN links           div.nav__menu > div.wrap.grid > div.menu-col.span-3:nth-of-type(1) > a:nth-of-type(4)  "Enterprise ApplicationsCRM and ERP imple"
+       "Enterprise ApplicationsCRM and ERP imple" goes to /services/enterprise-applications, which does not exist here
+       fix: point every link at a real section, page or file
+  WARN links           div.nav__menu > div.wrap.grid > div.menu-col.span-3:nth-of-type(2) > a:nth-of-type(1)  "UI/UX & Product DesignProduct discovery,"
+       "UI/UX & Product DesignProduct discovery," goes to /services/ui-ux-design, which does not exist here
+       fix: point every link at a real section, page or file
+  WARN links           div.nav__menu > div.wrap.grid > div.menu-col.span-3:nth-of-type(2) > a:nth-of-type(2)  "Data & AnalyticsData pipelines, Warehous"
+       "Data & AnalyticsData pipelines, Warehous" goes to /services/data-analytics, which does not exist here
+       fix: point every link at a real section, page or file
+  WARN links           div.nav__menu > div.wrap.grid > div.menu-col.span-3:nth-of-type(2) > a:nth-of-type(3)  "Quality EngineeringTest strategy, Automa"
+       "Quality EngineeringTest strategy, Automa" goes to /services/quality-engineering, which does not exist here
+       fix: point every link at a real section, page or file
+  WARN photo-set       div.grid.fill > a.tile.span-3:nth-of-type(2) > div.tile__media > img  "photo-f202328617-500.webp"
+       8 photographs in more than one look: saturation from 0.05 to 0.55; warm and cool photographs mixed (b* -15 to +12); the odd one out is photo-f202328617-500.webp  [1440-31-photo-set.jpg]
+       fix: grade the photographs to one look (light, colour, warmth), or replace the odd one out
+  WARN photo-credit    (the page text)
+       1 library source (wikimedia): the page credits wikimedia; confirm each shows the client's own product, place or people
+       fix: confirm the library photograph shows the client's own product, place or people; otherwise replace it
+  WARN label-centre    header.nav > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary  "Start a project"
+       its label sits 18px off-centre (25px of room at the left, 43px at the right)  [1440-04-label-centre.jpg]
+       fix: centre the label in its button, or fill the empty side with an icon
+  WARN fade-cut        div.ui-win__main > ul.ui-win__rows > li.ui-win__row:nth-of-type(6) > span.ui-avatar  "OP"
+       2 lines of div.ui.ui-panel fade out under its edge ("OP", "DevOps"): drawn at a fraction of #355c3c on #b5ccb4, half-erased  [1440-05-fade-cut.jpg]
+       fix: fit the mock's rows inside its panel (fewer rows, a taller panel), or end the fade below the last whole row: no row half-erased
+  WARN copy-length     section#services  "12 practices. Each one starts from the a"
+       2 sections over 90 words a screen outside the UI mocks ("12 practices. Each one s" 144, "Technologies and platfor" 133); 61 words a screen across the page (733 words in 12 screens): a tech page says it in about 80 or fewer  [1440-22-copy-length.jpg]
+       fix: cut every section to its heading, one line and the product UI: the UI says the rest; no second paragraph, no list of feature sentences
+  WARN button-contrast div.hero-text.grid > div.hero__text.span-5 > div.btn-row > a.btn.btn--secondary  "Book an Architecture Sprint"
+       the button "Book an Architecture Sprint" (#dddddb) stands only 1.27:1 off the ground around it: it reads as part of the ground, or as switched off  [1440-06-button-contrast.jpg]
+       fix: give the button a fill that stands at least 1.5:1 off what is around it, or an outline in the ink
+  WARN visual-empty    div.at-center.fit > div.ui.ui-panel > div.ui-stat__chart > svg.ui-stat__svg  "drawing (svg)"
+       the drawing (svg) is nearly empty at 1440px: 5 colours in its 254x120px, 40.8% one colour (a thin line drawing or a logo can be this plain: look at it)  [1440-36-visual-empty.jpg]
+       fix: make the visual draw at this width: a picture that loads, an effect that renders, or its still fallback; never an empty ground or frame
+  WARN share-meta      head
+       the head lacks og:image: a shared link shows no picture or title of its own
+       fix: copy the head block of starter.html: og tags, twitter:card, the icon and theme-color (references/system.md, Head)
+  WARN action-repeat   header.nav > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary  "start a project"
+       "start a project" shows 2 times on the first screen at 1440px (nav, hero): the nav's button and the hero's; nothing else on the screen may repeat it  [1440-37-action-repeat.jpg]
+       fix: show the action once a screen besides the nav's button: the hero's, the close's or the phone bar's, never all at once
+  WARN hidden-content  div.ui.ui-panel > div.ui-diff__lines > div.ui-diff__ln:nth-of-type(4) > i:nth-of-type(2)  "40"
+       with reduced motion asked for, it stays hidden on this screen (transparent letters) inside a drawn mock: reduced motion must show the finished page  [1440-rm-01-hidden-content.jpg]
+       fix: show the content at rest: the hidden state only under a class the script adds on its live path, never in the plain CSS (prefers-reduced-motion and a script that never runs show the finished page)
+  FAIL hidden-content  h2#lbf-h > span.lbf__pivot  "I"
+       with no IntersectionObserver callback (a script that never gets that far) 2 lines stay hidden on screen 2, 4 s after load (visibility hidden): "Every engagement sta": the page shows it only when a script reveals it  [1440-io-01-hidden-content.jpg]
+       fix: show the content at rest: the hidden state only under a class the script adds on its live path, never in the plain CSS (prefers-reduced-motion and a script that never runs show the finished page)
+  FAIL hidden-content  h2#lbf-h  "Make It Perform."
+       with no IntersectionObserver callback (a script that never gets that far) it stays hidden on screen 3, 4 s after load (visibility hidden): the page shows it only when a script reveals it  [1440-io-02-hidden-content.jpg]
+       fix: show the content at rest: the hidden state only under a class the script adds on its live path, never in the plain CSS (prefers-reduced-motion and a script that never runs show the finished page)
+  WARN hidden-content  figure.mo-pc__visual.mo-pc__visual--lit:nth-of-type(2) > div.ui.ui-panel > div.ui-code__tabs > span.ui-code__tab:nth-of-type(1)  "SQLtenancy.sql"
+       with no IntersectionObserver callback (a script that never gets that far) 38 lines stay hidden on screen 7, 4 s after load (opacity 0) inside a drawn mock: "SQL", "MDadr-004.md", "MD": the page shows it only when a script reveals it  [1440-io-03-hidden-content.jpg]
+       fix: show the content at rest: the hidden state only under a class the script adds on its live path, never in the plain CSS (prefers-reduced-motion and a script that never runs show the finished page)
+  WARN hidden-content  figure.mo-pc__visual.mo-pc__visual--lit:nth-of-type(1) > div.ui.ui-panel > div.ui-checks__head > div.ui-title  "Discovery"
+       with no IntersectionObserver callback (a script that never gets that far) 7 lines stay hidden on screen 8, 4 s after load (opacity 0) inside a drawn mock: "2 of 5", "Stakeholder intervie", "Current systems mapp": the page shows it only when a script reveals it  [1440-io-04-hidden-content.jpg]
+       fix: show the content at rest: the hidden state only under a class the script adds on its live path, never in the plain CSS (prefers-reduced-motion and a script that never runs show the finished page)
+  WARN hidden-content  div.ui-diff__sug > div.ui-diff__ln > span.ui-diff__code > span.k:nth-of-type(2)  "const"
+       with scripts switched off (a blocked or failed script) 4 lines stay hidden on screen 7, 1.5 s after load (opacity 0) inside a drawn mock: "await", "plan", "cfg.timeout": the page shows it only when a script reveals it  [1440-nojs-01-hidden-content.jpg]
+       fix: show the content at rest: the hidden state only under a class the script adds on its live path, never in the plain CSS (prefers-reduced-motion and a script that never runs show the finished page)
+  WARN section-air     section#engagement / section#industries
+       499px of air between the content of these two sections: 128-480px (64-600px WARN) (SR-3)  [1440-rhythm-05-section-air.jpg]
+       fix: keep 128-480px of air between the content of neighbouring sections (112-420px on a phone): the sections' padding (--padt, --padb)
+  FAIL container-edges main#top > section.sc  "Make It Perform.Architecture first, then"
+       the content of section 2 runs 231px from the left and 231px from the right (read from its outermost blocks: no .wrap): the page's container starts at 80px; the margin is 64-120px at 1440px (one container, equal margins, 2px either way) (SR-6)  [1440-rhythm-01-container-edges.jpg]
+       fix: use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone
+  FAIL container-edges main#top > section.sc  "Make It Perform.Architecture first, then"
+       the section needs exactly one in-flow child .wrap (it has 1 in-flow child, 0 .wrap) (SR-6)  [1440-rhythm-02-container-edges.jpg]
+       fix: build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing
+  FAIL container-edges div.wrap > div.mo-mq > div.mo-mq__rail > ul.mo-mq__track:nth-of-type(1)  "ReactNext.jsAngularVueTypeScriptNode.jsP"
+       the page scrolls sideways (1445px wide on a 1440px screen): "ReactNext.jsAngularVueTypeScript" ends at 6420px (SR-6)  [1440-rhythm-03-container-edges.jpg]
+       fix: take the sideways scroll away: nothing wider than the screen (overflow-x: clip on the part that spills)
+  WARN container-edges section#technologies > div.wrap > div.mo-mq > button.loop-pause.mo-mq__pause  "Pause"
+       "Pause" runs 1408-1440px, outside the container lines of section 9 at 80-1360px: full width is for background layers and grounds only (it is in a scroll scene: told as a WARN) (SR-6)  [1440-rhythm-06-container-edges.jpg]
+       fix: keep it inside the container lines (.wrap): full width is for background layers and grounds only
+  WARN container-edges section#technologies > div.wrap > div.mo-mq > button.loop-pause.mo-mq__pause  "Pause"
+       a box runs 1408-1440px, outside the container lines of section 9 at 80-1360px: full width is for background layers and grounds only (it is in a scroll scene: told as a WARN) (SR-6)  [1440-rhythm-07-container-edges.jpg]
+       fix: keep it inside the container lines (.wrap): full width is for background layers and grounds only
+  WARN container-edges div.mo-mq > div.mo-mq__rail > ul.mo-mq__track:nth-of-type(1) > li:nth-of-type(9)  ".NET"
+       ".NET" runs 1366-1411px, outside the container lines of section 9 at 80-1360px: full width is for background layers and grounds only (it is in a scroll scene: told as a WARN) (and 1 more like it: "React") (SR-6)  [1440-rhythm-08-container-edges.jpg]
+       fix: keep it inside the container lines (.wrap): full width is for background layers and grounds only
+  WARN container-edges div.wrap.mo-pc__grid > div.mo-pc__text > ol.mo-pc__steps > li.mo-pc__step:nth-of-type(1)  "01 DiscoveryScope, constraints and risks"
+       5 text blocks start on a left line at x 106, 26px from the container's left: text starts on the container's left, or on one split line (x 623, 732, 841) (also "02 ArchitectureComponents, data ", "03 EngineeringSenior-led deliver", "04 DeploymentReleased in stages ") (it is in a scroll scene: told as a WARN) (SR-6)  [1440-rhythm-09-container-edges.jpg]
+       fix: start the text on the container's left, or on the one split line every split shares
+  FAIL row-lines       section#technologies > div.wrap > div.mo-mq > div.mo-mq__rail  "ReactNext.jsAngularVueTypeScriptNode.jsP"
+       a clipped carousel: its window runs 0-1440px, not on the container at 80-1360px; 1 item cut at rest (SR-7)  [1440-rhythm-04-row-lines.jpg]
+       fix: show every item inside the container, or stack them: no sideways scroller, no half-cut carousel
+  WARN row-lines       section#technologies > div.wrap > div.mo-mq > button.loop-pause.mo-mq__pause  "Pause"
+       "Pause" ends at 1440px, past the container's right line at 1360px (it is in a scroll scene: told as a WARN) (SR-7)  [1440-rhythm-10-row-lines.jpg]
+       fix: end it at the container's right line
+  WARN row-lines       div.mo-mq > div.mo-mq__rail > ul.mo-mq__track:nth-of-type(1) > li:nth-of-type(9)  ".NET"
+       ".NET" ends at 1411px, past the container's right line at 1360px (it is in a scroll scene: told as a WARN) (SR-7)  [1440-rhythm-11-row-lines.jpg]
+       fix: end it at the container's right line
+
+390x844  19 screens  23 FAIL  33 WARN
+  FAIL overlap-text    div#commitments > div.span-5.stack-4 > p.t-lead  "Every engagement is senior-led, from the"
+       lies over the text "Dedicated team" (li:nth-of-type(2) > span.rows__name)  [390-20-overlap-text.jpg]
+       fix: move the box off the text (or the text off the box)
+  FAIL collide         div.group > ul.rows.fill > li:nth-of-type(2) > span.rows__name  "Dedicated team"
+       the words "Dedicated team" lie over "Every engagement is senior-led, ": two lines in one place  [390-21-collide.jpg]
+       fix: on a phone nothing lies on anything else: let the section grow with its content (min-height for its screens, never a fixed height; --hm: 2 when it needs two) or cut what it holds; keep pictures and cards off the buttons; pad the page under a fixed bar by the bar's height (top: the first section; end: the footer)
+  FAIL collide         div.group > ul.rows.fill > li:nth-of-type(2) > span.rows__value  "Monthly"
+       the words "Monthly" lie over "Every engagement is senior-led, ": two lines in one place  [390-22-collide.jpg]
+       fix: on a phone nothing lies on anything else: let the section grow with its content (min-height for its screens, never a fixed height; --hm: 2 when it needs two) or cut what it holds; keep pictures and cards off the buttons; pad the page under a fixed bar by the bar's height (top: the first section; end: the footer)
+  FAIL no-visual       main#top > section.sc  "Make It Perform."
+       no picture, effect or mock in this section; a feature section needs a visual  [390-05-no-visual.jpg]
+       fix: give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits
+  FAIL no-visual       section#services  "12 practices. Each one starts from the a"
+       no picture, effect or mock in this section; a feature section needs a visual  [390-18-no-visual.jpg]
+       fix: give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits
+  FAIL no-visual       section#engagement  "4 engagement models"
+       no picture, effect or mock in this section; a feature section needs a visual  [390-24-no-visual.jpg]
+       fix: give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits
+  FAIL card-layout     section#industries > div.wrap > div.grid.fill  "SaaS"
+       8 of 8 cards drawn one way (one panel, ground, placement and fragment): copies of one card  [390-27-card-layout.jpg]
+       fix: a card layout at most twice on a page: build the other sections another way
+  FAIL heading-scale   h2#lbf-h  "Make It Perform."
+       an h2 at 74.1px, as large as the h1 (39.2px) or larger  [390-06-heading-scale.jpg]
+       fix: size headings by level: the h1 largest, one size per level, each level below the one above
+  FAIL heading-scale   h2#lbf-h  "Make It Perform."
+       h2 headings in 2 sizes, 30px ("Architecture first, then") to 74.1px (x2.47)  [390-07-heading-scale.jpg]
+       fix: size headings by level: the h1 largest, one size per level, each level below the one above
+  FAIL off-grid        div.mo-mq > ul.mo-mq__track > li:nth-of-type(8) > img  "img: java.svg"
+       left edge at 163px, 6px off a common edge of its section at 169px (6 elements, like li:nth-of-type(4)); 5 more in this section off the grid too (img at 185.5px, img at 192px, li:nth-of-type(8) at 163px, li:nth-of-type(22) at 185.5px, ...)  [390-30-off-grid.jpg]
+       fix: move it onto the page margin, or the column edge its section uses
+  FAIL section-gaps    main#top > section.hero.hero--collage / main#top > section.sc
+       111px between these sections, -63% against the median 299px  [390-08-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  FAIL section-gaps    section#architecture-sprint / section#services
+       143px between these sections, -78% against the median 654px of gaps at a change of ground  [390-13-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  FAIL section-gaps    section#technologies / footer#contact
+       864px between these sections (never on one screen), +189% against the median 299px
+       fix: use one gap between sections (all within 25% of each other)
+  WARN nav             header.nav > div.wrap.nav__bar > button.nav__toggle
+       the nav is lopsided: its last item ends 13px inside the content's edge (366px), while its first starts on the other edge  [390-01-nav.jpg]
+       fix: start the nav's first item and end its last on the content's two edges
+  WARN overlap-text    div.at-rise.fit > div.ui.ui-doc > aside.ui-doc__note.ui-panel > div.ui-doc__msg  "The ERP vendor limits API calls per hour"
+       inside div.ui.ui-doc, a box sits on the mock's own text and hides it mid-line ("4. Data and integration") (and 1 more like it: "Risk The ERP vendor limi")  [390-14-overlap-text.jpg]
+       fix: move the box off the text (or the text off the box)
+  WARN cut-text        div.ui-win__main > ul.ui-win__rows > li.ui-win__row:nth-of-type(1) > span.ui-win__st  "Approved"
+       cut 7px at the right by the overflow of section.hero.hero--collage > div.wrap > div.hero-text.grid > div.hero__art.span-6: a fragment run out through its panel's edge (and 2 more like it: "Approved", "Reviewing")  [390-02-cut-text.jpg]
+       fix: give the text room: no overflow clipping a line, no line past its box
+  WARN cut-text        div.at-rise.fit > div.ui.ui-doc > article.ui-doc__page > div.ui-doc__text:nth-of-type(4)  "Stock moves from a nightly export to cha"
+       cut 5px at the bottom by the overflow of section#architecture-sprint > div.wrap > div.grid.grid--top > div.frame.frame--fill: a fragment run out through its panel's edge  [390-15-cut-text.jpg]
+       fix: give the text room: no overflow clipping a line, no line past its box
+  WARN cut-text        div.ui.ui-panel > div.ui-stat__head > div.ui-stat__line > span.ui-stat__num  "240 ms"
+       cut 8px at the top by the overflow of div.wrap > div.grid > a.card.card--open:nth-of-type(1) > div.panel: a fragment run out through its panel's edge (and 2 more like it: "94%", "Under 45 s")  [390-19-cut-text.jpg]
+       fix: give the text room: no overflow clipping a line, no line past its box
+  WARN no-visual       section#architecture-sprint  "The Architecture Sprint"
+       pictures, effects and mocks cover 23% of this section; a feature section needs a visual (about 25% or more)  [390-11-no-visual.jpg]
+       fix: give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits
+  WARN same-action     div.grid.grid--top > div.span-5.stack-4 > p:nth-of-type(2) > a.link  "Book an Architecture Sprint"
+       "Book an Architecture Sprint" is a button in one place and a text link in another: one action in two looks  [390-12-same-action.jpg]
+       fix: show one action one way: the same button wherever it repeats, or a text link everywhere
+  WARN cta             section#engagement  "4 engagement models"
+       a section over 1.5 screens long with no link or button in it  [390-25-cta.jpg]
+       fix: add the action: a button in the hero, one on every priced item, one in the closing section
+  WARN cta             section#technologies  "Technologies and platforms we deliver"
+       a section over 1.5 screens long with no link or button in it  [390-33-cta.jpg]
+       fix: add the action: a button in the hero, one on every priced item, one in the closing section
+  WARN off-grid        div.mo-mq > ul.mo-mq__track > li:nth-of-type(11) > img  "img: android-icon.svg"
+       two common left edges of one section 4px apart: 140px (4 elements, like this one) and 144px (6)  [390-31-off-grid.jpg]
+       fix: move it onto the page margin, or the column edge its section uses
+  WARN off-grid        div.mo-mq > ul.mo-mq__track > li:nth-of-type(2) > img  "img: nextjs.svg"
+       two common left edges of one section 8px apart: 152px (4 elements, like this one) and 144px (6)  [390-32-off-grid.jpg]
+       fix: move it onto the page margin, or the column edge its section uses
+  WARN text-contrast   div.at-rise.fit > div.ui.ui-doc > article.ui-doc__page > div.ui-doc__title:nth-of-type(6)  "5. Delivery estimate"
+       3 lines of text in drawn mocks read under 4.5:1 (2 colour pairs), the worst "5. Delivery estimate" in #f7f7f5 on #f7f7f5 at 1:1  [390-16-text-contrast.jpg]
+       fix: lift the mocks' muted text (labels, meta, initials) to 4.5:1 on their own panel, or set it larger
+  WARN section-gaps    section#how-we-work / section#engagement
+       147px between these sections, -51% against the median 299px  [390-23-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  WARN section-gaps    section#architecture-sprint / section#services
+       uneven space at the edge of a band: 94px outside its edge, 49px inside it (the space on either side of a change of ground reads as one gap only when the two match)  [390-17-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  WARN proximity       section#industries > div.wrap > div.grid.fill  "SaaS"
+       the rows sit 12px apart, about as close as a picture to its own caption (16px): a caption reads with the row below  [390-28-proximity.jpg]
+       fix: set the gap between rows at twice the gap between a picture and its caption or more
+  WARN photo-set       div.grid.fill > a.tile.span-3:nth-of-type(2) > div.tile__media > img  "photo-f202328617-500.webp"
+       8 photographs in more than one look: saturation from 0.11 to 0.54; warm and cool photographs mixed (b* -9 to +13); the odd one out is photo-f202328617-500.webp  [390-29-photo-set.jpg]
+       fix: grade the photographs to one look (light, colour, warmth), or replace the odd one out
+  WARN heading-align   h2#lbf-h  "Make It Perform."
+       5 section headings sit on the left, 2 centred: "Make It Perform.", "Architecture first, then"  [390-09-heading-align.jpg]
+       fix: set every section heading in one place: all on the left grid, or all centred
+  WARN label-centre    header.nav > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary  "Start a project"
+       its label sits 18px off-centre (13px of room at the left, 31px at the right)  [390-03-label-centre.jpg]
+       fix: centre the label in its button, or fill the empty side with an icon
+  WARN button-contrast div.hero-text.grid > div.hero__text.span-5 > div.btn-row > a.btn.btn--secondary  "Book an Architecture Sprint"
+       the button "Book an Architecture Sprint" (#dddddb) stands only 1.27:1 off the ground around it: it reads as part of the ground, or as switched off  [390-04-button-contrast.jpg]
+       fix: give the button a fill that stands at least 1.5:1 off what is around it, or an outline in the ink
+  WARN empty-area      main#top > section.sc  "Make It Perform."
+       47% of the section is empty: 176px of empty rows between its content, 176px under its last (p), in its 748px of rows (WARN over 35%, FAIL over 50%)  [390-10-empty-area.jpg]
+       fix: fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)
+  WARN empty-area      section#engagement  "4 engagement models"
+       47% of the section is empty: 256px of empty rows between its content, 480px under its last (li:nth-of-type(5)), in its 1544px of rows (WARN over 35%, FAIL over 50%)  [390-26-empty-area.jpg]
+       fix: fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)
+  WARN empty-area      section#technologies  "Technologies and platforms we deliver"
+       44% of the section is empty: 688px under its last (div.mo-mq), in its 1544px of rows (WARN over 35%, FAIL over 50%)  [390-34-empty-area.jpg]
+       fix: fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)
+  FAIL hero-screen     main#top > section.hero.hero--collage  "Software and AI engineering, architectur"
+       the hero ends at 855px on a 844px screen, 11px below the fold: it ends at the fold, 1px either way (SR-1)  [390-rhythm-01-hero-screen.jpg]
+       fix: make the hero exactly one screen (height: 100svh, its content fitted inside), never taller or shorter
+  FAIL section-height  footer#contact  "Tell us what you’re buildingWe reply wit"
+       the section is 1623px tall (1.9 screens), 65px short of two screens (1688px): every section after the hero is one screen or two, 2px either way (SR-2)  [390-rhythm-03-section-height.jpg]
+       fix: set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit
+  FAIL section-height  main#top > section.sc  "Make It Perform.Architecture first, then"
+       the section starts at 855px, 11px below the screen grid (1 x 844px): sections start on whole screens (SR-2)  [390-rhythm-04-section-height.jpg]
+       fix: make every section above it exactly one or two screens tall, so this one starts on a whole screen
+  FAIL section-height  section#architecture-sprint  "The Architecture SprintFixed scope. Fixe"
+       the section starts at 1699px, 11px below the screen grid (2 x 844px): sections start on whole screens (SR-2)  [390-rhythm-05-section-height.jpg]
+       fix: make every section above it exactly one or two screens tall, so this one starts on a whole screen
+  FAIL section-height  section#services  "12 practices. Each one starts from the a"
+       the section starts at 2543px, 11px below the screen grid (3 x 844px): sections start on whole screens (and 6 more like it: "3 systems in productionC", "The 5 phases of every en", "4 engagement modelsEvery") (SR-2)  [390-rhythm-06-section-height.jpg]
+       fix: make every section above it exactly one or two screens tall, so this one starts on a whole screen
+  FAIL section-air     section#engagement / section#industries
+       664px of air between the content of these two sections: 112-420px (56-560px WARN) (SR-3)  [390-rhythm-07-section-air.jpg]
+       fix: keep 128-480px of air between the content of neighbouring sections (112-420px on a phone): the sections' padding (--padt, --padb)
+  WARN section-air     section#engagement  "4 engagement modelsEvery model runs on t"
+       screen group 2 of this two-screen section fills 29.7% of a screen: 40% or more (25% WARN) (SR-3)  [390-rhythm-12-section-air.jpg]
+       fix: fill the section to 55%: more content, a picture or a background layer, or merge it into the section above as its last block
+  FAIL one-section     main#top > section.sc > div.sc__stage > div.lbf__ground  "Architecture first, then the code.Every "
+       a band: a box 100% of the section wide on a ground of its own that holds the heading or the intro: the section's own ground is the band (SR-4)  [390-rhythm-08-one-section.jpg]
+       fix: put every block of <main> in a <section>, and give a band its own section instead of a ground inside one
+  FAIL one-heading     div.sc__stage > div.lbf__ground > div.lbf__next > h2  "Architecture first, then the code."
+       the section holds 2 h2 headings: one per section, first in its .wrap (SR-5)  [390-rhythm-09-one-heading.jpg]
+       fix: give each section one h2, first in its .wrap, and the hero only its h1
+  FAIL container-edges main#top > section.sc  "Make It Perform.Architecture first, then"
+       the section needs exactly one in-flow child .wrap (it has 1 in-flow child, 0 .wrap) (SR-6)  [390-rhythm-10-container-edges.jpg]
+       fix: build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing
+  WARN container-edges main#top > section.sc > div.sc__stage > div.lbf__ground  "Architecture first, then the code.Every "
+       a box runs 0-390px, outside the container lines of section 2 at 24-366px: full width is for background layers and grounds only (it is in a scroll scene: told as a WARN) (SR-6)  [390-rhythm-13-container-edges.jpg]
+       fix: keep it inside the container lines (.wrap): full width is for background layers and grounds only
+  WARN container-edges div.wrap > div.mo-mq > ul.mo-mq__track > li:nth-of-type(9)  ".NET"
+       ".NET" runs 346-386px, outside the container lines of section 9 at 24-366px: full width is for background layers and grounds only (it is in a scroll scene: told as a WARN) (SR-6)  [390-rhythm-14-container-edges.jpg]
+       fix: keep it inside the container lines (.wrap): full width is for background layers and grounds only
+  WARN container-edges div.sc__stage > div.lbf__ground > div.lbf__next > h2  "Architecture first, then the code."
+       1 text block starts on a left line at x 83, 59px from the container's left: text starts on the container's left, or on one split line (x 177, 207, 238) (it is in a scroll scene: told as a WARN) (SR-6)  [390-rhythm-15-container-edges.jpg]
+       fix: start the text on the container's left, or on the one split line every split shares
+  WARN container-edges div.sc__stage > div.lbf__ground > div.lbf__next > h2  "Architecture first, then the code."
+       the h2 starts 59px right of the container's left: every h1 and h2 starts on it, 2px either way (it is in a scroll scene: told as a WARN) (and 4 more like it: x 77, "Make It Perform.", x 50) (SR-6)  [390-rhythm-16-container-edges.jpg]
+       fix: start the text on the container's left, or on the one split line every split shares
+  WARN container-edges h2#lbf-h  "Make It Perform."
+       "Make It Perform." is set centred across 390px, over half the 342px container: text that wide is set left (it is in a scroll scene: told as a WARN) (SR-6)  [390-rhythm-17-container-edges.jpg]
+       fix: set the text left (text-align: start)
+  WARN container-edges div.sc__stage > div.lbf__ground > div.lbf__next > p  "Every engagement starts with a written d"
+       "Every engagement starts with a w" is set centred across 342px, over half the 342px container: text that wide is set left (it is in a scroll scene: told as a WARN) (and 1 more like it: "Architecture first, then") (SR-6)  [390-rhythm-18-container-edges.jpg]
+       fix: set the text left (text-align: start)
+  WARN container-edges main#top > section.sc > div.sc__stage > div.lbf__ground  "Architecture first, then the code.Every "
+       a box over half the container wide runs 0-390px, not on the container's lines at 24-366px (it is in a scroll scene: told as a WARN) (SR-6)  [390-rhythm-19-container-edges.jpg]
+       fix: run the picture or box from the container's left line to its right line, or put it in a row or a split
+  WARN row-lines       section#technologies > div.wrap > div.mo-mq > ul.mo-mq__track  "ReactNext.jsAngularVueTypeScriptNode.jsP"
+       a row of 2 items: its first item starts at 0px, the container's left line at 24px; its last item ends at 249px, the container's right line at 366px (2px either way) (it is in a scroll scene: told as a WARN) (SR-7)  [390-rhythm-20-row-lines.jpg]
+       fix: start the row's first item on the container's left line and end its last on the right line, every item one height
+  WARN row-lines       section#technologies > div.wrap > div.mo-mq > ul.mo-mq__track  "ReactNext.jsAngularVueTypeScriptNode.jsP"
+       a row of 3 items: its first item starts at 0px, the container's left line at 24px (2px either way) (it is in a scroll scene: told as a WARN) (SR-7)  [390-rhythm-21-row-lines.jpg]
+       fix: start the row's first item on the container's left line and end its last on the right line, every item one height
+  WARN row-lines       div.wrap > div.mo-mq > ul.mo-mq__track > li:nth-of-type(9)  ".NET"
+       ".NET" ends at 386px, past the container's right line at 366px (it is in a scroll scene: told as a WARN) (SR-7)  [390-rhythm-22-row-lines.jpg]
+       fix: end it at the container's right line
+  FAIL split-pair      div.wrap > div.group > ul.rows.fill > li:nth-of-type(3)  "Staff augmentationVetted engineers added"
+       the split's columns are off the page's one pair of lines: its right column starts at x 258, on none of the split lines 177 (k=5), 207 (k=6), 238 (k=7) (SR-8)  [390-rhythm-11-split-pair.jpg]
+       fix: start every split's right column on one shared line (wrap.left + k x (width + 24) / 12, k 5, 6 or 7; 6 on a place page) and end the left one 24px before it
+
+first screen at 1280, 1152, 1024, 896, 768  0 FAIL  0 WARN
+
+the page at 320x640, walked for what runs past the screen's edge  3 FAIL
+  FAIL collide         [320] div.group > ul.rows.fill > li:nth-of-type(2) > span.rows__name  "Dedicated team"
+       the words "Dedicated team" lie over "Every engagement is senior-led, ": two lines in one place  [narrow-320-01-collide.jpg]
+       fix: on a phone nothing lies on anything else: let the section grow with its content (min-height for its screens, never a fixed height; --hm: 2 when it needs two) or cut what it holds; keep pictures and cards off the buttons; pad the page under a fixed bar by the bar's height (top: the first section; end: the footer)
+  FAIL collide         [320] div.group > ul.rows.fill > li:nth-of-type(2) > span.rows__value  "Monthly"
+       the words "Monthly" lie over "senior-led": two lines in one place  [narrow-320-02-collide.jpg]
+       fix: on a phone nothing lies on anything else: let the section grow with its content (min-height for its screens, never a fixed height; --hm: 2 when it needs two) or cut what it holds; keep pictures and cards off the buttons; pad the page under a fixed bar by the bar's height (top: the first section; end: the footer)
+  FAIL collide         [320] div.group > ul.rows.fill > li:nth-of-type(3) > span.rows__name  "Staff augmentation"
+       the words "Staff augmentation" lie over "Every engagement is senior-led, ": two lines in one place  [narrow-320-03-collide.jpg]
+       fix: on a phone nothing lies on anything else: let the section grow with its content (min-height for its screens, never a fixed height; --hm: 2 when it needs two) or cut what it holds; keep pictures and cards off the buttons; pad the page under a fixed bar by the bar's height (top: the first section; end: the footer)
+
+checks
+  PASS assets                 PASS shader-lint            PASS gl-fallback            
+  PASS empty-visual           PASS hero-fill              PASS flush                  
+  PASS placeholder            PASS sample-label           PASS caption                
+  PASS credit-wall            WARN nav                    PASS nav-covers             
+  PASS spill                  FAIL off-viewport           PASS fold-card              
+  PASS hover-spill            FAIL overlap-text           FAIL collide                
+  PASS tap-size               PASS row-gap                WARN cut-text               
+  PASS fold-cut               WARN marquee                WARN scroll-linked          
+  WARN scroll-reveal          PASS pinned                 PASS loop-pause             
+  PASS reduced-motion         FAIL hidden-content         PASS webgl                  
+  FAIL no-visual              PASS text-only              PASS card-visual            
+  PASS hidden-visual          PASS card-family            FAIL card-layout            
+  PASS nesting                PASS effect-repeat          PASS ui-fit                 
+  PASS ui-centre              PASS dark-ground            PASS button-styles          
+  PASS button-shape           WARN same-action            PASS button-picture         
+  WARN cta                    PASS pricing-tiers          PASS copy-headline          
+  PASS copy-fact              FAIL copy-headings          PASS copy-buttons           
+  PASS copy-actions           FAIL heading-scale          PASS stagger                
+  PASS top-stagger            FAIL off-grid               PASS col-edge               
+  PASS right-edge             PASS centre-axis            PASS tilt                   
+  PASS contrast               WARN text-contrast          PASS body-size              
+  PASS busy-ground            FAIL section-gaps           WARN proximity              
+  PASS hole                   WARN links                  PASS forms                  
+  PASS photo-upscale          WARN photo-set              WARN photo-credit           
+  PASS nav-family             PASS nav-labels             PASS link-styles            
+  WARN heading-align          WARN label-centre           PASS fake-button            
+  PASS stranded-action        PASS orphan                 PASS unit-break             
+  PASS tab-wrap               PASS effects-fit            WARN fade-cut               
+  PASS photo-weight           WARN copy-length            PASS nav-current            
+  PASS progress-bar           PASS photo-repeat           WARN button-contrast        
+  PASS photo-print            PASS grounds                PASS split-align            
+  PASS fact-agree             PASS fold-action            PASS action-count           
+  PASS one-screen             PASS hover                  PASS hover-move             
+  PASS product-shown          PASS same-object            PASS font-load              
+  PASS visual-caption         WARN visual-empty           PASS effect-kind            
+  PASS hero-enter             PASS moment-none            PASS street-number          
+  PASS postcode               PASS coordinates            PASS company-number         
+  PASS phone-number           FAIL hero-screen            FAIL section-height         
+  FAIL section-air            FAIL one-section            FAIL one-heading            
+  FAIL container-edges        FAIL row-lines              FAIL split-pair             
+  PASS motion-layer           PASS count-text             PASS loop-cycle             
+  PASS section-tile           FAIL empty-area             PASS a11y-name              
+  PASS img-alt                PASS field-label            PASS heading-order          
+  PASS tabindex               PASS focus-ring             PASS focus-visible          
+  PASS focus-hidden           PASS skip-link              PASS menu-toggle            
+  PASS lang                   PASS page-meta              WARN share-meta             
+  WARN action-repeat          PASS map-link               PASS open-now               
+  PASS assumed                PASS run-on                 PASS form-fields            
+  PASS form-send              
+
+total  41 FAIL  82 WARN  (crops and report.json in C:\Users\ADMIN\AppData\Local\Temp\taste-skill-consistency\localhost-3100)

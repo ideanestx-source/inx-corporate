@@ -1,0 +1,22 @@
+1440x900  lines x 80 and 1360, nav 72px, one screen 900px
+  bleed-one-side   #technologies ul.mo-mq__track.mo-mq__clone "ReactNext.jsAngularVueType: runs from x 6493.4 out to the right viewport edge; the left side stays at 80
+  overflow-x       page: the page scrolls sideways
+  hero-maxchars    page: with a 47-character h1 the page scrolls sideways
+1024x768  lines x 80 and 944, nav 72px, one screen 768px
+  bleed-one-side   #technologies ul.mo-mq__track.mo-mq__clone "ReactNext.jsAngularVueType: runs from x 6493.4 out to the right viewport edge; the left side stays at 80
+  overflow-x       page: the page scrolls sideways
+  hero-maxchars    page: with a 47-character h1 the page scrolls sideways
+820x1180  lines x 48 and 772, nav 72px, one screen 1180px
+  bleed-one-side   #technologies ul.mo-mq__track.mo-mq__clone "ReactNext.jsAngularVueType: runs from x 6228.9 out to the right viewport edge; the left side stays at 48
+  neighbour        #technologies section.section "Technologies and platforms we de": framed, 206px of #industries section.section "8 industries we build forSaaSLog" shows
+  overflow-x       page: the page scrolls sideways
+  hero-maxchars    page: with a 47-character h1 the page scrolls sideways
+768x1024  lines x 48 and 720, nav 72px, one screen 1024px
+  bleed-one-side   #technologies ul.mo-mq__track.mo-mq__clone "ReactNext.jsAngularVueType: runs from x 6228.9 out to the right viewport edge; the left side stays at 48
+  neighbour        #technologies section.section "Technologies and platforms we de": framed, 281px of #industries section.section "8 industries we build forSaaSLog" shows
+  overflow-x       page: the page scrolls sideways
+  hero-maxchars    page: with a 47-character h1 the page scrolls sideways
+390x844  lines x 24 and 366, nav 56px, one screen 844px
+  sparse           #technologies section.section "Technologies and platforms we de": its content fills 49% of its screen; merge it or give it its visual (0.55 is the aim)
+  hero-fold        section.hero.hero--collage section.hero.hero--collage "Software and AI: ends at y 855, past the fold (844): 1.01 screens tall
+  hero-maxchars    section.hero.hero--collage section.hero.hero--collage "Software and AI: with a 47-character h1 (heroes.json maxChars): ends at y 855, past the fold (844): 1.01 screens tall

@@ -1,0 +1,27 @@
+[
+  {
+    "check": "no-visual",
+    "target": "section.sc \"Make t Perform.\"",
+    "reason": "The big scene (letter-bar-floods-the-ground) is the page's one effect: by design it holds one statement and no picture (its index entry: 'no pictures')."
+  },
+  {
+    "check": "empty-area",
+    "target": "main#top > section.sc",
+    "reason": "The big scene centres one display statement on an empty ground at rest; the space is the scene's stage before the stem floods it."
+  },
+  {
+    "check": "container-edges",
+    "target": "main#top > section.sc",
+    "reason": "The big scene's statement is centred on the screen so its pivot letter sits on the centre line, as the scene requires; it is not a wrap-aligned block."
+  },
+  {
+    "check": "copy-headings",
+    "target": "h2#lbf-h",
+    "reason": "The scene statement is the client's tagline 'Make It Perform.' (BRIEF.md section 5, D25): the page's one brand line; the h1 names the category."
+  },
+  {
+    "check": "row-lines",
+    "target": "div.mo-mq__rail",
+    "reason": "The marquee-row is a dealt moment that scrolls a row of tool names past the screen edge by design; it pauses under the pointer and has a pause button."
+  }
+]

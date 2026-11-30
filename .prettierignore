@@ -1,0 +1,11 @@
+node_modules
+.next
+.turbo
+out
+build
+pnpm-lock.yaml
+BRIEF.md
+.claude
+.taste-skill
+.archive
+apps/web/public/assets
