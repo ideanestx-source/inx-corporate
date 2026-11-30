@@ -2,7 +2,9 @@ import type { Metadata, Viewport } from "next";
 import { JetBrains_Mono, Manrope, Newsreader } from "next/font/google";
 import { Footer } from "@/components/site/Footer";
 import { Header } from "@/components/site/Header";
-import { SITE } from "@/config/site";
+import { JsonLd } from "@/components/page/Page";
+import { ALLOW_INDEXING, SITE } from "@/config/site";
+import { organizationLd } from "@/lib/seo";
 import "./globals.css";
 
 /*
@@ -27,7 +29,7 @@ export const metadata: Metadata = {
   description:
     "INX is a Chennai technology consulting and engineering firm. We design the architecture first, then deliver software, AI and enterprise systems, led by senior engineers.",
   // PREVIEW SAFETY: keep the preview out of search engines until Sai says go live (phase 9).
-  robots: { index: false, follow: false },
+  robots: { index: ALLOW_INDEXING, follow: ALLOW_INDEXING },
   openGraph: {
     type: "website",
     siteName: SITE.name,
@@ -43,6 +45,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={serif.variable + " " + sans.variable + " " + mono.variable}>
       <body>
+        <JsonLd data={organizationLd()} />
         <Header />
         <main id="main">{children}</main>
         <Footer />

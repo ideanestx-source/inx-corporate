@@ -7,7 +7,7 @@ export const INSIGHTS: Insight[] = [
     legacySlug: "saas-multi-tenancy-architecture-decisions",
     title: "SaaS multi-tenancy: the architecture decisions that compound",
     description:
-      "Tenant isolation, configuration, noisy neighbours and migration paths: the early multi-tenancy decisions that set a SaaS platform’s cost, compliance posture and ceiling.",
+      "Tenant isolation, configuration, noisy neighbours and migration paths: the early multi-tenancy decisions that set a SaaS platform’s cost and ceiling.",
     keyword: "SaaS multi-tenancy architecture",
     category: "Architecture",
     published: "2025-05-01",
@@ -86,7 +86,7 @@ export const INSIGHTS: Insight[] = [
     legacySlug: "mvp-to-production-the-transition-no-one-plans-for",
     title: "MVP to production: the transition no one plans for",
     description:
-      "An MVP tests a hypothesis; a production system serves customers. Why the transition between them needs its own architectural review, plan and rewrite-or-extend decisions.",
+      "An MVP tests a hypothesis; a production system serves customers. Why the move between them needs its own architectural review and plan.",
     keyword: "MVP to production",
     category: "Product",
     published: "2025-06-01",
@@ -165,7 +165,7 @@ export const INSIGHTS: Insight[] = [
     legacySlug: "technical-debt-compounds-faster-than-growth",
     title: "Technical debt compounds faster than growth",
     description:
-      "Why technical debt acts as a multiplier on every change, why it becomes invisible to the people closest to it, and how to make its reduction planned engineering work.",
+      "Why technical debt multiplies the cost of every change, why it hides from the people closest to it, and how to make reducing it planned work.",
     keyword: "managing technical debt",
     category: "Engineering",
     published: "2024-11-01",
@@ -253,7 +253,7 @@ export const INSIGHTS: Insight[] = [
     legacySlug: "staff-augmentation-vs-outsourcing",
     title: "Staff augmentation vs outsourcing: which model fits",
     description:
-      "Augmentation adds capacity under your management; outsourcing transfers delivery of a defined scope. How to choose by locating the real gap in your engineering organisation.",
+      "Augmentation adds capacity under your management; outsourcing transfers a defined scope. How to choose by locating the real gap in your team.",
     keyword: "staff augmentation vs outsourcing",
     category: "Teams",
     published: "2025-03-01",

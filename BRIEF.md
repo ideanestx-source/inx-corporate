@@ -44,6 +44,24 @@
 | D29 | Hero v3 and technology orbit, 2026-11-29 | Hero is a dark stage with a slow aurora in the logo colours, a centred bold headline (Perform. in a shimmering gradient), the architecture map rising in 3D perspective, and two floating proof cards (1.8 s to 240 ms; 78% to 94%) that drift with the pointer. Technologies orbit the INX mark on three rings at different speeds and directions, logos upright, paused on hover, listed for screen readers, still under reduced motion. |
 | D24 | Tailwind | Loaded without preflight and with the `tw:` prefix, so it never collides with kit classes (its `start-7` shifted the kit grid by 28px). |
 
+### Full-site build decisions (2026-11-30, Claude; for Sai to review)
+
+| # | Topic | Decision |
+|---|---|---|
+| D30 | Content model | **Typed TypeScript modules in `apps/web/src/content/`** (`services`, `industries`, `caseStudies`, `insights`, `legal`, `roles`, with shapes in `types.ts`), joined to `src/config` by slug. Replaces the brief's MDX + Zod plan (section 2): the compiler checks every field and nothing is parsed at runtime. Headings mark their one emphasis with `*asterisks*`. |
+| D31 | Interior page system | Every non-home page is built from shared parts in `src/components/page/` (PageHero on the homepage's dark aurora stage, Breadcrumbs with BreadcrumbList JSON-LD, SectionHead, PointGrid, Steps, Faq, CtaBand, StoryCard, RelatedCaseStudies, TechTiles, Placeholder, Share, CaseFilter, LegalPage). New CSS sits in one labelled block per page group in `globals.css`. Interactions are hover, scroll and click only. |
+| D32 | Placeholders | Anything not yet supplied shows a visible dashed tag, **"Placeholder: to be supplied by INX"**, and carries a code comment. Migrated articles show **"Draft: pending review by INX"**, and legal pages show **"Draft: pending legal review"**. |
+| D33 | Forms | Server actions (`src/lib/actions.ts`) validate on the server (`lib/validate.ts`, shared specs in `lib/formSpecs.ts`). Email goes through Resend's HTTP API **only if `RESEND_API_KEY` is set**. Turnstile runs **only if both keys are set**. A honeypot is always on. Without Resend the form shows **"Not yet connected: nothing was sent"** and the email address to use instead. Success is never faked. CVs are shared as links: there are no file uploads. Variables are listed in `apps/web/.env.example`. |
+| D34 | Architecture Sprint location | The Sprint is featured at **`/services/technology-consulting#architecture-sprint`**. The announcement bar, mega-menu card and the homepage hero and close links now point there instead of `/#sprint`. Sprint booking buttons go to `/contact?service=Architecture%20Sprint`, which preselects the service. |
+| D35 | Service template | All twelve practices share `/services/[slug]`. Technology consulting swaps "What we deliver" for the Sprint feature (its five deliverables). Staff augmentation adds the section 7 blocks (roles grid, four-step process, three models, commitments, "Hire engineers" form) instead of using a separate route. |
+| D36 | Internal links | Literal internal links use `next/link` (lint rule `no-html-link-for-pages`). Homepage anchors were converted mechanically, with no visual change. |
+| D37 | Redirect judgement calls (Sai to confirm) | 301s live in `next.config.ts`. `/products` → `/services`, `/labs` → `/insights`, `/technologies` → `/#technology`, `/partnerships` and `/why-inx` → `/about`. `/games`, `/services/game-development` and `/industries/gaming-software-development` → games.ideanestx.com, and `/store` → store.ideanestx.com (**both subdomains are not live yet**). The 11 articles not yet migrated → `/insights`. |
+| D38 | Indexing switch | `ALLOW_INDEXING` in `config/site.ts` drives both the layout's robots meta and `robots.txt`. It stays `false` (noindex, disallow all) until Sai says go live. Organization JSON-LD is emitted once, from the root layout. |
+| D39 | Case-study figures | Only section 8a outcomes are shown. Extra figures on the live pages were left out pending Sai's confirmation: dispatch driver location updates "sub-5-second" and a "30% increase in daily volume"; multi-location "three POS systems" (written as "several"). |
+| D40 | Leadership | Names only. Titles, biographies, photos and LinkedIn URLs are placeholders, and the site does not call them founders until confirmed. |
+| D41 | Insight dates | The live articles show only a month, so the 1st of that month is used (`published` in `content/insights.ts`). |
+| D42 | Not in this pass | Newsletter sign-up (Zoho Campaigns), LinkedIn and YouTube embeds, the cookie consent banner and GA4, and Open Graph images. The cookie notice states that analytics stays off until a consent mechanism exists. |
+
 ### Email addresses (both sites)
 
 | Address | Purpose | Where it appears |
@@ -55,8 +73,8 @@
 
 ### Implementation notes (Claude)
 
-- **Design tokens** live in the kit (`public/assets/system.css`) plus the dealt `:root` palette in `apps/web/src/app/layout.tsx`. One source of truth, per D19.
-- Verify every page with the skill's checkers against the running site (`check.mjs`, `consistency.mjs`, `copy-lint.mjs`, `gate.mjs`; commands in `.claude/skills/design-taste-frontend/SKILL.md` section 4) and with `playwright-cli`.
+- **Design tokens** live in `apps/web/src/app/globals.css` (`@theme` and `:root`), per D27. The taste kit's `system.css` no longer runs on the site (superseded note from D19).
+- Verify pages against the running production build (`next start -p 3100`) at 1440 and 375 widths: no sideways scroll, one h1, no console errors, and reduced motion leaves no content hidden.
 - **Live-site facts found on read (2026-11-26):** 4 case studies (below in section 8a), old URL list for redirects (section 11a). The current site uses "Senior-only" and "staffed exclusively with senior engineers" in many places, and "Build Systems That Perform" in the title and footer. Neither may carry over.
 
 ---

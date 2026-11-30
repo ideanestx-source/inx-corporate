@@ -17,6 +17,9 @@ import { INDUSTRIES, INDUSTRY_PHOTO } from "@/config/industries";
 import { PRACTICE_GROUPS, PRACTICES } from "@/config/practices";
 import { TECH_STACK } from "@/config/techstack";
 
+/* Homepage keeps the layout's default title; it only adds its canonical URL (brief section 11). */
+export const metadata = { alternates: { canonical: "/" } };
+
 /*
  * Homepage (brief section 5). Every figure is real: the proof numbers come from Sai (D6) and the
  * results from the documented case studies. Photographs are licensed stand-ins (D26, /credits).

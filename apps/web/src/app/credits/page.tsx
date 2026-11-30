@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
+import { PageHero } from "@/components/page/Page";
 
 export const metadata: Metadata = {
   title: "Photo credits",
+  description: "Credits and licences for the stand-in photographs used on the INX website.",
+  alternates: { canonical: "/credits" },
   robots: { index: false, follow: false },
 };
 
@@ -28,37 +31,44 @@ async function loadCredits(): Promise<Photo[]> {
 export default async function Credits() {
   const photos = await loadCredits();
   return (
-    <section className="section" aria-labelledby="credits-h">
-      <div className="wrap">
-        <div className="section-head">
-          <h1 id="credits-h">Photo credits</h1>
+    <>
+      <PageHero
+        crumbs={[{ name: "Photo credits", href: "/credits" }]}
+        kicker="Credits"
+        title="Photo *credits*"
+        lead={
           <p>
             These photographs stand in until INX&rsquo;s own are ready. They show the industries INX
             works in, not INX&rsquo;s clients or team.
           </p>
-        </div>
-        <ul className="rows">
-          {photos.map((p) => (
-            <li key={p.id}>
-              <span className="rows__name">{p.alt}</span>
-              <p>
-                {p.by} &middot;{" "}
-                {p.licenceUrl ? (
-                  <a className="link" href={p.licenceUrl} rel="noopener noreferrer">
-                    {p.licence}
+        }
+        compact
+      />
+      <section className="section" aria-label="Photograph credits">
+        <div className="wrap">
+          <ul className="credits">
+            {photos.map((p) => (
+              <li key={p.id}>
+                <b>{p.alt}</b>
+                <p>
+                  {p.by} &middot;{" "}
+                  {p.licenceUrl ? (
+                    <a className="link" href={p.licenceUrl} rel="noopener noreferrer">
+                      {p.licence}
+                    </a>
+                  ) : (
+                    p.licence
+                  )}{" "}
+                  &middot;{" "}
+                  <a className="link" href={p.page} rel="noopener noreferrer">
+                    {p.source}
                   </a>
-                ) : (
-                  p.licence
-                )}{" "}
-                &middot;{" "}
-                <a className="link" href={p.page} rel="noopener noreferrer">
-                  {p.source}
-                </a>
-              </p>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
+                </p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    </>
   );
 }

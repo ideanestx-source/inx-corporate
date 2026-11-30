@@ -1,3 +1,9 @@
+/**
+ * PREVIEW SAFETY: false keeps every page noindex and robots.txt closed (layout.tsx and robots.ts read it).
+ * Flip to true only when Sai says go live (brief phase 9).
+ */
+export const ALLOW_INDEXING = false;
+
 /** Company facts — single source. Values come from Sai (BRIEF.md decisions log). No phone number by decision D9. */
 export const SITE = {
   name: "INX",

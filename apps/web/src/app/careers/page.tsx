@@ -7,7 +7,7 @@ import { pageMeta } from "@/lib/seo";
 export const metadata = pageMeta({
   title: "Careers at INX: Software Engineering Jobs in Chennai",
   description:
-    "Software engineering jobs in Chennai at INX: architecture-first delivery, senior-led code review and documented work. See open roles or send a general application.",
+    "Software engineering jobs in Chennai at INX: architecture-first delivery, senior-led code review and documented work. See open roles or apply in general.",
   path: "/careers",
 });
 
