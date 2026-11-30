@@ -1,0 +1,108 @@
+"use client";
+
+import { useActionState, useSyncExternalStore } from "react";
+import { submitContact } from "@/lib/actions";
+import {
+  BUDGET_OPTIONS,
+  CONTACT_SPEC,
+  IDLE,
+  SERVICE_OPTIONS,
+  TIMELINE_OPTIONS,
+} from "@/lib/formSpecs";
+import { Field, FormStatus, Honeypot, Sent, Submit, Turnstile, labelsOf } from "./Fields";
+
+const F = "contact";
+const noop = () => () => {};
+
+/** The qualifying project enquiry (brief section 8). `?service=Architecture%20Sprint` preselects a service. */
+export function ContactForm() {
+  const [state, action] = useActionState(submitContact, IDLE);
+  const preset = useSyncExternalStore(
+    noop,
+    () => {
+      const s = new URLSearchParams(location.search).get("service") ?? "";
+      return (SERVICE_OPTIONS as readonly string[]).includes(s) ? s : "";
+    },
+    () => "",
+  );
+
+  if (state.status === "sent") {
+    return (
+      <Sent>
+        <p className="form-sent-title">Thank you. Your enquiry has been sent.</p>
+        <p>We reply within one business day.</p>
+      </Sent>
+    );
+  }
+
+  return (
+    <form action={action} className="form" noValidate>
+      <p className="form-note field-wide">All fields are required unless marked optional.</p>
+      <FormStatus form={F} state={state} labels={labelsOf(CONTACT_SPEC)} />
+      <Field form={F} state={state} name="name" label="Full name" required autoComplete="name" />
+      <Field form={F} state={state} name="company" label="Company" autoComplete="organization" />
+      <Field
+        form={F}
+        state={state}
+        name="email"
+        label="Work email"
+        type="email"
+        required
+        autoComplete="email"
+        wide
+      />
+      <Field
+        form={F}
+        state={state}
+        name="service"
+        label="Service needed"
+        as="select"
+        options={SERVICE_OPTIONS}
+        required
+        defaultValue={preset}
+        wide
+      />
+      <Field
+        form={F}
+        state={state}
+        name="budget"
+        label="Budget range"
+        as="select"
+        options={BUDGET_OPTIONS}
+        required
+      />
+      <Field
+        form={F}
+        state={state}
+        name="timeline"
+        label="Timeline"
+        as="select"
+        options={TIMELINE_OPTIONS}
+        required
+      />
+      <Field
+        form={F}
+        state={state}
+        name="message"
+        label="Project details"
+        as="textarea"
+        rows={6}
+        hint="What you are building, the systems involved and what a good outcome looks like."
+        required
+        wide
+      />
+      <Honeypot />
+      <Turnstile />
+      <div className="form-actions field-wide">
+        <Submit>Send enquiry</Submit>
+        <p className="form-fine">
+          We use these details only to reply to your enquiry. See our{" "}
+          <a className="link" href="/privacy">
+            privacy notice
+          </a>
+          .
+        </p>
+      </div>
+    </form>
+  );
+}
