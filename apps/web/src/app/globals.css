@@ -3027,6 +3027,377 @@
   }
 }
 
+/* ───────────── Industries and How we work ───────────── */
+@layer components {
+  .ind-photo {
+    position: relative;
+    margin: 0;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: 0 40px 80px -40px rgb(0 0 0 / 0.7);
+  }
+  .ind-photo img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+  .ind-photo figcaption {
+    position: absolute;
+    left: 12px;
+    bottom: 12px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgb(6 6 10 / 0.7);
+    backdrop-filter: blur(6px);
+    font-size: 12px;
+    color: #d6d5de;
+  }
+  .ind-photo figcaption a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* Industry overview cards. */
+  .icards {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .icard {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    border-radius: 20px;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid var(--color-line);
+    transition:
+      transform 0.4s var(--ease),
+      box-shadow 0.4s var(--ease);
+  }
+  .icard:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 30px 60px -36px rgb(10 51 255 / 0.45);
+  }
+  .icard-img {
+    position: relative;
+    display: block;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+  }
+  .icard-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: saturate(0.7);
+    transition:
+      transform 0.8s var(--ease),
+      filter 0.5s;
+  }
+  .icard:hover .icard-img img {
+    transform: scale(1.05);
+    filter: none;
+  }
+  .icard-no {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgb(6 6 10 / 0.65);
+    color: #fff;
+    font-family: var(--font-mono);
+    font-size: 12px;
+  }
+  .icard-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 8px;
+    padding: 20px 22px 22px;
+  }
+  .icard-name {
+    font-family: var(--font-serif);
+    font-size: 25px;
+    line-height: 1.15;
+  }
+  .icard-line {
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--color-muted);
+  }
+  .icard-go {
+    margin-top: auto;
+    padding-top: 10px;
+    display: inline-flex;
+    gap: 8px;
+    font-weight: 600;
+    font-size: 15px;
+  }
+  .icard:hover .arr {
+    transform: translateX(4px);
+  }
+  .icard .arr {
+    transition: transform 0.3s var(--ease);
+  }
+  .stories--4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .stories--4 .story {
+    min-height: 500px;
+    padding: 26px;
+  }
+  .stories--4 .story-figure {
+    font-size: clamp(52px, 4.6vw, 72px);
+  }
+
+  /* Placeholder use cases. */
+  .usecases {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .usecase {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 26px;
+    border-radius: 20px;
+  }
+  .usecase-no {
+    margin-top: 8px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--color-muted);
+  }
+
+  /* Other industries strip. */
+  .ind-links {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 10px;
+  }
+  .ind-links a {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 18px 10px 10px;
+    border-radius: 16px;
+    background: #fff;
+    border: 1px solid var(--color-line);
+    font-weight: 600;
+    transition:
+      transform 0.3s var(--ease),
+      box-shadow 0.3s var(--ease);
+  }
+  .ind-links a:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 20px 40px -30px rgb(10 51 255 / 0.5);
+  }
+  .ind-links img {
+    width: 64px;
+    height: 48px;
+    border-radius: 10px;
+    object-fit: cover;
+  }
+  .ind-links .arr {
+    margin-left: auto;
+    transition: transform 0.3s var(--ease);
+  }
+  .ind-links a:hover .arr {
+    transform: translateX(4px);
+  }
+
+  /* How we work: hero phase index, phase rows, comparison table. */
+  .phase-mini {
+    display: grid;
+    gap: 2px;
+  }
+  .phase-mini a {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    font-family: var(--font-serif);
+    font-size: 24px;
+    color: #fff;
+    transition:
+      background-color 0.25s,
+      padding 0.3s var(--ease);
+  }
+  .phase-mini a:hover {
+    background: rgb(255 255 255 / 0.08);
+    padding-left: 20px;
+  }
+  .phase-mini span {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    background: var(--gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .phases {
+    display: grid;
+    gap: 14px;
+  }
+  .phase {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+    gap: 28px 40px;
+    padding: clamp(24px, 3vw, 40px);
+    border-radius: 24px;
+    background: #fff;
+    border: 1px solid var(--color-line);
+    scroll-margin-top: 150px;
+  }
+  .phase-head .track-no {
+    box-shadow: 0 10px 30px -8px rgb(90 31 255 / 0.5);
+  }
+  .phase-name {
+    margin-top: 18px;
+    font-family: var(--font-serif);
+    font-size: clamp(30px, 2.8vw, 40px);
+    line-height: 1.05;
+  }
+  .phase-line {
+    margin-top: 10px;
+    color: var(--color-muted);
+  }
+  .phase-k {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+  .phase-list {
+    margin-top: 14px;
+    display: grid;
+    gap: 10px;
+    font-size: 15.5px;
+  }
+  .phase-list li {
+    position: relative;
+    padding-left: 18px;
+  }
+  .phase-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.62em;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #cfcdc4;
+  }
+  .phase-col--gets {
+    padding: 22px;
+    margin: -22px;
+    border-radius: 18px;
+    background: #f6f5f1;
+  }
+  .phase-list--gets li {
+    display: grid;
+    grid-template-columns: 24px minmax(0, 1fr);
+    gap: 10px;
+    padding-left: 0;
+    font-weight: 600;
+  }
+  .phase-list--gets li::before {
+    display: none;
+  }
+  .phase-list--gets .commit-tick {
+    width: 24px;
+    height: 24px;
+  }
+  .cmp-wrap {
+    overflow-x: auto;
+    border-radius: 20px;
+    border: 1px solid rgb(255 255 255 / 0.12);
+  }
+  .cmp {
+    width: 100%;
+    min-width: 860px;
+    border-collapse: collapse;
+    font-size: 15px;
+  }
+  .cmp th,
+  .cmp td {
+    padding: 18px 20px;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid rgb(255 255 255 / 0.1);
+  }
+  .cmp tbody tr:last-child > * {
+    border-bottom: 0;
+  }
+  .cmp thead th {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: 22px;
+    line-height: 1.15;
+    color: #fff;
+    background: rgb(255 255 255 / 0.04);
+  }
+  .cmp thead td {
+    background: rgb(255 255 255 / 0.04);
+  }
+  .cmp tbody th {
+    width: 17%;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #a9a8b6;
+  }
+  .cmp tbody td {
+    color: #d6d5de;
+  }
+  .cmp tbody tr {
+    transition: background-color 0.25s;
+  }
+  .cmp tbody tr:hover {
+    background: rgb(255 255 255 / 0.03);
+  }
+
+  @media (max-width: 1179px) {
+    .stories--4 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 1023px) {
+    .icards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .usecases {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .phase {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+    .phase-head {
+      grid-column: 1 / -1;
+    }
+  }
+  @media (max-width: 639px) {
+    .icards,
+    .stories--4 {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .phase {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .phase-col--gets {
+      margin: 0;
+    }
+  }
+}
+
 /* Reduced motion: no autoplay (and so no animationend: the tabs never advance on their own). */
 @media (prefers-reduced-motion: reduce) {
   .cap-progress {
