@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Arrow, CtaBand, PageHero, SectionHead, SPRINT_HREF, Tick } from "@/components/page/Page";
 import { PageFx } from "@/components/site/PageFx";
 import { SectionNav } from "@/components/site/SectionNav";
@@ -160,9 +161,9 @@ export default function HowWeWorkPage() {
         }
         actions={
           <>
-            <a className="btn btn-primary btn-glow" href="/contact">
+            <Link className="btn btn-primary btn-glow" href="/contact">
               Start a project <Arrow />
-            </a>
+            </Link>
             <a className="btn btn-ghost" href="#models">
               Compare engagement models
             </a>

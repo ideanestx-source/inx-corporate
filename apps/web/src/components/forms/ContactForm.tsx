@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useActionState, useSyncExternalStore } from "react";
 import { submitContact } from "@/lib/actions";
 import {
@@ -97,9 +98,9 @@ export function ContactForm() {
         <Submit>Send enquiry</Submit>
         <p className="form-fine">
           We use these details only to reply to your enquiry. See our{" "}
-          <a className="link" href="/privacy">
+          <Link className="link" href="/privacy">
             privacy notice
-          </a>
+          </Link>
           .
         </p>
       </div>

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
   Arrow,
@@ -64,9 +65,9 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
         lead={<p>{c.intro}</p>}
         actions={
           <>
-            <a className="btn btn-primary btn-glow" href="/contact">
+            <Link className="btn btn-primary btn-glow" href="/contact">
               Start a project <Arrow />
-            </a>
+            </Link>
             <a className="btn btn-ghost" href="#builds">
               What we build
             </a>
@@ -84,7 +85,7 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
               fetchPriority="high"
             />
             <figcaption>
-              Stand-in photograph, not an INX client. <a href="/credits">Credits</a>
+              Stand-in photograph, not an INX client. <Link href="/credits">Credits</Link>
             </figcaption>
           </figure>
         }
@@ -133,9 +134,9 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
             kicker="Practices"
             title="The practices that *lead this work*"
             action={
-              <a className="link" href="/services">
+              <Link className="link" href="/services">
                 All twelve practices <Arrow />
-              </a>
+              </Link>
             }
           />
           <ul className={"pcards" + (practices.length === 3 ? " pcards--3" : "")}>

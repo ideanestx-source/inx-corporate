@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { CSSProperties } from "react";
 import { Arrow, CtaBand, PageHero, SectionHead, StoryCard } from "@/components/page/Page";
 import { PageFx } from "@/components/site/PageFx";
@@ -30,9 +31,9 @@ export default function IndustriesPage() {
           </p>
         }
         actions={
-          <a className="btn btn-primary btn-glow" href="/contact">
+          <Link className="btn btn-primary btn-glow" href="/contact">
             Start a project <Arrow />
-          </a>
+          </Link>
         }
         aside={
           <dl className="facts facts-big">
@@ -89,9 +90,9 @@ export default function IndustriesPage() {
           </ul>
           <p className="mt-6 text-[13px] text-muted">
             Photographs are licensed stand-ins showing each sector, not INX clients.{" "}
-            <a className="underline" href="/credits">
+            <Link className="underline" href="/credits">
               Photo credits
-            </a>
+            </Link>
           </p>
         </div>
       </section>
@@ -103,9 +104,9 @@ export default function IndustriesPage() {
             kicker="Documented results"
             title="Outcomes across *our sectors*"
             action={
-              <a className="link" href="/case-studies">
+              <Link className="link" href="/case-studies">
                 All case studies <Arrow />
-              </a>
+              </Link>
             }
           />
           <ul className="stories stories--4">

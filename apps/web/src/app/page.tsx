@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { CSSProperties } from "react";
 import { CapabilityTabs, type CapabilityTab } from "@/components/site/CapabilityTabs";
 import {
@@ -174,12 +175,12 @@ export default function Home() {
             for the result.
           </p>
           <div className="hero2-cta hin" style={d(4)}>
-            <a className="btn btn-primary btn-glow" href="/contact">
+            <Link className="btn btn-primary btn-glow" href="/contact">
               Start a project <Arrow />
-            </a>
-            <a className="btn btn-ghost" href="/services/technology-consulting#architecture-sprint">
+            </Link>
+            <Link className="btn btn-ghost" href="/services/technology-consulting#architecture-sprint">
               Book an Architecture Sprint
-            </a>
+            </Link>
           </div>
           <div className="hero2-stage">
             <div className="float float-main">
@@ -296,9 +297,9 @@ export default function Home() {
                 Documented results for <em>our clients</em>
               </h2>
             </div>
-            <a className="link" href="/case-studies">
+            <Link className="link" href="/case-studies">
               View all case studies <Arrow />
-            </a>
+            </Link>
           </div>
           <ul className="stories">
             {STORIES.map((s, i) => (
@@ -346,9 +347,9 @@ export default function Home() {
               Each phase closes with a documented deliverable and a review, so scope, risk and
               progress remain visible at every stage of the engagement.
             </p>
-            <a className="link mt-8 text-white" href="/how-we-work">
+            <Link className="link mt-8 text-white" href="/how-we-work">
               How an engagement runs <Arrow />
-            </a>
+            </Link>
           </div>
           <ol className="track" data-track>
             {PHASES.map(([name, line], i) => (
@@ -514,12 +515,12 @@ export default function Home() {
               </h2>
               <p className="lead mt-6">We reply within one business day.</p>
               <div className="mt-10 flex flex-wrap gap-3">
-                <a className="btn btn-primary btn-glow" href="/contact">
+                <Link className="btn btn-primary btn-glow" href="/contact">
                   Start a project <Arrow />
-                </a>
-                <a className="btn btn-ghost" href="/services/technology-consulting#architecture-sprint">
+                </Link>
+                <Link className="btn btn-ghost" href="/services/technology-consulting#architecture-sprint">
                   Book an Architecture Sprint
-                </a>
+                </Link>
               </div>
             </div>
           </div>

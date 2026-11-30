@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useActionState } from "react";
 import { submitApplication } from "@/lib/actions";
 import { CAREERS_SPEC, IDLE, INTEREST_OPTIONS } from "@/lib/formSpecs";
@@ -72,9 +73,9 @@ export function CareersForm() {
         <Submit>Send application</Submit>
         <p className="form-fine">
           We keep applications only for recruitment. See our{" "}
-          <a className="link" href="/privacy">
+          <Link className="link" href="/privacy">
             privacy notice
-          </a>
+          </Link>
           .
         </p>
       </div>

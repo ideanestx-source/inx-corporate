@@ -162,9 +162,9 @@ export function Header() {
             </ul>
           </nav>
           <div className="ml-auto flex items-center gap-3">
-            <a className="btn btn-primary btn-sm hidden sm:inline-flex" href="/contact">
+            <Link className="btn btn-primary btn-sm hidden sm:inline-flex" href="/contact">
               Start a project <span className="arr" aria-hidden="true">→</span>
-            </a>
+            </Link>
             <button
               type="button"
               className="menu-btn lg:hidden"
@@ -233,9 +233,9 @@ export function Header() {
                 {w.label}
               </a>
             ))}
-            <a className="btn btn-primary mt-6 w-full justify-center" href="/contact" onClick={close}>
+            <Link className="btn btn-primary mt-6 w-full justify-center" href="/contact" onClick={close}>
               Start a project
-            </a>
+            </Link>
           </nav>
         </div>
       </header>

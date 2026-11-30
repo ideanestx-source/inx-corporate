@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { siInstagram, siYoutube } from "simple-icons";
 import { Logo } from "@/components/brand/Logo";
 import { INDUSTRIES } from "@/config/industries";
@@ -125,9 +126,9 @@ export function Footer() {
               </li>
             ))}
             <li>
-              <a className="hover:text-ink" href="/credits">
+              <Link className="hover:text-ink" href="/credits">
                 Photo credits
-              </a>
+              </Link>
             </li>
           </ul>
         </div>

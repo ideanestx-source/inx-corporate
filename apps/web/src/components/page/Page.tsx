@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 import { HeroStage } from "@/components/site/HeroStage";
 import { ParticleField } from "@/components/site/ParticleField";
@@ -41,6 +42,9 @@ export function Em({ text }: { text: string }) {
   const parts = text.split(/\*(.+?)\*/);
   return <>{parts.map((p, i) => (i % 2 ? <em key={i}>{p}</em> : p))}</>;
 }
+
+/** Emphasises the clause after a colon: "Topic: *the point*". Titles without a colon stay plain. */
+export const titleEm = (t: string) => (t.includes(": ") ? t.replace(/: (.+)$/, ": *$1*") : t);
 
 export function JsonLd({ data }: { data: object }) {
   return (
@@ -271,9 +275,9 @@ export function CtaBand({
             </h2>
             <p className="lead mt-6">We reply within one business day.</p>
             <div className="mt-10 flex flex-wrap gap-3">
-              <a className="btn btn-primary btn-glow" href="/contact">
+              <Link className="btn btn-primary btn-glow" href="/contact">
                 Start a project <Arrow />
-              </a>
+              </Link>
               {secondary && (
                 <a className="btn btn-ghost" href={secondary.href}>
                   {secondary.label}
@@ -288,12 +292,21 @@ export function CtaBand({
 }
 
 /** Outcome card, the same component as the homepage's "Documented results" cards. */
-export function StoryCard({ cs, delay = 0 }: { cs: CaseStudy; delay?: number }) {
+export function StoryCard({
+  cs,
+  delay = 0,
+  reveal = true,
+}: {
+  cs: CaseStudy;
+  delay?: number;
+  /** Off where cards re-mount client-side (filters), since PageFx only observes on first load. */
+  reveal?: boolean;
+}) {
   return (
     <a
       className={"story " + cs.tone}
       href={"/case-studies/" + cs.slug}
-      data-reveal
+      data-reveal={reveal || undefined}
       style={v("--d", delay + "ms")}
     >
       <span className="story-eyebrow">{cs.industryLabel}</span>
@@ -337,9 +350,9 @@ export function RelatedCaseStudies({
           kicker="Case studies"
           title={title}
           action={
-            <a className="link" href="/case-studies">
+            <Link className="link" href="/case-studies">
               View all case studies <Arrow />
-            </a>
+            </Link>
           }
         />
         {list.length > 0 ? (

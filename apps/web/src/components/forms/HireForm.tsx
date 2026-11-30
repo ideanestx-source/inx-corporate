@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useActionState } from "react";
 import { submitHire } from "@/lib/actions";
 import {
@@ -109,9 +110,9 @@ export function HireForm() {
         <Submit>Send requirement</Submit>
         <p className="form-fine">
           An NDA can be signed before you share detailed requirements. See our{" "}
-          <a className="link" href="/privacy">
+          <Link className="link" href="/privacy">
             privacy notice
-          </a>
+          </Link>
           .
         </p>
       </div>

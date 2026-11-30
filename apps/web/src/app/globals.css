@@ -3398,6 +3398,303 @@
   }
 }
 
+/* ───────────── Case studies and Insights ───────────── */
+@layer components {
+  /* Filters. */
+  .cf {
+    display: grid;
+    gap: 14px;
+    margin-bottom: 32px;
+    padding: 20px 22px;
+    border-radius: 20px;
+    background: #fff;
+    border: 1px solid var(--color-line);
+  }
+  .cf-group {
+    display: grid;
+    grid-template-columns: 90px minmax(0, 1fr);
+    align-items: center;
+    gap: 12px;
+  }
+  .cf-label {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+  .cf-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .cf-chip {
+    min-height: 38px;
+    padding: 0 15px;
+    border-radius: 999px;
+    border: 1.5px solid var(--color-line);
+    background: #fcfbf8;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+      background-color 0.2s,
+      color 0.2s,
+      border-color 0.2s;
+  }
+  .cf-chip:hover {
+    border-color: var(--color-ink);
+  }
+  .cf-chip[aria-pressed="true"] {
+    background: var(--color-ink);
+    border-color: var(--color-ink);
+    color: #fff;
+  }
+  .cf-count {
+    font-size: 14px;
+    color: var(--color-muted);
+  }
+  button.link {
+    cursor: pointer;
+  }
+  .stories--grid {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr));
+  }
+
+  /* Outcomes band on a case study. */
+  .outcomes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+    padding: 14px;
+    border-radius: 28px;
+    color: #fff;
+  }
+  .outcomes.story-cyan {
+    color: #04111f;
+  }
+  .outcomes li {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-height: 190px;
+    padding: 26px;
+    border-radius: 18px;
+    background: color-mix(in srgb, currentColor 9%, transparent);
+  }
+  .outcome-v {
+    margin-top: auto;
+    font-weight: 800;
+    font-size: clamp(34px, 3.4vw, 50px);
+    line-height: 1;
+    letter-spacing: -0.035em;
+    font-variant-numeric: tabular-nums;
+  }
+  .outcome-l {
+    font-size: 15px;
+    opacity: 0.9;
+  }
+  .prose-dark {
+    color: #c9c8d2;
+  }
+
+  /* Share. */
+  .share {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .share-label {
+    margin-right: 6px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+  .share-btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 0 16px;
+    border-radius: 999px;
+    border: 1.5px solid var(--color-ink);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+      background-color 0.2s,
+      color 0.2s;
+  }
+  .share-btn:hover {
+    background: var(--color-ink);
+    color: #fff;
+  }
+
+  /* Insights list. */
+  .post-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    color: var(--color-muted);
+  }
+  .dark .post-meta,
+  .post-meta--hero {
+    color: #a9a8b6;
+  }
+  .post-meta--hero {
+    margin-top: 16px;
+    font-size: 15px;
+  }
+  .post-lead {
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    gap: 20px;
+    padding: clamp(32px, 5vw, 64px);
+    border-radius: 28px;
+    background:
+      radial-gradient(70% 120% at 100% 0%, rgb(0 166 255 / 0.25), transparent 55%),
+      radial-gradient(70% 120% at 100% 100%, rgb(194 0 242 / 0.3), transparent 55%),
+      var(--color-night);
+    transition:
+      transform 0.4s var(--ease),
+      box-shadow 0.4s var(--ease);
+  }
+  .post-lead:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 40px 80px -40px rgb(90 31 255 / 0.6);
+  }
+  .post-lead .chip {
+    background: rgb(255 255 255 / 0.12);
+    color: #fff;
+  }
+  .post-lead-title {
+    max-width: 20ch;
+  }
+  .post-lead-desc {
+    max-width: 44em;
+  }
+  .post-foot {
+    margin-top: auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .post-go {
+    display: inline-flex;
+    gap: 8px;
+    font-weight: 600;
+  }
+  .post-lead:hover .arr {
+    transform: translateX(4px);
+  }
+  .post-lead .arr {
+    transition: transform 0.3s var(--ease);
+  }
+  .posts {
+    margin-top: 14px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .post {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    height: 100%;
+    min-height: 320px;
+    padding: 28px;
+    border-radius: 20px;
+    background: #fff;
+    border: 1px solid var(--color-line);
+    transition:
+      transform 0.4s var(--ease),
+      box-shadow 0.4s var(--ease);
+  }
+  .post:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 30px 60px -36px rgb(10 51 255 / 0.45);
+  }
+  .post .pcard-go {
+    position: static;
+  }
+  .post:hover .pcard-go {
+    transform: rotate(-45deg);
+    background: var(--color-ink);
+    color: #fff;
+  }
+  .post-title {
+    font-family: var(--font-serif);
+    font-size: clamp(24px, 2.1vw, 29px);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+  .post-desc {
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--color-muted);
+  }
+
+  /* Article layout. */
+  .article {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    gap: 48px 72px;
+    align-items: start;
+  }
+  .article-aside {
+    position: sticky;
+    top: 110px;
+    display: grid;
+    gap: 22px;
+    justify-items: start;
+  }
+  .article-box ul {
+    margin-top: 10px;
+    display: grid;
+    gap: 8px;
+    font-size: 15px;
+  }
+  .article .share {
+    display: grid;
+    justify-items: start;
+  }
+
+  @media (max-width: 1023px) {
+    .posts {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .article {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .article-aside {
+      position: static;
+    }
+    .article .share {
+      display: flex;
+    }
+  }
+  @media (max-width: 639px) {
+    .posts {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .post {
+      min-height: 0;
+    }
+    .cf-group {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 8px;
+    }
+  }
+}
+
 /* Reduced motion: no autoplay (and so no animationend: the tabs never advance on their own). */
 @media (prefers-reduced-motion: reduce) {
   .cap-progress {

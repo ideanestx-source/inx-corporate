@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { CSSProperties } from "react";
 import { notFound } from "next/navigation";
 import { HireForm } from "@/components/forms/HireForm";
@@ -262,9 +263,9 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
                 ? "Timelines depend on the role. We give you a realistic estimate once the requirement is confirmed, and keep you informed at each step."
                 : "Each step closes with a documented output and a review, so scope, risk and progress stay visible throughout."}
             </p>
-            <a className="link mt-8 text-white" href="/how-we-work">
+            <Link className="link mt-8 text-white" href="/how-we-work">
               Our five-phase delivery model <Arrow />
-            </a>
+            </Link>
           </div>
           <Steps items={s.engagement} />
         </div>
@@ -379,9 +380,9 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
             kicker={practice.group}
             title="Related *practices*"
             action={
-              <a className="link" href="/services">
+              <Link className="link" href="/services">
                 All twelve practices <Arrow />
-              </a>
+              </Link>
             }
           />
           <ul className="pcards pcards--3">

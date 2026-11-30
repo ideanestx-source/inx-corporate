@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { CSSProperties } from "react";
 import {
   Arrow,
@@ -67,9 +68,9 @@ export default function ServicesPage() {
         }
         actions={
           <>
-            <a className="btn btn-primary btn-glow" href="/contact">
+            <Link className="btn btn-primary btn-glow" href="/contact">
               Start a project <Arrow />
-            </a>
+            </Link>
             <a className="btn btn-ghost" href={SPRINT_HREF}>
               Book an Architecture Sprint
             </a>
@@ -191,9 +192,9 @@ export default function ServicesPage() {
             kicker="Engagement"
             title="Engagement models aligned to *your operating needs*"
             action={
-              <a className="link" href="/how-we-work#models">
+              <Link className="link" href="/how-we-work#models">
                 Compare the models <Arrow />
-              </a>
+              </Link>
             }
           />
           <ul className="models2">
