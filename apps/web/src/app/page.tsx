@@ -177,7 +177,7 @@ export default function Home() {
             <a className="btn btn-primary btn-glow" href="/contact">
               Start a project <Arrow />
             </a>
-            <a className="btn btn-ghost" href="#sprint">
+            <a className="btn btn-ghost" href="/services/technology-consulting#architecture-sprint">
               Book an Architecture Sprint
             </a>
           </div>
@@ -517,7 +517,7 @@ export default function Home() {
                 <a className="btn btn-primary btn-glow" href="/contact">
                   Start a project <Arrow />
                 </a>
-                <a className="btn btn-ghost" href="#sprint">
+                <a className="btn btn-ghost" href="/services/technology-consulting#architecture-sprint">
                   Book an Architecture Sprint
                 </a>
               </div>

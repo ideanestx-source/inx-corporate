@@ -56,7 +56,7 @@ export function Header() {
         Skip to content
       </a>
       <div className="announce">
-        <Link href="/#sprint">
+        <Link href="/services/technology-consulting#architecture-sprint">
           <span className="announce-tag">Architecture Sprint</span>
           <span className="announce-long">
             A validated architecture and delivery plan in two to three weeks
@@ -72,9 +72,9 @@ export function Header() {
           <nav aria-label="Main" className="hidden flex-1 lg:block">
             <ul className="flex items-center gap-0.5">
               <li className="mega-item">
-                <a className="nav-word" href="/services" aria-haspopup="true">
+                <Link className="nav-word" href="/services" aria-haspopup="true">
                   Services <Caret />
-                </a>
+                </Link>
                 <div className="mega" role="region" aria-label="Services">
                   <div className="wrap grid grid-cols-[1fr_1fr_1fr_300px] gap-10 py-10">
                     {PRACTICE_GROUPS.map((g) => (
@@ -92,7 +92,7 @@ export function Header() {
                         </ul>
                       </div>
                     ))}
-                    <Link className="mega-card dark" href="/#sprint">
+                    <Link className="mega-card dark" href="/services/technology-consulting#architecture-sprint">
                       <span className="eyebrow">Recommended starting point</span>
                       <span className="h3 mt-3 block">
                         The <em>Architecture</em> Sprint
@@ -108,9 +108,9 @@ export function Header() {
                 </div>
               </li>
               <li className="mega-item">
-                <a className="nav-word" href="/industries" aria-haspopup="true">
+                <Link className="nav-word" href="/industries" aria-haspopup="true">
                   Industries <Caret />
-                </a>
+                </Link>
                 <div className="mega" role="region" aria-label="Industries">
                   <div className="wrap py-10">
                     <ul className="mega-ind">
@@ -143,9 +143,9 @@ export function Header() {
                 </li>
               ))}
               <li className="drop-item">
-                <a className="nav-word" href="/about" aria-haspopup="true">
+                <Link className="nav-word" href="/about" aria-haspopup="true">
                   Company <Caret />
-                </a>
+                </Link>
                 <div className="drop" role="region" aria-label="Company">
                   <ul>
                     {COMPANY.map((c) => (
