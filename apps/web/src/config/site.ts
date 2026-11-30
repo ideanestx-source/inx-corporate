@@ -36,6 +36,11 @@ export const SITE = {
     { value: 5, suffix: "", label: "Mobile titles on Google Play" },
     { value: 4, suffix: "+", label: "Industries served" },
   ],
+  /**
+   * 30-minute discovery call (Zoho Bookings, brief section 14). PLACEHOLDER: null until Sai supplies the
+   * URL; /contact shows a visible placeholder while this is null.
+   */
+  bookingUrl: null as string | null,
   sister: {
     games: { label: "INX Games", href: "https://games.ideanestx.com" },
     store: { label: "INX Store", href: "https://store.ideanestx.com" },
