@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { Arrow, CtaBand, PageHero, SectionHead, StoryCard } from "@/components/page/Page";
+import { PromoPair, SectionBar } from "@/components/page/Modules";
 import { PageFx } from "@/components/site/PageFx";
 import { INDUSTRIES, INDUSTRY_PHOTO } from "@/config/industries";
 import { CASE_STUDIES } from "@/content/caseStudies";
@@ -48,6 +49,8 @@ export default function IndustriesPage() {
           </dl>
         }
       />
+
+      <SectionBar section="industries" current="/industries" />
 
       <section className="section" aria-labelledby="list-h">
         <div className="wrap">
@@ -121,6 +124,13 @@ export default function IndustriesPage() {
           </p>
         </div>
       </section>
+
+      <PromoPair
+        items={[
+          { eyebrow: "Services", title: "Twelve practices, one standard", body: "The practices that lead the work in each sector.", href: "/services", cta: "Browse services" },
+          { eyebrow: "Insights", title: "Architecture and engineering, written down", body: "Articles from the INX team on the decisions that compound.", href: "/insights", cta: "Read the insights" },
+        ]}
+      />
 
       <CtaBand />
     </>

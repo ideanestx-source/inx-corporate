@@ -1,15 +1,17 @@
-import type { CSSProperties } from "react";
 import {
   Arrow,
   CtaBand,
   Em,
   formatDate,
+  InsightCard,
   PageHero,
   SectionHead,
   SPRINT_HREF,
   titleEm,
 } from "@/components/page/Page";
+import { FilterGrid } from "@/components/page/FilterGrid";
 import { PageFx } from "@/components/site/PageFx";
+import { PRACTICES } from "@/config/practices";
 import { INSIGHTS } from "@/content/insights";
 import { pageMeta } from "@/lib/seo";
 
@@ -19,8 +21,6 @@ export const metadata = pageMeta({
     "Software architecture and engineering insights from INX: multi-tenancy, technical debt, the move from MVP to production, and choosing a delivery model.",
   path: "/insights",
 });
-
-const d = (k: string, v: string) => ({ [k]: v }) as CSSProperties;
 
 /* Newest first. Every article is a migrated draft awaiting Sai's review (D17); the cards say so. */
 const POSTS = [...INSIGHTS].sort((a, b) => b.published.localeCompare(a.published));
@@ -66,27 +66,21 @@ export default function InsightsPage() {
             </span>
           </a>
 
-          <ul className="posts">
-            {rest.map((p, i) => (
-              <li key={p.slug} data-reveal style={d("--d", i * 90 + "ms")}>
-                <a className="post spot" href={"/insights/" + p.slug}>
-                  <span className="post-meta">
-                    <span className="chip chip-plain">{p.category}</span>
-                    {formatDate(p.published)} · {p.readMinutes} min read
-                  </span>
-                  <span className="post-title">{p.title}</span>
-                  <span className="post-desc">{p.description}</span>
-                  <span className="post-foot">
-                    {/* REVIEW MARKER: remove once Sai approves the article (D17). */}
-                    <span className="ph-tag">Draft: pending review by INX</span>
-                    <span className="pcard-go" aria-hidden="true">
-                      →
-                    </span>
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ul>
+          <div className="mt-10">
+            <FilterGrid
+              noun={["article", "articles"]}
+              search="Search articles"
+              facets={[
+                { key: "category", label: "Topic", options: [...new Set(POSTS.map((p) => p.category))].map((c) => ({ slug: c, name: c })) },
+                { key: "practice", label: "Practice", options: PRACTICES.filter((pr) => POSTS.some((p) => p.practices.includes(pr.slug))).map((pr) => ({ slug: pr.slug, name: pr.name })) },
+              ]}
+              items={rest.map((p) => ({
+                id: p.slug,
+                tags: { category: [p.category], practice: p.practices, text: [p.title + " " + p.description] },
+                node: <InsightCard post={p} />,
+              }))}
+            />
+          </div>
         </div>
       </section>
 

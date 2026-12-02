@@ -9,6 +9,7 @@ import {
   SPRINT_HREF,
   Tick,
 } from "@/components/page/Page";
+import { PromoPair, SectionBar, TopicTiles } from "@/components/page/Modules";
 import { PageFx } from "@/components/site/PageFx";
 import { PRACTICE_GROUPS, PRACTICES } from "@/config/practices";
 import { abs, pageMeta } from "@/lib/seo";
@@ -94,7 +95,9 @@ export default function ServicesPage() {
         }
       />
 
-      {/* PRACTICES, grouped as on the homepage and in the mega menu */}
+      <SectionBar section="services" current="/services" />
+
+      {/* PRACTICES, topic tiles grouped as in the menu */}
       <section className="section" aria-labelledby="practices-h">
         <div className="wrap">
           <SectionHead
@@ -104,38 +107,20 @@ export default function ServicesPage() {
             lead="Each practice page sets out the problems it solves, what it delivers, how the engagement runs and the questions buyers ask."
             split
           />
-          <div className="pgroups">
-            {PRACTICE_GROUPS.map((g, gi) => {
-              const list = PRACTICES.filter((p) => p.group === g);
-              return (
-                <div key={g} className="pgroup" data-reveal>
-                  <div className="pgroup-head">
-                    <span className="pgroup-no">0{gi + 1}</span>
-                    <h3 className="pgroup-name">{g}</h3>
-                    <span className="pgroup-count">{list.length} practices</span>
-                  </div>
-                  <ul className="pcards">
-                    {list.map((p) => (
-                      <li key={p.slug}>
-                        <a className="pcard spot" href={"/services/" + p.slug}>
-                          <span className="pcard-name">{p.name}</span>
-                          <span className="pcard-line">{p.outcome}</span>
-                          <span className="pcard-tags">
-                            {p.offerings.slice(0, 3).map((o) => (
-                              <span key={o}>{o}</span>
-                            ))}
-                          </span>
-                          <span className="pcard-go" aria-hidden="true">
-                            →
-                          </span>
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              );
-            })}
-          </div>
+          {PRACTICE_GROUPS.map((g) => (
+            <div key={g} className="tile-group">
+              <h3 className="tile-group-h">{g}</h3>
+              <TopicTiles
+                cols={4}
+                items={PRACTICES.filter((p) => p.group === g).map((p) => ({
+                  title: p.name,
+                  href: "/services/" + p.slug,
+                  body: p.outcome,
+                  eyebrow: p.offerings.slice(0, 2).join(" · "),
+                }))}
+              />
+            </div>
+          ))}
         </div>
       </section>
 
@@ -210,6 +195,13 @@ export default function ServicesPage() {
           </ul>
         </div>
       </section>
+
+      <PromoPair
+        items={[
+          { eyebrow: "Industries", title: "The sectors we deliver for", body: "Eight industries, each with its own constraints and the systems we build for them.", href: "/industries", cta: "Browse industries" },
+          { eyebrow: "Case studies", title: "Documented results", body: "Challenge, approach, implementation and outcome for delivered engagements.", href: "/case-studies", cta: "Read the case studies" },
+        ]}
+      />
 
       <CtaBand />
     </>

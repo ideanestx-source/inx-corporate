@@ -2,6 +2,7 @@ import Link from "next/link";
 import { LEGAL, getLegal } from "@/content/legal";
 import type { LegalDoc } from "@/content/types";
 import { pageMeta } from "@/lib/seo";
+import { PreferenceCentreInline } from "@/components/consent/PreferenceCentre";
 import { CtaBand, PageHero } from "./Page";
 
 /**
@@ -36,6 +37,7 @@ export function LegalPage({ slug }: { slug: LegalDoc["slug"] }) {
           <aside className="article-aside">
             {/* REVIEW MARKER: remove once the text has passed legal review. */}
             <span className="ph-tag">Draft: pending legal review</span>
+            <p className="legal-status">Not yet reviewed by legal counsel. The review date will appear here once it has been done.</p>
             <nav aria-label="On this page" className="article-box">
               <p className="phase-k">On this page</p>
               <ul>
@@ -78,6 +80,12 @@ export function LegalPage({ slug }: { slug: LegalDoc["slug"] }) {
                 )}
               </div>
             ))}
+            {slug === "cookies" && (
+              <div id="preferences" className="legal-sec">
+                <h2>Cookie preferences</h2>
+                <PreferenceCentreInline />
+              </div>
+            )}
           </article>
         </div>
       </section>

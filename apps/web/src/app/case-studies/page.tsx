@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Arrow, CtaBand, JsonLd, PageHero, SectionHead, StoryCard } from "@/components/page/Page";
-import { CaseFilter } from "@/components/page/CaseFilter";
+import { FilterGrid } from "@/components/page/FilterGrid";
+import { SectionBar } from "@/components/page/Modules";
 import { PageFx } from "@/components/site/PageFx";
 import { INDUSTRIES } from "@/config/industries";
 import { PRACTICES } from "@/config/practices";
@@ -63,6 +64,8 @@ export default function CaseStudiesPage() {
         }
       />
 
+      <SectionBar section="services" current="/case-studies" />
+
       <section className="section" aria-labelledby="list-h">
         <div className="wrap">
           <SectionHead
@@ -72,13 +75,16 @@ export default function CaseStudiesPage() {
             lead="More case studies will be published as engagements complete and clients approve the detail."
             split
           />
-          <CaseFilter
-            industries={usedInd.map((i) => ({ slug: i.slug, name: i.name }))}
-            practices={usedPr.map((p) => ({ slug: p.slug, name: p.name }))}
+          <FilterGrid
+            noun={["case study", "case studies"]}
+            listClass="stories stories--4"
+            facets={[
+              { key: "industry", label: "Industry", options: usedInd.map((i) => ({ slug: i.slug, name: i.name })) },
+              { key: "practice", label: "Practice", options: usedPr.map((p) => ({ slug: p.slug, name: p.name })) },
+            ]}
             items={CASE_STUDIES.map((cs) => ({
-              slug: cs.slug,
-              industries: cs.industries,
-              practices: cs.practices,
+              id: cs.slug,
+              tags: { industry: cs.industries, practice: cs.practices },
               node: <StoryCard cs={cs} reveal={false} />,
             }))}
           />

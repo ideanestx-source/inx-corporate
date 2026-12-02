@@ -170,22 +170,46 @@ export const LEGAL: LegalDoc[] = [
       "Which cookies and similar technologies ideanestx.com uses, why we use them, when we ask for consent, and how you can control them in your browser.",
     keyword: "INX cookie notice",
     intro:
-      "This notice explains the cookies and similar technologies used on ideanestx.com. We keep them to a minimum, and we ask for your consent before any non-essential cookie is set.",
+      "This notice explains the cookies and similar technologies used on ideanestx.com. We keep them to a minimum, and nothing optional is set until you choose.",
     sections: [
       {
-        heading: "Essential technologies",
+        heading: "Necessary cookies",
         body: [
-          "The site works without setting any cookie for basic browsing. Where a feature needs storage to work, such as a spam check on a form, it is considered essential and does not require consent.",
+          "Necessary cookies keep the site working and remember your cookie choices. They cannot be switched off, and they are set without consent.",
           [
+            "inx_consent: a first-party cookie that records your cookie choices. It lasts 180 days, and we ask again if the categories change.",
             "Cloudflare Turnstile, when enabled on our forms, may use cookies or similar storage to confirm that a submission comes from a person.",
           ],
         ],
       },
       {
-        heading: "Analytics",
+        heading: "Analytics cookies",
         body: [
-          "We plan to use Google Analytics 4 to understand, in aggregate, how visitors use the site. Analytics cookies will be set only after you give consent through a cookie banner, and you can withdraw consent at any time.",
-          "Until a consent mechanism is in place, analytics is not enabled on the site.",
+          "We use Google Analytics 4 to understand, in aggregate, how visitors use the site. It is off by default: analytics cookies are set, and Google is contacted, only after you allow the Analytics category. You can withdraw consent at any time, and the analytics cookies are then removed.",
+        ],
+      },
+      {
+        heading: "Functional cookies",
+        body: [
+          "Functional cookies enable embedded features from third parties. At present this is the area map on the offices page, provided by OpenStreetMap. The map is not requested, and nothing is shared with OpenStreetMap, until you allow the Functional category.",
+        ],
+      },
+      {
+        heading: "Marketing cookies",
+        body: [
+          "We do not use marketing or advertising cookies at present. The category is listed so that you can see every kind of cookie we might ask about, and it is off unless you switch it on.",
+        ],
+      },
+      {
+        heading: "Ask INX chat",
+        body: [
+          "The Ask INX assistant runs only when you open it. It does not set cookies or store anything in your browser. Your messages are sent to our server and processed by Anthropic to produce an answer, so please do not share confidential or personal information in the chat.",
+        ],
+      },
+      {
+        heading: "Your cookie choices",
+        body: [
+          "Use the panel below to review or change your choices at any time. You can also reopen it from the Cookie preferences link in the footer of every page.",
         ],
       },
       {

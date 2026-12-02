@@ -89,3 +89,43 @@ export function articleLd(input: {
     publisher: { "@type": "Organization", name: SITE.name, "@id": ORG_ID, logo: abs("/icon.svg") },
   };
 }
+
+/** JobPosting structured data. Built only for real openings in content/roles.ts (OPEN_ROLES is empty until INX supplies some). */
+export function jobPostingLd(r: {
+  slug: string;
+  title: string;
+  summary: string;
+  type: string;
+  location: string;
+  posted: string;
+  validThrough?: string;
+  sections: { heading: string; items: string[] }[];
+}) {
+  const employmentType =
+    r.type === "Full-time" ? "FULL_TIME" : r.type === "Contract" ? "CONTRACTOR" : "INTERN";
+  const office = SITE.offices.find((o) => r.location.startsWith(o.label.split(" ")[0])) ?? SITE.offices[0];
+  return {
+    "@context": "https://schema.org",
+    "@type": "JobPosting",
+    title: r.title,
+    description:
+      r.summary + " " + r.sections.map((s) => s.heading + ": " + s.items.join("; ")).join(" "),
+    datePosted: r.posted,
+    ...(r.validThrough ? { validThrough: r.validThrough } : {}),
+    employmentType,
+    directApply: true,
+    identifier: { "@type": "PropertyValue", name: SITE.name, value: r.slug },
+    hiringOrganization: { "@type": "Organization", "@id": ORG_ID, name: SITE.name, sameAs: SITE.url },
+    jobLocation: {
+      "@type": "Place",
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: office.lines[0],
+        addressLocality: office.lines[1].split(",")[0],
+        addressRegion: "Tamil Nadu",
+        addressCountry: "IN",
+      },
+    },
+    url: abs("/careers/" + r.slug),
+  };
+}

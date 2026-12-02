@@ -1,7 +1,10 @@
 import { CareersForm } from "@/components/forms/CareersForm";
-import { Arrow, CtaBand, PageHero, Placeholder, PointGrid, SectionHead } from "@/components/page/Page";
+import Link from "next/link";
+import { FilterGrid } from "@/components/page/FilterGrid";
+import { SectionBar } from "@/components/page/Modules";
+import { Arrow, CtaBand, Faq, PageHero, Placeholder, PointGrid, SectionHead } from "@/components/page/Page";
 import { PageFx } from "@/components/site/PageFx";
-import { SectionNav } from "@/components/site/SectionNav";
+import { OPEN_ROLES } from "@/content/roles";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
@@ -58,13 +61,7 @@ export default function CareersPage() {
         }
         compact
       />
-      <SectionNav
-        links={[
-          { id: "culture", label: "Culture" },
-          { id: "roles", label: "Open roles" },
-          { id: "apply", label: "Apply" },
-        ]}
-      />
+      <SectionBar section="company" current="/careers" />
 
       <section id="culture" className="section" aria-labelledby="cul-h">
         <div className="wrap duo">
@@ -90,16 +87,46 @@ export default function CareersPage() {
             split
             lead="Roles are listed here as they open. If none matches, a general application is always welcome, including for internships."
           />
-          <div className="roles-empty">
-            <Placeholder>current open roles</Placeholder>
-            <p>
-              Open positions will be listed here with location, experience and the team you would
-              join. In the meantime, send a general application below.
-            </p>
-            <a className="link text-white" href="#apply">
-              Send a general application <Arrow />
-            </a>
-          </div>
+          {OPEN_ROLES.length > 0 ? (
+            <FilterGrid
+              noun={["role", "roles"]}
+              search="Search roles"
+              listClass="roles-list"
+              facets={[
+                { key: "team", label: "Team", options: [...new Set(OPEN_ROLES.map((r) => r.team))].map((t) => ({ slug: t, name: t })) },
+                { key: "location", label: "Location", options: [...new Set(OPEN_ROLES.map((r) => r.location))].map((t) => ({ slug: t, name: t })) },
+                { key: "type", label: "Type", options: [...new Set(OPEN_ROLES.map((r) => r.type))].map((t) => ({ slug: t, name: t })) },
+              ]}
+              items={OPEN_ROLES.map((r) => ({
+                id: r.slug,
+                tags: { team: [r.team], location: [r.location], type: [r.type], text: [r.title + " " + r.summary] },
+                node: (
+                  <Link className="role-row" href={"/careers/" + r.slug}>
+                    <span className="role-row-title">{r.title}</span>
+                    <span className="role-row-meta">
+                      {r.team} · {r.location} · {r.type} · {r.experience}
+                    </span>
+                    <span className="role-row-go">
+                      View role <Arrow />
+                    </span>
+                  </Link>
+                ),
+              }))}
+            />
+          ) : (
+            <div className="roles-empty">
+              {/* OPEN ROLES: PLACEHOLDER until INX supplies current openings (content/roles.ts OPEN_ROLES). */}
+              <Placeholder>current open roles</Placeholder>
+              <p>
+                Open positions will be listed here with location, experience and the team you would
+                join, and you will be able to filter them. In the meantime, send a general application
+                below.
+              </p>
+              <a className="link text-white" href="#apply">
+                Send a general application <Arrow />
+              </a>
+            </div>
+          )}
         </div>
       </section>
 
@@ -116,6 +143,23 @@ export default function CareersPage() {
           <div className="form-card">
             <CareersForm />
           </div>
+        </div>
+      </section>
+
+      <section className="section rule-top" aria-labelledby="faq-h">
+        <div className="wrap duo">
+          <div className="duo-head">
+            <SectionHead id="faq-h" kicker="Applying" title="Questions about *applying*" />
+          </div>
+          <Faq
+            name="careers-faq"
+            items={[
+              { q: "Can I apply if no role matches?", a: "Yes. A general application is always welcome, including for internships. Choose the area closest to your work." },
+              { q: "How should I share my CV?", a: "Upload a PDF, DOC or DOCX file of up to 5 MB, or paste a link to it. A link to your LinkedIn profile or portfolio is required." },
+              { q: "What happens after I apply?", a: "We read every application and reply if there is a suitable opening. Applications are used only for recruitment; see our privacy notice." },
+              { q: "Where would I work?", a: "INX has offices in Chennai and Avadi, Tamil Nadu. Each role states its location." },
+            ]}
+          />
         </div>
       </section>
 
