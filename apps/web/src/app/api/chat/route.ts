@@ -46,7 +46,9 @@ export async function POST(req: Request) {
   if (!origin || !host || new URL(origin).host !== host) return json(403, "forbidden");
   if (!(req.headers.get("content-type") ?? "").includes("application/json")) return json(415, "unsupported");
 
-  if (!process.env.ANTHROPIC_API_KEY) return json(503, "not-connected");
+  // Not an HTTP error: the panel shows its "not connected" state and the browser console stays clean.
+  if (!process.env.ANTHROPIC_API_KEY)
+    return Response.json({ connected: false }, { headers: { "Cache-Control": "no-store" } });
   if (!(await rateLimit("chat", 20, 10 * 60 * 1000))) return json(429, "rate-limited");
 
   let body: unknown;

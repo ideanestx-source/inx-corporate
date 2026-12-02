@@ -87,7 +87,8 @@ export function AskInx() {
         }),
         signal: ctrl.signal,
       });
-      if (res.status === 503) {
+      if ((res.headers.get("content-type") ?? "").includes("application/json") && res.ok) {
+        // Only the "not connected" reply is JSON; real answers stream as plain text.
         setState("not-connected");
         setMsgs((m) => m.slice(0, -1));
         return;

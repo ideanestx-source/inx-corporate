@@ -38,8 +38,8 @@ export function SearchOverlay() {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      const t = e.target as HTMLElement;
-      const typing = t.closest("input, textarea, select, [contenteditable='true']");
+      const t = e.target as Element | null;
+      const typing = t?.closest?.("input, textarea, select, [contenteditable='true']");
       if ((e.key === "k" || e.key === "K") && (e.metaKey || e.ctrlKey)) {
         e.preventDefault();
         show();

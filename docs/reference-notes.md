@@ -305,7 +305,7 @@ Each template lists the reference anatomy (layout only), followed by INX's versi
 - **Handoff:** when the visitor wants to engage, the assistant offers to pass a summary to the team. **Only after the visitor confirms** does the panel show a link to `/contact` with the summary pre-filled.
 - **Rate limiting:** per IP (20 messages per 10 minutes), a cap of 12 turns of context, an input cap of 1,000 characters, and an output token cap.
 - A **disclaimer** under the input: AI answers can be wrong; don't share confidential or personal information; messages are processed by Anthropic.
-- **No key:** the panel shows a "Not connected" state with the contact link, and `/api/chat` returns 503.
+- **No key:** the panel shows a "Not connected" state with the contact link, and `/api/chat` answers `{ connected: false }` with HTTP 200, so nothing is logged as an error.
 - **Consent decision (D44):** chat is **strictly necessary once the visitor opens it**. It stores nothing in cookies or localStorage; the conversation lives in memory for that tab. So it needs no Functional consent.
 
 ## 11. Security baseline (applies to every step)
