@@ -91,6 +91,8 @@ export const CAREERS_SPEC: Spec = {
   profile: { label: "LinkedIn or portfolio link", required: true, kind: "url" },
   cv: { label: "CV link", kind: "url" },
   message: { label: "Cover note", required: true, kind: "long", min: 20 },
+  /** Set by the role detail page's "Apply" link; empty for a general application. */
+  position: { label: "Position applied for", max: 160 },
 };
 
 export type FormState = {

@@ -1,8 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import { JetBrains_Mono, Manrope, Newsreader } from "next/font/google";
-import { Footer } from "@/components/site/Footer";
-import { Header } from "@/components/site/Header";
+import { AskInx } from "@/components/chat/AskInx";
+import { CONSENT_DEFAULTS_SCRIPT } from "@/components/consent/consent";
+import { ConsentProvider } from "@/components/consent/ConsentProvider";
 import { JsonLd } from "@/components/page/Page";
+import { Footer } from "@/components/shell/Footer";
+import { Header } from "@/components/shell/Header";
 import { ALLOW_INDEXING, SITE } from "@/config/site";
 import { organizationLd } from "@/lib/seo";
 import "./globals.css";
@@ -44,11 +47,20 @@ export const viewport: Viewport = { themeColor: "#f6f5f1", width: "device-width"
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={serif.variable + " " + sans.variable + " " + mono.variable}>
+      <head>
+        {/* Consent Mode v2 defaults (all denied) before anything else; static text, no interpolation. */}
+        <script dangerouslySetInnerHTML={{ __html: CONSENT_DEFAULTS_SCRIPT }} />
+      </head>
       <body>
         <JsonLd data={organizationLd()} />
-        <Header />
-        <main id="main">{children}</main>
-        <Footer />
+        <ConsentProvider gaId={process.env.NEXT_PUBLIC_GA_ID}>
+          <Header />
+          <main id="main" tabIndex={-1}>
+            {children}
+          </main>
+          <Footer />
+          <AskInx />
+        </ConsentProvider>
       </body>
     </html>
   );

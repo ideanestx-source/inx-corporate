@@ -4,7 +4,7 @@ import { HeroStage } from "@/components/site/HeroStage";
 import { ParticleField } from "@/components/site/ParticleField";
 import { TECH_STACK } from "@/config/techstack";
 import { getCaseStudy } from "@/content/caseStudies";
-import type { Block, CaseStudy, Faq as FaqItem } from "@/content/types";
+import type { Block, CaseStudy, Faq as FaqItem, Insight } from "@/content/types";
 import { abs } from "@/lib/seo";
 
 /**
@@ -431,6 +431,27 @@ export function Prose({ blocks }: { blocks: Block[] }) {
         return <p key={i}>{b.text}</p>;
       })}
     </div>
+  );
+}
+
+/** Insight card: category chip, mono meta, serif title, clamped description, draft marker (D17). */
+export function InsightCard({ post }: { post: Insight }) {
+  return (
+    <Link className="post spot" href={"/insights/" + post.slug}>
+      <span className="post-meta">
+        <span className="chip chip-plain">{post.category}</span>
+        {formatDate(post.published)} · {post.readMinutes} min read
+      </span>
+      <span className="post-title">{post.title}</span>
+      <span className="post-desc">{post.description}</span>
+      <span className="post-foot">
+        {/* REVIEW MARKER: remove once Sai approves the article for publication (D17). */}
+        <span className="ph-tag">Draft: pending review by INX</span>
+        <span className="pcard-go" aria-hidden="true">
+          →
+        </span>
+      </span>
+    </Link>
   );
 }
 

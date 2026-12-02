@@ -46,7 +46,12 @@ export function validate(data: FormData, spec: Spec): Validated {
   const errors: Record<string, string> = {};
   for (const [name, rule] of Object.entries(spec)) {
     const raw = data.get(name);
-    const v = typeof raw === "string" ? raw.trim() : "";
+    // Strip control characters (keeping newlines and tabs in long text) before any other check.
+    const clean =
+      typeof raw === "string"
+        ? raw.replace(rule.kind === "long" ? /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g : /[\u0000-\u001f\u007f]/g, "")
+        : "";
+    const v = clean.trim();
     values[name] = v;
     const max = rule.max ?? (rule.kind === "long" ? 4000 : rule.kind === "url" ? 320 : 200);
     const label = rule.label.toLowerCase();

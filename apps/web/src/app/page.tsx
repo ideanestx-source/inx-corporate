@@ -10,9 +10,16 @@ import {
 import { ArchitectureMap } from "@/components/site/ArchitectureMap";
 import { HeroStage } from "@/components/site/HeroStage";
 import { PageFx } from "@/components/site/PageFx";
-import { SectionNav, type SectionLink } from "@/components/site/SectionNav";
 import { TechOrbit } from "@/components/site/TechOrbit";
 import { ParticleField } from "@/components/site/ParticleField";
+import { NewsletterForm } from "@/components/forms/NewsletterForm";
+import { Carousel } from "@/components/page/Carousel";
+import { TopicTiles } from "@/components/page/Modules";
+import { InsightCard, StoryCard } from "@/components/page/Page";
+import { AskButton } from "@/components/shell/ShellButtons";
+import { SITE } from "@/config/site";
+import { CASE_STUDIES } from "@/content/caseStudies";
+import { INSIGHTS } from "@/content/insights";
 import { INDUSTRIES, INDUSTRY_PHOTO } from "@/config/industries";
 import { PRACTICE_GROUPS, PRACTICES } from "@/config/practices";
 import { TECH_STACK } from "@/config/techstack";
@@ -33,15 +40,6 @@ const Arrow = () => (
   </span>
 );
 
-const SECTIONS: SectionLink[] = [
-  { id: "sprint", label: "Capabilities" },
-  { id: "practices", label: "Practices" },
-  { id: "outcomes", label: "Outcomes" },
-  { id: "approach", label: "Approach" },
-  { id: "industries", label: "Industries" },
-  { id: "technology", label: "Technology" },
-  { id: "engagement", label: "Engagement" },
-];
 
 const TABS: CapabilityTab[] = [
   {
@@ -87,36 +85,6 @@ const TABS: CapabilityTab[] = [
   },
 ];
 
-/** Before/after bars: the number is the bar length in percent of the larger value. */
-const STORIES = [
-  {
-    tone: "story-cyan",
-    industry: "Logistics",
-    figure: "94%",
-    measure: "SLA compliance within 90 days of cutover",
-    bars: { before: ["78%", 78], after: ["94%", 94] },
-    title: "A dispatch and tracking platform for 200+ drivers",
-    href: "/case-studies/dispatch-tracking-platform",
-  },
-  {
-    tone: "story-blue",
-    industry: "SaaS · FinTech",
-    figure: "240 ms",
-    measure: "p95 API response time",
-    bars: { before: ["1.8 s", 100], after: ["240 ms", 13] },
-    title: "Performance and architecture remediation for a compliance SaaS platform",
-    href: "/case-studies/compliance-saas-performance-remediation",
-  },
-  {
-    tone: "story-magenta",
-    industry: "Professional services",
-    figure: "< 45 s",
-    measure: "to classify a document",
-    bars: { before: ["8 min", 100], after: ["< 45 s", 9] },
-    title: "An auditable document intelligence pipeline",
-    href: "/case-studies/document-intelligence-pipeline",
-  },
-] as const;
 
 const PHASES = [
   ["Discovery", "Scope, constraints and risks are documented before any design work begins."],
@@ -225,7 +193,70 @@ export default function Home() {
         </div>
       </HeroStage>
 
-      <SectionNav links={SECTIONS} />
+      {/* SPOTLIGHT */}
+      <nav className="spot-bar-wrap" aria-label="In focus">
+        <div className="wrap">
+          <div className="spot-bar">
+            <span className="spot-bar-k">In focus</span>
+            <ul>
+              <li>
+                <Link href="/services/technology-consulting#architecture-sprint">Architecture Sprint</Link>
+              </li>
+              <li>
+                <Link href="/services/ai-intelligent-automation">AI &amp; intelligent automation</Link>
+              </li>
+              <li>
+                <Link href="/services/staff-augmentation">Staff augmentation</Link>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+
+      {/* SPRINT PROMO: the only place outside the Sprint page that says "fixed price" */}
+      <section className="section pb-0" aria-labelledby="sprint-promo-h">
+        <div className="wrap">
+          <div className="banner dark">
+            <h2 id="sprint-promo-h" className="banner-title">
+              Validate the architecture <em>before you commit budget</em>
+            </h2>
+            <div className="banner-side">
+              <p className="banner-body">
+                The Architecture Sprint: fixed scope, fixed price, two to three weeks. A senior architect
+                maps the system, identifies the risks and proves the most complex component works.
+              </p>
+              <Link className="btn btn-light" href="/services/technology-consulting#architecture-sprint">
+                About the Sprint <Arrow />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* OUTCOMES */}
+      <section id="outcomes" className="section" aria-labelledby="stories-h">
+        <div className="wrap">
+          <div className="section-head head-action">
+            <div>
+              <p className="kicker">Outcomes</p>
+              <h2 id="stories-h" className="h1 mt-4 max-w-[16ch]">
+                Documented results for <em>our clients</em>
+              </h2>
+            </div>
+            <Link className="link" href="/case-studies">
+              All case studies <Arrow />
+            </Link>
+          </div>
+          <Carousel label="Case studies" wideFirst>
+            {CASE_STUDIES.map((cs) => (
+              <StoryCard key={cs.slug} cs={cs} reveal={false} />
+            ))}
+          </Carousel>
+          <p className="mt-6 text-[14px] text-muted">
+            Client names are withheld under confidentiality agreements.
+          </p>
+        </div>
+      </section>
 
       {/* CAPABILITIES */}
       <section id="sprint" className="dark section" aria-labelledby="deliver-h">
@@ -240,7 +271,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* PRACTICES */}
+      {/* PRACTICES: topic tiles, one group per row heading */}
       <section id="practices" className="section" aria-labelledby="practices-h">
         <div className="wrap">
           <div className="section-head split-head">
@@ -255,116 +286,113 @@ export default function Home() {
               practice to see its scope, offerings and engagement approach.
             </p>
           </div>
-          <div className="pgroups">
-            {PRACTICE_GROUPS.map((g, gi) => {
-              const list = PRACTICES.filter((p) => p.group === g);
-              return (
-                <div key={g} className="pgroup" data-reveal>
-                  <div className="pgroup-head">
-                    <span className="pgroup-no">0{gi + 1}</span>
-                    <h3 className="pgroup-name">{g}</h3>
-                    <span className="pgroup-count">{list.length} practices</span>
-                  </div>
-                  <ul className="pcards">
-                    {list.map((p) => (
-                      <li key={p.slug}>
-                        <a className="pcard spot" href={"/services/" + p.slug}>
-                          <span className="pcard-name">{p.name}</span>
-                          <span className="pcard-line">{p.outcome}</span>
-                          <span className="pcard-tags">
-                            {p.offerings.slice(0, 3).map((o) => (
-                              <span key={o}>{o}</span>
-                            ))}
-                          </span>
-                          <span className="pcard-go" aria-hidden="true">
-                            →
-                          </span>
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              );
-            })}
+          {PRACTICE_GROUPS.map((g) => (
+            <div key={g} className="tile-group">
+              <h3 className="tile-group-h">{g}</h3>
+              <TopicTiles
+                cols={4}
+                items={PRACTICES.filter((p) => p.group === g).map((p) => ({
+                  title: p.name,
+                  href: "/services/" + p.slug,
+                  body: p.outcome,
+                  eyebrow: p.offerings.slice(0, 2).join(" · "),
+                }))}
+              />
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* ASK INX FEATURE BAND */}
+      <section className="section pt-0" aria-labelledby="ask-h">
+        <div className="wrap">
+          <div className="ask-band">
+            <div className="ask-band-text">
+              <p className="kicker">Ask INX</p>
+              <h2 id="ask-h" className="h1 mt-4">
+                Questions about INX? <em>Ask them here.</em>
+              </h2>
+              <p className="lead mt-6">
+                Our assistant answers from this website only: services, industries, case studies and how
+                an engagement runs. When you are ready, it hands you to our team.
+              </p>
+              <AskButton className="btn btn-primary mt-8">
+                Ask a question <Arrow />
+              </AskButton>
+            </div>
+            <div className="ask-band-art" aria-hidden="true">
+              <span className="ask-bubble ask-bubble--q">What does the Architecture Sprint include?</span>
+              <span className="ask-bubble ask-bubble--a">
+                An architecture document, a stack decision record, a risk register, a delivery plan and a
+                working proof of concept, in two to three weeks.
+              </span>
+              <span className="ask-bubble ask-bubble--q">How do I start?</span>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* OUTCOMES */}
-      <section id="outcomes" className="section pt-0" aria-labelledby="stories-h">
+      {/* INSIGHTS */}
+      <section className="section rule-top" aria-labelledby="ins-h">
         <div className="wrap">
-          <div className="section-head flex max-w-none flex-wrap items-end justify-between gap-6">
+          <div className="section-head head-action">
             <div>
-              <p className="kicker">Outcomes</p>
-              <h2 id="stories-h" className="h1 mt-4 max-w-[16ch]">
-                Documented results for <em>our clients</em>
+              <p className="kicker">Insights</p>
+              <h2 id="ins-h" className="h1 mt-4">
+                Architecture and engineering, <em>written down</em>
               </h2>
             </div>
-            <Link className="link" href="/case-studies">
-              View all case studies <Arrow />
+            <Link className="link" href="/insights">
+              All insights <Arrow />
             </Link>
           </div>
-          <ul className="stories">
-            {STORIES.map((s, i) => (
-              <li key={s.href} data-reveal style={d(i * 120 + "ms", "--d")}>
-                <a className={"story " + s.tone} href={s.href}>
-                  <span className="story-eyebrow">{s.industry}</span>
-                  <span className="story-figure" data-count>
-                    {s.figure}
-                  </span>
-                  <span className="story-measure">{s.measure}</span>
-                  <span className="story-bars">
-                    {(["before", "after"] as const).map((k) => (
-                      <span key={k} className={"sbar sbar--" + k}>
-                        <span className="sbar-k">{k === "before" ? "Before" : "After"}</span>
-                        <span className="sbar-track">
-                          <span className="sbar-fill" style={d(s.bars[k][1] + "%", "--w")} />
-                        </span>
-                        <span className="sbar-v">{s.bars[k][0]}</span>
-                      </span>
-                    ))}
-                  </span>
-                  <span className="story-title">{s.title}</span>
-                  <span className="story-go">
-                    Read the case study <Arrow />
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-6 text-[14px] text-muted">
-            Client names are withheld under confidentiality agreements.
-          </p>
+          <Carousel label="Insights">
+            {[...INSIGHTS]
+              .sort((x, y) => y.published.localeCompare(x.published))
+              .map((post) => (
+                <InsightCard key={post.slug} post={post} />
+              ))}
+          </Carousel>
         </div>
       </section>
 
-      {/* APPROACH */}
-      <section id="approach" className="section dark approach" aria-labelledby="phases-h">
-        <div className="wrap approach-grid">
-          <div className="approach-head">
-            <p className="kicker">Approach</p>
-            <h2 id="phases-h" className="h1 mt-4">
+      {/* BENTO: how we work, about, careers */}
+      <section className="section pt-0" aria-label="About INX">
+        <div className="wrap bento">
+          <Link className="bento-tile bento-tall dark" href="/how-we-work">
+            <span className="kicker">How we work</span>
+            <span className="bento-title">
               A structured, five-phase <em>delivery methodology</em>
-            </h2>
-            <p className="lead mt-6">
-              Each phase closes with a documented deliverable and a review, so scope, risk and
-              progress remain visible at every stage of the engagement.
-            </p>
-            <Link className="link mt-8 text-white" href="/how-we-work">
+            </span>
+            <ol className="bento-phases">
+              {PHASES.map(([name]) => (
+                <li key={name}>{name}</li>
+              ))}
+            </ol>
+            <span className="link text-white">
               How an engagement runs <Arrow />
-            </Link>
-          </div>
-          <ol className="track" data-track>
-            {PHASES.map(([name, line], i) => (
-              <li key={name}>
-                <span className="track-no">0{i + 1}</span>
-                <span className="track-body">
-                  <span className="track-name">{name}</span>
-                  <span className="track-line">{line}</span>
-                </span>
-              </li>
-            ))}
-          </ol>
+            </span>
+          </Link>
+          <Link className="bento-tile bento-a" href="/about">
+            <span className="kicker">About INX</span>
+            <span className="bento-title">
+              Architecture first, <em>senior-led</em>
+            </span>
+            <span className="bento-body">Our firm, principles and leadership.</span>
+            <span className="link">
+              About us <Arrow />
+            </span>
+          </Link>
+          <Link className="bento-tile bento-b" href="/careers">
+            <span className="kicker">Careers</span>
+            <span className="bento-title">
+              Engineering careers built on <em>craft</em>
+            </span>
+            <span className="bento-body">Open roles and general applications.</span>
+            <span className="link">
+              Explore careers <Arrow />
+            </span>
+          </Link>
         </div>
       </section>
 
@@ -502,6 +530,51 @@ export default function Home() {
                 </li>
               ))}
             </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* OFFICES */}
+      <section className="section rule-top" aria-labelledby="off-h">
+        <div className="wrap offices-band">
+          <div>
+            <p className="kicker">Offices</p>
+            <h2 id="off-h" className="h1 mt-4">
+              Based in <em>Chennai</em>
+            </h2>
+            <p className="lead mt-6">Two offices in Tamil Nadu, India, working with clients across industries.</p>
+            <Link className="link mt-8" href="/about/offices">
+              Our offices <Arrow />
+            </Link>
+          </div>
+          <ul className="office-cards">
+            {SITE.offices.map((o) => (
+              <li key={o.label} className="office-card">
+                <h3 className="office-name">{o.label}</h3>
+                <address>
+                  {o.lines.map((l) => (
+                    <span key={l}>{l}</span>
+                  ))}
+                </address>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* NEWSLETTER */}
+      <section className="section pt-0" aria-labelledby="nl-h">
+        <div className="wrap">
+          <div className="nl-band dark">
+            <div>
+              <p className="kicker">Insights by email</p>
+              <h2 id="nl-h" className="h2 mt-4">
+                New articles on architecture and delivery, <em>when they publish</em>
+              </h2>
+            </div>
+            <div className="nl-card">
+              <NewsletterForm />
+            </div>
           </div>
         </div>
       </section>

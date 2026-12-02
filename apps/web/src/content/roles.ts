@@ -54,3 +54,26 @@ export const ROLE_GROUPS: RoleGroup[] = [
 ];
 
 export const ROLE_NAMES = ROLE_GROUPS.flatMap((g) => g.roles.map((r) => r.name));
+
+/**
+ * Open positions at INX itself, for /careers and /careers/[slug] (docs/reference-notes.md section 3.9).
+ * EMPTY BY DESIGN: no roles are listed until Sai supplies real openings, so nothing is invented and no
+ * JobPosting structured data is emitted. Each real opening added here gets a detail page, a filterable row
+ * on /careers and JobPosting JSON-LD automatically.
+ */
+export type Opening = {
+  slug: string;
+  title: string;
+  team: "Engineering" | "Design" | "Consulting" | "Quality" | "Operations";
+  location: "Chennai" | "Avadi" | "Remote (India)" | "Hybrid (Chennai)";
+  type: "Full-time" | "Contract" | "Internship";
+  experience: string;
+  summary: string;
+  sections: { heading: string; items: string[] }[];
+  /** ISO date, YYYY-MM-DD. */
+  posted: string;
+  /** ISO date; omit when open until filled. */
+  validThrough?: string;
+};
+
+export const OPEN_ROLES: Opening[] = [];

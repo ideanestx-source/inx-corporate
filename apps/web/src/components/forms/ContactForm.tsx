@@ -26,6 +26,15 @@ export function ContactForm() {
     },
     () => "",
   );
+  // Ask INX handoff: the visitor confirmed in the chat; the summary only pre-fills the field for review.
+  const summary = useSyncExternalStore(
+    noop,
+    () =>
+      (new URLSearchParams(location.search).get("summary") ?? "")
+        .replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g, "")
+        .slice(0, 400),
+    () => "",
+  );
 
   if (state.status === "sent") {
     return (
@@ -91,6 +100,7 @@ export function ContactForm() {
         hint="What you are building, the systems involved and what a good outcome looks like."
         required
         wide
+        defaultValue={summary}
       />
       <Honeypot />
       <Turnstile />
