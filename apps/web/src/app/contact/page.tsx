@@ -1,5 +1,6 @@
 import { ContactForm } from "@/components/forms/ContactForm";
 import { PageHero, Placeholder } from "@/components/page/Page";
+import { SectionBar } from "@/components/page/Modules";
 import { PageFx } from "@/components/site/PageFx";
 import { SITE } from "@/config/site";
 import { SOCIALS } from "@/config/socials";
@@ -41,6 +42,7 @@ export default function ContactPage() {
         compact
       />
 
+      <SectionBar section="company" current="/contact" />
       <section className="section" aria-label="Enquiry form and contact details">
         <div className="wrap contact">
           <div className="form-card">

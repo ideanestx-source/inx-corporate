@@ -10,6 +10,7 @@ import {
   RelatedCaseStudies,
   SectionHead,
 } from "@/components/page/Page";
+import { SectionBar } from "@/components/page/Modules";
 import { PageFx } from "@/components/site/PageFx";
 import { SectionNav } from "@/components/site/SectionNav";
 import { INDUSTRIES, INDUSTRY_PHOTO } from "@/config/industries";
@@ -90,6 +91,7 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
           </figure>
         }
       />
+      <SectionBar section="industries" current="/industries" />
       <SectionNav
         links={[
           { id: "challenges", label: "Challenges" },

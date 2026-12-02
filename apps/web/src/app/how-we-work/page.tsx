@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Arrow, CtaBand, PageHero, SectionHead, SPRINT_HREF, Tick } from "@/components/page/Page";
+import { SectionBar } from "@/components/page/Modules";
 import { PageFx } from "@/components/site/PageFx";
 import { SectionNav } from "@/components/site/SectionNav";
 import { pageMeta } from "@/lib/seo";
@@ -182,6 +183,7 @@ export default function HowWeWorkPage() {
           </ol>
         }
       />
+      <SectionBar section="company" current="/how-we-work" />
       <SectionNav
         links={[
           { id: "phases", label: "Five phases" },

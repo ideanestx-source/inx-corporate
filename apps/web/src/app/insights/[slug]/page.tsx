@@ -10,6 +10,7 @@ import {
   SectionHead,
   titleEm,
 } from "@/components/page/Page";
+import { ArticleTools, ReadingProgress } from "@/components/page/ArticleTools";
 import { Share } from "@/components/page/Share";
 import { PageFx } from "@/components/site/PageFx";
 import { PRACTICES } from "@/config/practices";
@@ -52,6 +53,7 @@ export default async function InsightPage({ params }: PageProps<"/insights/[slug
       <JsonLd
         data={articleLd({ title: p.title, description: p.description, path, published: p.published })}
       />
+      <ReadingProgress />
       <PageHero
         crumbs={[
           { name: "Insights", href: "/insights" },
@@ -90,6 +92,7 @@ export default async function InsightPage({ params }: PageProps<"/insights/[slug
               </div>
             )}
             <Share url={abs(path)} title={p.title} />
+            <ArticleTools title={p.title} />
           </aside>
           <article>
             <Prose blocks={p.body} />

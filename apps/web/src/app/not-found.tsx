@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Arrow } from "@/components/page/Page";
+import { SearchButton } from "@/components/shell/ShellButtons";
 import { PRACTICES } from "@/config/practices";
 
 export const metadata = { title: "Page not found" };
@@ -39,6 +40,7 @@ export default function NotFound() {
           <Link className="btn btn-ghost" href="/contact">
             Contact us
           </Link>
+          <SearchButton className="btn btn-ghost">Search the site</SearchButton>
         </div>
         <div className="nf-links">
           <div>

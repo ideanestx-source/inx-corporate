@@ -8,6 +8,7 @@ import {
   SectionHead,
   Tick,
 } from "@/components/page/Page";
+import { SectionBar } from "@/components/page/Modules";
 import { PageFx } from "@/components/site/PageFx";
 import { CREDENTIALS } from "@/config/credentials";
 import { SITE } from "@/config/site";
@@ -87,6 +88,7 @@ export default function AboutPage() {
       />
 
       {/* STORY */}
+      <SectionBar section="company" current="/about" />
       <section className="section" aria-labelledby="story-h">
         <div className="wrap duo">
           <div className="duo-head">

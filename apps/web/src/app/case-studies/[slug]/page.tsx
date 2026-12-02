@@ -6,12 +6,13 @@ import {
   CtaBand,
   JsonLd,
   PageHero,
-  PointGrid,
   SectionHead,
   StoryCard,
   TechTiles,
 } from "@/components/page/Page";
 import { Share } from "@/components/page/Share";
+import { SectionBar } from "@/components/page/Modules";
+import { TabExplorer } from "@/components/page/TabExplorer";
 import { PageFx } from "@/components/site/PageFx";
 import { SectionNav } from "@/components/site/SectionNav";
 import { PRACTICES } from "@/config/practices";
@@ -102,6 +103,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/case-studies
           </dl>
         }
       />
+      <SectionBar section="services" current="/case-studies" />
       <SectionNav
         links={[
           { id: "outcomes", label: "Outcomes" },
@@ -162,7 +164,15 @@ export default async function CaseStudyPage({ params }: PageProps<"/case-studies
             split
             lead="The decisions that carried the outcome, documented for the client's team to operate and extend."
           />
-          <PointGrid items={c.implementation} cols={c.implementation.length % 3 === 0 ? 3 : 2} />
+          <TabExplorer
+            label="Implementation steps"
+            items={c.implementation.map((p, i) => ({
+              id: "impl-" + i,
+              label: p.title,
+              title: p.title,
+              body: <p>{p.body}</p>,
+            }))}
+          />
         </div>
       </section>
 

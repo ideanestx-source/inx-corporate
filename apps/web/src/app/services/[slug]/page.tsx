@@ -17,6 +17,7 @@ import {
   Tick,
 } from "@/components/page/Page";
 import { SprintDocMock } from "@/components/site/Mocks";
+import { SectionBar } from "@/components/page/Modules";
 import { PageFx } from "@/components/site/PageFx";
 import { SectionNav, type SectionLink } from "@/components/site/SectionNav";
 import { PRACTICES } from "@/config/practices";
@@ -131,6 +132,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
           </dl>
         }
       />
+      <SectionBar section="services" current="/services" />
       <SectionNav links={nav} />
 
       {/* PROBLEMS */}
