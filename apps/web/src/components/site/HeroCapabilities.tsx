@@ -38,8 +38,11 @@ export function HeroCapabilities() {
   if (reduce) {
     return (
       <p className="caps caps--static hin" style={{ "--i": 3 } as CSSProperties}>
+        <span className="sr-only">{WORDS.map((w) => w + ".").join(" ")}</span>
         {WORDS.map((w) => (
-          <span key={w}>{w}.</span>
+          <span key={w} aria-hidden="true">
+            {w}.
+          </span>
         ))}
       </p>
     );
@@ -50,15 +53,16 @@ export function HeroCapabilities() {
 
   return (
     <LazyMotion features={domAnimation} strict>
-      <div className="hero2-scenes" aria-hidden="true">
-        <AnimatePresence>
-          <Scene key={WORDS[i]} name={WORDS[i]} />
-        </AnimatePresence>
-      </div>
-      <div ref={ref} className="caps hin" style={{ "--i": 3 } as CSSProperties}>
+      {/* No transform on .caps itself: on desktop the scenes position against .hero2-head, on mobile against .caps. */}
+      <div ref={ref} className="caps">
+        <div className="hero2-scenes" aria-hidden="true">
+          <AnimatePresence>
+            <Scene key={WORDS[i]} name={WORDS[i]} />
+          </AnimatePresence>
+        </div>
         <p className="sr-only">{WORDS.map((w) => w + ".").join(" ")}</p>
         {/* Every word stays mounted in one grid cell: the cell is as wide as the longest word, so nothing shifts. */}
-        <span className="caps-stack" aria-hidden="true">
+        <span className="caps-stack hin" aria-hidden="true" style={{ "--i": 3 } as CSSProperties}>
           {WORDS.map((w, n) => (
             <m.span
               key={w}
@@ -77,11 +81,18 @@ export function HeroCapabilities() {
   );
 }
 
-/* on: in view. off: leaving upwards. wait: parked below, moved there instantly while invisible. */
+/* on: in view. off: leaving upwards. wait: parked below, moved there instantly while invisible.
+   A full `transform` string (not `y`) lets Motion run these on the compositor; the filter is dropped once settled. */
 const WORD: Variants = {
-  on: { y: "0%", opacity: 1, filter: "blur(0px)", transition: { duration: 0.7, ease: EASE } },
-  off: { y: "-100%", opacity: 0, filter: "blur(8px)", transition: { duration: 0.7, ease: EASE } },
-  wait: { y: "100%", opacity: 0, filter: "blur(8px)", transition: { duration: 0 } },
+  on: {
+    transform: "translateY(0%)",
+    opacity: 1,
+    filter: "blur(0px)",
+    transition: { duration: 0.7, ease: EASE },
+    transitionEnd: { filter: "none" },
+  },
+  off: { transform: "translateY(-100%)", opacity: 0, filter: "blur(8px)", transition: { duration: 0.7, ease: EASE } },
+  wait: { transform: "translateY(100%)", opacity: 0, filter: "blur(8px)", transition: { duration: 0 } },
 };
 
 /* ───────────── Scenes: viewBox 1200 × 400, artwork kept to the outer thirds so the text stays clear ───────────── */
@@ -89,7 +100,7 @@ const WORD: Variants = {
 const scene: Variants = {
   hidden: { opacity: 0 },
   show: { opacity: 1, transition: { duration: 0.5 } },
-  exit: { opacity: 0, filter: "blur(6px)", transition: { duration: 0.5 } },
+  exit: { opacity: 0, transition: { duration: 0.5 } },
 };
 const rise: Variants = {
   hidden: { opacity: 0, y: 18 },

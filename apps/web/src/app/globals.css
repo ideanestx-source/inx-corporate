@@ -964,9 +964,18 @@
   .hero2-title {
     margin-top: 0;
   }
+  /* Phones: the headline always sets as two deliberate lines, "Make It" over "Perform.", sized to fill the column. */
+  @media (max-width: 480px) {
+    .hero2-title {
+      font-size: 16.5vw;
+      line-height: 0.95;
+      text-wrap: balance;
+    }
+  }
   .hw {
     display: inline-block;
-    animation: word-up 1s var(--ease) both;
+    /* backwards, not both: once settled no filter or transform is left on the headline. */
+    animation: word-up 1s var(--ease) backwards;
     animation-delay: calc(var(--i) * 110ms + 80ms);
   }
   @keyframes word-up {
@@ -987,7 +996,7 @@
   }
   .hero2-title .gradient-text.hw {
     animation:
-      word-up 1s var(--ease) both,
+      word-up 1s var(--ease) backwards,
       shine 8s ease-in-out infinite alternate;
     animation-delay: calc(var(--i) * 110ms + 80ms), 0s;
   }
@@ -1014,7 +1023,6 @@
     text-transform: uppercase;
     color: #fff;
     white-space: nowrap;
-    will-change: transform, opacity, filter;
   }
   .caps--static {
     display: flex;
@@ -1037,6 +1045,7 @@
     pointer-events: none;
     opacity: 0.65;
     mask-image: linear-gradient(90deg, #000 18%, transparent 33%, transparent 67%, #000 82%);
+    will-change: transform; /* own layer: scene repaints stay out of the headline */
   }
   .hero2-scenes svg {
     position: absolute;
@@ -1046,10 +1055,17 @@
     overflow: visible;
   }
   @media (max-width: 767px) {
+    /* Mobile: the scene band sits beside the capability word only, clear of the headline and the line below. */
+    .caps {
+      position: relative;
+    }
     .hero2-scenes {
-      inset: 30% -6% -40px;
-      opacity: 0.4;
-      mask-image: linear-gradient(90deg, #000 12%, transparent 30%, transparent 70%, #000 88%);
+      inset: -70px -6%;
+      opacity: 0.45;
+      mask-image:
+        linear-gradient(90deg, #000 10%, transparent 30%, transparent 70%, #000 90%),
+        linear-gradient(transparent 28%, #000 40%, #000 60%, transparent 72%);
+      mask-composite: intersect;
     }
   }
 
@@ -1096,7 +1112,7 @@
     }
   }
   .hin {
-    animation: fade-up 0.9s var(--ease) both;
+    animation: fade-up 0.9s var(--ease) backwards;
     animation-delay: calc(var(--i) * 110ms + 120ms);
   }
   @keyframes fade-up {
