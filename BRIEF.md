@@ -78,6 +78,7 @@
 | D57 | Homepage hero | "Make It Perform." stays fixed; DESIGN, ARCHITECT, ENGINEER, INTELLIGENCE, INNOVATE, DELIVER cycle beneath it with one SVG scene each; the descriptive paragraph is replaced by "Ideas into products. Complexity into technology. Possibilities into reality." Entrance animations leave no filter behind; reduced motion shows the six words as one static line. |
 | D58 | Practice Atlas | The twelve practice cards are replaced by the INX Practice Atlas: three bands of four on a connecting spine, oversized outline numbers, one line diagram per practice, outcome and link revealed on hover or keyboard focus (always shown on touch screens), expandable rows on mobile. Numbering follows the three content-model groups, so Managed Services is 08 and Staff Augmentation, Dedicated Teams are 09, 10. |
 | D59 | Consent banner and share image | The cookie banner is server-rendered so it paints with the page (first-visit LCP); a head script hides it before paint for visitors who already chose. Every page now carries the site Open Graph image (a page-level `openGraph` replaces the root one, so `pageMeta` restates it). |
+| D60 | Practice Atlas numbering | Owner-set order: 08 Staff Augmentation, 09 Dedicated Teams, 10 Managed Services & Support, 11 Recruitment & Talent Solutions, 12 Training & Technical Enablement. The atlas keeps three bands of four in that order, so band 2 holds Staff Augmentation and band 3 holds Managed Services; the nav and content-model groups are unchanged. |
 
 ### Email addresses (both sites)
 

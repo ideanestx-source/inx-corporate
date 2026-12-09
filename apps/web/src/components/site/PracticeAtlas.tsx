@@ -10,7 +10,7 @@ import { PRACTICE_GROUPS, PRACTICES, type Practice } from "@/config/practices";
  * Mobile: compact rows that expand in place (button with aria-expanded); the name stays a real link.
  */
 
-// Numbering order within the three groups of the content model (config/practices.ts).
+// Owner-approved numbering (D60); the atlas shows it as three consecutive bands of four, headed by the content-model group names.
 const ORDER = [
   "technology-consulting",
   "custom-software-development",
@@ -19,9 +19,9 @@ const ORDER = [
   "data-analytics",
   "quality-engineering",
   "ui-ux-design",
-  "managed-services",
   "staff-augmentation",
   "dedicated-teams",
+  "managed-services",
   "recruitment-talent-solutions",
   "training-technical-enablement",
 ];
@@ -45,7 +45,7 @@ export function PracticeAtlas() {
         </defs>
       </svg>
       {PRACTICE_GROUPS.map((g, b) => {
-        const items = sorted.filter((p) => p.group === g);
+        const items = sorted.slice(b * 4, b * 4 + 4);
         const first = sorted.indexOf(items[0]) + 1;
         return (
           <section key={g} className={"atlas-band atlas-band--" + (b + 1)} aria-labelledby={"atlas-g" + b}>
