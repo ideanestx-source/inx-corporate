@@ -8,7 +8,7 @@ import { pageMeta } from "@/lib/seo";
 export const metadata = pageMeta({
   title: "Software Delivery Process: Five Phases and Engagement Models",
   description:
-    "The INX software delivery process: discovery, architecture, engineering, deployment and optimization, what you receive at each phase, and four engagement models.",
+    "The INX software delivery process: discovery, architecture, engineering, deployment and optimization, what each phase delivers, and four engagement models.",
   path: "/how-we-work",
 });
 

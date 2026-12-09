@@ -3,6 +3,7 @@ import Link from "next/link";
 import {
   Arrow,
   CtaBand,
+  JsonLd,
   PageHero,
   SectionHead,
   Tick,
@@ -12,7 +13,7 @@ import { PageFx } from "@/components/site/PageFx";
 import { CREDENTIALS } from "@/config/credentials";
 import { SITE } from "@/config/site";
 import { SOCIALS } from "@/config/socials";
-import { pageMeta } from "@/lib/seo";
+import { ORG_ID, abs, pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
   title: "About INX: Technology Consulting and Engineering Firm in Chennai",
@@ -60,6 +61,20 @@ export default function AboutPage() {
   return (
     <>
       <PageFx />
+      {LEADERS.map((l) => (
+        <JsonLd
+          key={l.name}
+          data={{
+            "@context": "https://schema.org",
+            "@type": "Person",
+            name: l.name,
+            jobTitle: l.title,
+            image: abs(l.photo),
+            sameAs: [l.linkedin],
+            worksFor: { "@type": "Organization", "@id": ORG_ID, name: SITE.name },
+          }}
+        />
+      ))}
       <PageHero
         crumbs={[{ name: "About", href: "/about" }]}
         kicker="About INX"

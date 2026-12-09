@@ -21,7 +21,8 @@ export function pageMeta(input: {
   publishedTime?: string;
 }): Metadata {
   return {
-    title: input.title,
+    // Long titles drop the " | INX" suffix so the full title stays within about 65 characters.
+    title: input.title.length > 59 ? { absolute: input.title } : input.title,
     description: input.description,
     alternates: { canonical: input.path },
     openGraph: {
@@ -50,6 +51,10 @@ export function organizationLd() {
     logo: abs("/icon.svg"),
     slogan: SITE.tagline,
     email: SITE.emails.general,
+    contactPoint: [
+      { "@type": "ContactPoint", contactType: "sales", email: SITE.emails.general },
+      { "@type": "ContactPoint", contactType: "customer support", email: SITE.emails.support },
+    ],
     identifier: { "@type": "PropertyValue", propertyID: "CIN", value: SITE.cin },
     address: SITE.offices.map((o) => ({
       "@type": "PostalAddress",

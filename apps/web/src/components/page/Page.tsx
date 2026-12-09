@@ -228,10 +228,22 @@ export function Steps({ items }: { items: { title: string; body: string }[] }) {
   );
 }
 
-/** FAQ accordion: native <details> (works without JS), one open at a time where supported. */
+/** FAQ accordion: native <details> (works without JS), one open at a time where supported. Emits the
+ * same questions as FAQPage structured data (one Faq per page). */
 export function Faq({ items, name = "faq" }: { items: FaqItem[]; name?: string }) {
   return (
     <div className="faq">
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: items.map((f) => ({
+            "@type": "Question",
+            name: f.q,
+            acceptedAnswer: { "@type": "Answer", text: f.a },
+          })),
+        }}
+      />
       {items.map((f) => (
         <details key={f.q} className="faq-item" name={name}>
           <summary>

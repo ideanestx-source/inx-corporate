@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: PageProps<"/insights/[slug]">
   const p = getInsight(slug);
   if (!p) return {};
   return pageMeta({
-    title: p.title,
+    title: p.metaTitle ?? p.title,
     description: p.description,
     path: "/insights/" + slug,
     type: "article",

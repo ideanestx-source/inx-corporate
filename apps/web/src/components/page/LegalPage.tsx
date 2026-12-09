@@ -9,7 +9,8 @@ import { CtaBand, PageHero, formatDate } from "./Page";
 
 export const legalMeta = (slug: LegalDoc["slug"]) => {
   const doc = getLegal(slug);
-  return pageMeta({ title: doc.title, description: doc.description, path: "/" + slug });
+  const meta = pageMeta({ title: doc.title, description: doc.description, path: "/" + slug });
+  return { ...meta, title: { absolute: `${doc.title} | INX (IDEANEST X)` } };
 };
 
 const anchor = (h: string) =>

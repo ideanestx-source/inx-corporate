@@ -85,6 +85,8 @@ export type CaseStudy = {
   /** Qualification printed under the outcomes, as worded in the portfolio document. */
   evidence?: string;
   title: string;
+  /** Shorter search title when the title is over 65 characters; the page heading keeps the title. */
+  metaTitle?: string;
   /** Short card title. */
   cardTitle: string;
   keyword: string;
@@ -131,6 +133,8 @@ export type Insight = {
   /** The old slug on the live site, for the 301 map. Often the same as slug. */
   legacySlug: string;
   title: string;
+  /** Shorter search title when the title is over 65 characters; the page heading keeps the title. */
+  metaTitle?: string;
   description: string;
   keyword: string;
   category: "Architecture" | "Engineering" | "Delivery" | "Teams" | "Product" | "AI & Automation" | "Strategy" | "Security";

@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: { default: TITLE, template: "%s | INX" },
   description:
-    "INX is a Chennai technology consulting and engineering firm. We design the architecture first, then deliver software, AI and enterprise systems, led by senior engineers.",
+    "INX is a Chennai technology consulting and engineering firm. We design the architecture first, then deliver senior-led software, AI and enterprise systems.",
   // PREVIEW SAFETY: keep the preview out of search engines until Sai says go live (phase 9).
   robots: { index: ALLOW_INDEXING, follow: ALLOW_INDEXING },
   openGraph: {

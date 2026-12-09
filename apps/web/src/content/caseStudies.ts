@@ -70,6 +70,7 @@ export const CASE_STUDIES: CaseStudy[] = [
   {
     slug: "compliance-saas-performance-remediation",
     title: "Performance and Architecture Remediation for a Compliance SaaS Platform",
+    metaTitle: "Performance and Architecture Remediation for a Compliance SaaS",
     cardTitle: "Performance remediation for a compliance SaaS",
     keyword: "SaaS performance optimisation case study",
     metaDescription:

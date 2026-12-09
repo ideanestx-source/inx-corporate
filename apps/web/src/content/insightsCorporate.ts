@@ -24,7 +24,7 @@ export const CORPORATE_INSIGHTS: Insight[] = [
     slug: "software-architecture-before-development",
     title: "Why software architecture should come before development",
     description:
-      "Discover why software architecture is a critical business decision and how a well-designed technical foundation supports scalability, performance and long-term product growth.",
+      "Why software architecture is a business decision, and how a well-designed technical foundation supports scalability, performance and long-term product growth.",
     keyword: "software architecture before development",
     category: "Architecture",
     practices: ["technology-consulting", "custom-software-development"],
@@ -44,8 +44,9 @@ export const CORPORATE_INSIGHTS: Insight[] = [
   article({
     slug: "building-ai-into-business-operations",
     title: "Moving beyond AI experiments: building AI into business operations",
+    metaTitle: "Building AI into business operations, beyond experiments",
     description:
-      "Explore how businesses can move beyond AI experimentation and integrate artificial intelligence into real operational workflows with measurable business objectives.",
+      "How businesses can move beyond AI experiments and build artificial intelligence into real operational workflows with measurable business objectives.",
     keyword: "AI in business operations",
     category: "AI & Automation",
     practices: ["ai-intelligent-automation"],
@@ -66,7 +67,7 @@ export const CORPORATE_INSIGHTS: Insight[] = [
     slug: "hidden-cost-of-disconnected-business-systems",
     title: "The hidden cost of disconnected business systems",
     description:
-      "Understand how disconnected business applications create operational inefficiencies and why system integration is essential for reliable information flow and business visibility.",
+      "How disconnected business applications create operational inefficiency, and why system integration is essential for reliable information flow and visibility.",
     keyword: "disconnected business systems",
     category: "Engineering",
     practices: ["enterprise-applications", "custom-software-development"],
@@ -86,8 +87,9 @@ export const CORPORATE_INSIGHTS: Insight[] = [
   article({
     slug: "building-saas-products-that-scale",
     title: "Building SaaS products that can scale beyond their first customers",
+    metaTitle: "Building SaaS products that scale beyond the first customers",
     description:
-      "Learn the engineering and product considerations involved in building SaaS platforms that support multiple customers, evolving requirements and sustainable growth.",
+      "The engineering and product considerations in building SaaS platforms that support multiple customers, evolving requirements and sustainable growth.",
     keyword: "scalable SaaS product engineering",
     category: "Product",
     practices: ["custom-software-development", "technology-consulting"],
@@ -107,8 +109,9 @@ export const CORPORATE_INSIGHTS: Insight[] = [
   article({
     slug: "digital-transformation-operating-model-change",
     title: "Digital transformation is an operating model change, not a software purchase",
+    metaTitle: "Digital transformation is an operating model change",
     description:
-      "Understand why successful digital transformation requires changes to business processes, information flow and operational decision-making rather than simply purchasing new technology.",
+      "Why successful digital transformation changes business processes, information flow and operational decisions rather than simply buying new technology.",
     keyword: "digital transformation operating model",
     category: "Strategy",
     practices: ["technology-consulting", "enterprise-applications"],
@@ -130,8 +133,9 @@ export const CORPORATE_INSIGHTS: Insight[] = [
   article({
     slug: "product-discovery-before-building",
     title: "Why product discovery is essential before building a digital product",
+    metaTitle: "Why product discovery comes before building a digital product",
     description:
-      "Explore how product discovery helps businesses validate requirements, reduce development uncertainty and establish a stronger foundation for software investment.",
+      "How product discovery helps businesses validate requirements, reduce development uncertainty and build a stronger foundation for software investment.",
     keyword: "product discovery",
     category: "Product",
     practices: ["ui-ux-design", "technology-consulting"],
@@ -153,6 +157,7 @@ export const CORPORATE_INSIGHTS: Insight[] = [
   article({
     slug: "technical-debt-cost-of-short-term-decisions",
     title: "Technical debt: the long-term cost of short-term engineering decisions",
+    metaTitle: "Technical debt: the cost of short-term engineering decisions",
     description:
       "Learn how technical debt develops, why it affects business performance and how organisations can manage engineering quality without slowing product development.",
     keyword: "technical debt",
@@ -219,7 +224,7 @@ export const CORPORATE_INSIGHTS: Insight[] = [
     slug: "build-vs-buy-technology-investment",
     title: "Build vs buy: making the right technology investment decision",
     description:
-      "Explore how businesses can evaluate whether to build custom software, purchase existing platforms or combine both approaches based on operational requirements and long-term value.",
+      "How to decide whether to build custom software, buy an existing platform or combine both, based on operational requirements and long-term value.",
     keyword: "build vs buy software",
     category: "Strategy",
     practices: ["technology-consulting", "enterprise-applications"],

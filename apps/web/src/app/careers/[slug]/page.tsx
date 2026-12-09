@@ -24,7 +24,8 @@ export async function generateMetadata({ params }: PageProps<"/careers/[slug]">)
   const r = OPEN_ROLES.find((x) => x.slug === slug);
   if (!r) return {};
   return pageMeta({
-    title: `${r.title}: ${r.location}`,
+    // Role and location, or the role alone when that would run past 65 characters.
+    title: `${r.title}: ${r.location}`.length > 65 ? r.title : `${r.title}: ${r.location}`,
     description: r.summary.slice(0, 158),
     path: "/careers/" + slug,
   });

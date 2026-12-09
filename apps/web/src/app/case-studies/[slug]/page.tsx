@@ -33,7 +33,7 @@ export async function generateMetadata({ params }: PageProps<"/case-studies/[slu
   const c = getCaseStudy(slug);
   if (!c) return {};
   return pageMeta({
-    title: c.title,
+    title: c.metaTitle ?? c.title,
     description: c.metaDescription,
     path: "/case-studies/" + slug,
     type: "article",
