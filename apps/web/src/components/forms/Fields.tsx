@@ -174,7 +174,7 @@ export function FormStatus({
   );
 }
 
-/** Shown in place of the form once Resend confirms delivery. */
+/** Shown in place of the form once the submission is delivered or saved. */
 export function Sent({ children }: { children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => ref.current?.focus(), []);

@@ -26,7 +26,7 @@ import { appendRow, hasEnquiry, listRows, sheetConfigured } from "./zohoSheet";
  * sheet rows the database is missing. Logs carry only Enquiry IDs, steps and error codes.
  */
 
-type Sql = NeonQueryFunction<false, false>;
+export type Sql = NeonQueryFunction<false, false>;
 type Row = Record<string, unknown>;
 
 const SCHEMA = [
@@ -72,12 +72,12 @@ const SCHEMA = [
 let db: Sql | null | undefined;
 let ready: Promise<void> | null = null;
 
-function client(): Sql | null {
+export function client(): Sql | null {
   if (db === undefined) db = process.env.DATABASE_URL ? neon(process.env.DATABASE_URL) : null;
   return db;
 }
 
-async function schema(sql: Sql) {
+export async function schema(sql: Sql) {
   ready ??= (async () => {
     for (const s of SCHEMA) await sql.query(s);
   })().catch((e) => {
@@ -182,6 +182,26 @@ async function addToSheet(
 
 /* ---------- submit ---------- */
 
+/** Inserts a new enquiry under a short lease; returns false if this idempotency key already exists. */
+export async function insertEnquiry(
+  sql: Sql,
+  id: string,
+  key: string,
+  at: Date,
+  e: EnquiryInput,
+  owner: string,
+): Promise<boolean> {
+  const ins = await sql`
+    insert into enquiries (enquiry_id, idempotency_key, form, enquiry_type, submitted_at, name, company,
+      email, service_or_role, budget, timeline, message, details, source_page, lease_owner, lease_until)
+    values (${id}, ${key}, ${e.form}, ${e.enquiryType}, ${at.toISOString()}, ${e.name}, ${e.company},
+      ${e.email}, ${e.serviceOrRole}, ${e.budget}, ${e.timeline}, ${e.message},
+      ${JSON.stringify(e.details)}::jsonb, ${e.sourcePage}, ${owner}, now() + interval '2 minutes')
+    on conflict (idempotency_key) do nothing
+    returning enquiry_id`;
+  return ins.length > 0;
+}
+
 export type Received = { id: string; outcome: Outcome } | null;
 
 export async function receiveEnquiry(e: EnquiryInput, key: string): Promise<Received> {
@@ -194,15 +214,7 @@ export async function receiveEnquiry(e: EnquiryInput, key: string): Promise<Rece
   if (sql) {
     try {
       await schema(sql);
-      const ins = await sql`
-        insert into enquiries (enquiry_id, idempotency_key, form, enquiry_type, submitted_at, name, company,
-          email, service_or_role, budget, timeline, message, details, source_page, lease_owner, lease_until)
-        values (${id}, ${key}, ${e.form}, ${e.enquiryType}, ${at.toISOString()}, ${e.name}, ${e.company},
-          ${e.email}, ${e.serviceOrRole}, ${e.budget}, ${e.timeline}, ${e.message},
-          ${JSON.stringify(e.details)}::jsonb, ${e.sourcePage}, ${owner}, now() + interval '2 minutes')
-        on conflict (idempotency_key) do nothing
-        returning enquiry_id`;
-      if (ins.length) saved = true;
+      if (await insertEnquiry(sql, id, key, at, e, owner)) saved = true;
       else {
         // Same form visit submitted again (double click or retry): report the stored enquiry, send nothing new.
         const [x] = (await sql`select enquiry_id, email_status, zoho_status from enquiries
@@ -277,12 +289,9 @@ const due = (status: unknown, attempts: unknown) =>
 
 /** Retries failed or pending deliveries. Rows are leased atomically (SKIP LOCKED), so concurrent runs
  * never take the same row; updates apply only while this run still holds the lease. */
-export async function retryPending(limit = 20) {
-  const sql = client();
-  if (!sql) return { claimed: 0, configured: false };
-  await schema(sql);
-  const owner = crypto.randomUUID();
-  const rows = (await sql`
+/** Atomically leases up to `limit` rows with a delivery still due; concurrent callers get disjoint rows. */
+export async function claimDue(sql: Sql, owner: string, limit: number): Promise<Row[]> {
+  return (await sql`
     update enquiries set lease_owner = ${owner}, lease_until = now() + interval '5 minutes'
     where id in (
       select id from enquiries
@@ -294,6 +303,14 @@ export async function retryPending(limit = 20) {
       limit ${limit}
       for update skip locked)
     returning *`) as Row[];
+}
+
+export async function retryPending(limit = 20) {
+  const sql = client();
+  if (!sql) return { claimed: 0, configured: false };
+  await schema(sql);
+  const owner = crypto.randomUUID();
+  const rows = await claimDue(sql, owner, limit);
 
   for (const r of rows) {
     const id = String(r.enquiry_id);
