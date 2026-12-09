@@ -115,6 +115,13 @@ const COMMITMENTS = [
 
 const d = (v: string | number, k = "--i") => ({ [k]: v }) as CSSProperties;
 
+/* Hero waves: each path repeats every 1400 units, so sliding the 2800-wide layer by half loops seamlessly. */
+const WAVES = [
+  "M0 330 C175 270 525 390 700 330 S1225 390 1400 330 S1925 390 2100 330 S2625 390 2800 330 V540 H0 Z",
+  "M0 380 C175 335 525 425 700 380 S1225 425 1400 380 S1925 425 2100 380 S2625 425 2800 380 V540 H0 Z",
+  "M0 420 C175 350 525 490 700 420 S1225 490 1400 420 S1925 490 2100 420 S2625 490 2800 420 V540 H0 Z",
+];
+
 export default function Home() {
   return (
     <>
@@ -127,17 +134,31 @@ export default function Home() {
           <span />
           <span />
         </div>
+        <div className="hero2-waves" aria-hidden="true">
+          {WAVES.map((w) => (
+            <svg key={w} viewBox="0 0 2800 540" preserveAspectRatio="none">
+              <path d={w} />
+            </svg>
+          ))}
+        </div>
         <div className="hero2-grid" aria-hidden="true" />
         <div className="wrap hero2-inner">
           <h1 id="hero-h" className="hero2-title">
-            <span className="hw" style={d(0)}>
-              Make
+            <span className="hmask">
+              <span className="hw" style={d(0)}>
+                Make
+              </span>
             </span>{" "}
-            <span className="hw" style={d(1)}>
-              It
+            <span className="hmask">
+              <span className="hw" style={d(1)}>
+                It
+              </span>
             </span>{" "}
-            <span className="hw gradient-text" style={d(2)}>
-              Perform.
+            <span className="hmask">
+              <span className="hw hroll" style={d(2)}>
+                <span className="gradient-text hroll-a">Perform.</span>
+                <span className="gradient-text hroll-b" data-text="Perform." aria-hidden="true" />
+              </span>
             </span>
           </h1>
           <p className="lead hero2-lead hin" style={d(3)}>

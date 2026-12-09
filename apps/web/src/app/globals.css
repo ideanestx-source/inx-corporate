@@ -969,17 +969,126 @@
     animation: word-up 1s var(--ease) both;
     animation-delay: calc(var(--i) * 110ms + 80ms);
   }
-  .hero2-title .gradient-text.hw {
-    animation:
-      word-up 1s var(--ease) both,
-      shine 8s ease-in-out infinite alternate;
-    animation-delay: calc(var(--i) * 110ms + 80ms), 0s;
-  }
   @keyframes word-up {
     from {
       opacity: 0;
-      transform: translateY(0.4em);
-      filter: blur(10px);
+      transform: translateY(105%);
+      filter: blur(8px);
+    }
+  }
+
+  /* Masked headline motion: words rise out of a clip; "Perform." then rolls out and back in on a loop. */
+  .hmask {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: top;
+    padding-bottom: 0.1em;
+    margin-bottom: -0.1em;
+  }
+  .hroll {
+    display: inline-grid;
+  }
+  /* The second copy is drawn from data-text so the headline text is not duplicated in the DOM. */
+  .hroll-b::before {
+    content: attr(data-text);
+  }
+  .hroll > span {
+    grid-area: 1 / 1;
+  }
+  .hero2-title .hroll-a {
+    animation:
+      roll-a 7s var(--ease) 2.6s infinite both,
+      shine 8s ease-in-out infinite alternate;
+  }
+  .hero2-title .hroll-b {
+    animation:
+      roll-b 7s var(--ease) 2.6s infinite both,
+      shine 8s ease-in-out infinite alternate;
+  }
+  @keyframes roll-a {
+    0%,
+    43% {
+      transform: translateY(0);
+      opacity: 1;
+      filter: blur(0);
+    }
+    50% {
+      transform: translateY(-100%);
+      opacity: 0;
+      filter: blur(4px);
+    }
+    50.1%,
+    93% {
+      transform: translateY(100%);
+      opacity: 0;
+      filter: blur(4px);
+    }
+    100% {
+      transform: translateY(0);
+      opacity: 1;
+      filter: blur(0);
+    }
+  }
+  @keyframes roll-b {
+    0%,
+    43% {
+      transform: translateY(100%);
+      opacity: 0;
+      filter: blur(4px);
+    }
+    50%,
+    93% {
+      transform: translateY(0);
+      opacity: 1;
+      filter: blur(0);
+    }
+    100% {
+      transform: translateY(-100%);
+      opacity: 0;
+      filter: blur(4px);
+    }
+  }
+
+  /* Drifting blurred waves in the logo gradient, behind the grid. */
+  .hero2-waves {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    overflow: hidden;
+    pointer-events: none;
+    mask-image: linear-gradient(to bottom, transparent 20%, #000 55%, transparent 98%);
+  }
+  .hero2-waves svg {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 200%;
+    height: 100%;
+    filter: blur(6px);
+    animation: wave-drift 32s linear infinite;
+  }
+  .hero2-waves svg:nth-child(1) path {
+    fill: #00a6ff;
+    opacity: 0.18;
+  }
+  .hero2-waves svg:nth-child(2) {
+    animation-duration: 24s;
+    animation-direction: reverse;
+  }
+  .hero2-waves svg:nth-child(2) path {
+    fill: #5a1fff;
+    opacity: 0.2;
+  }
+  .hero2-waves svg:nth-child(3) {
+    animation-duration: 40s;
+  }
+  .hero2-waves svg:nth-child(3) path {
+    fill: #c200f2;
+    opacity: 0.14;
+  }
+  @keyframes wave-drift {
+    to {
+      transform: translateX(-50%);
     }
   }
   .hin {
