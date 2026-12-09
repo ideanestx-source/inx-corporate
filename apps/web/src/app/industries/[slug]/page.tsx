@@ -10,7 +10,7 @@ import {
   RelatedCaseStudies,
   SectionHead,
 } from "@/components/page/Page";
-import { SectionBar } from "@/components/page/Modules";
+import { ExploreMore, SectionBar } from "@/components/page/Modules";
 import { PageFx } from "@/components/site/PageFx";
 import { SectionNav } from "@/components/site/SectionNav";
 import { INDUSTRIES, INDUSTRY_PHOTO } from "@/config/industries";
@@ -210,6 +210,11 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
         </div>
       </section>
 
+      <ExploreMore
+        title="Practices that lead *this work*"
+        id="ind-practices-h"
+        items={practices.slice(0, 3).map((p) => ({ eyebrow: "Practice", title: p.name, href: "/services/" + p.slug, body: p.outcome }))}
+      />
       <CtaBand />
     </>
   );

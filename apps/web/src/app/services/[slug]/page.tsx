@@ -17,7 +17,7 @@ import {
   Tick,
 } from "@/components/page/Page";
 import { SprintDocMock } from "@/components/site/Mocks";
-import { SectionBar } from "@/components/page/Modules";
+import { Banner, ExploreMore, SectionBar } from "@/components/page/Modules";
 import { PageFx } from "@/components/site/PageFx";
 import { SectionNav, type SectionLink } from "@/components/site/SectionNav";
 import { PRACTICES } from "@/config/practices";
@@ -349,6 +349,18 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
         </section>
       )}
 
+      {slug === "technology-consulting" ? null : (
+        <Banner
+          id="sprint-banner-h"
+          title="Not sure where to start? *Validate the architecture first.*"
+          body={<p>The Architecture Sprint produces a documented architecture, a risk register and a delivery plan in two to three weeks, before you commit a larger budget.</p>}
+          action={
+            <Link className="btn btn-light" href="/services/technology-consulting#architecture-sprint">
+              About the Sprint <span className="arr" aria-hidden="true">→</span>
+            </Link>
+          }
+        />
+      )}
       <RelatedCaseStudies slugs={s.caseStudies} />
 
       {/* FAQS */}
@@ -408,6 +420,13 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
         </div>
       </section>
 
+      <ExploreMore
+        title="Related *practices*"
+        id="related-practices-h"
+        items={PRACTICES.filter((p) => p.group === practice?.group && p.slug !== slug)
+          .slice(0, 3)
+          .map((p) => ({ eyebrow: p.group, title: p.name, href: "/services/" + p.slug, body: p.outcome }))}
+      />
       <CtaBand
         secondary={
           isSprint

@@ -8,7 +8,7 @@ import {
   SectionHead,
   Tick,
 } from "@/components/page/Page";
-import { SectionBar } from "@/components/page/Modules";
+import { ExploreMore, SectionBar } from "@/components/page/Modules";
 import { PageFx } from "@/components/site/PageFx";
 import { CREDENTIALS } from "@/config/credentials";
 import { SITE } from "@/config/site";
@@ -269,6 +269,13 @@ export default function AboutPage() {
         </div>
       </section>
 
+      <ExploreMore
+        items={[
+          { eyebrow: "Company", title: "How we work", href: "/how-we-work", body: "Five phases, each closing with a documented deliverable." },
+          { eyebrow: "Company", title: "Offices", href: "/about/offices" },
+          { eyebrow: "Company", title: "Careers", href: "/careers" },
+        ]}
+      />
       <CtaBand />
     </>
   );
