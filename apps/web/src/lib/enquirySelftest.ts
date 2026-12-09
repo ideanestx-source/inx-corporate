@@ -2,7 +2,7 @@ import "server-only";
 import { sendEmail } from "./delivery";
 import { makeEnquiryId, type EnquiryInput } from "./enquiryCore";
 import { claimDue, client, insertEnquiry, schema } from "./enquiries";
-import { hasEnquiry, sheetConfigured } from "./zohoSheet";
+import { enquiryRows, hasEnquiry, sheetConfigured } from "./zohoSheet";
 
 /**
  * Preview-only integration self-test (GET /api/cron/enquiries?selftest=1, CRON_SECRET, never on
@@ -118,6 +118,28 @@ async function resend(): Promise<Check> {
     domainsStatus: d?.status ?? null,
     sent: sent.ok,
   };
+}
+
+/** Preview QA view of the 10 latest enquiries: IDs, statuses, codes and row counts, never personal data. */
+export async function inspect() {
+  const sql = client();
+  if (!sql) return { blocked: "DATABASE_URL not set" };
+  await schema(sql);
+  const rows = (await sql`
+    select enquiry_id, form, enquiry_type, submitted_at, source_page,
+      (message like 'QA TEST%') as qa_message,
+      (select count(*)::int from enquiries d where d.idempotency_key = e.idempotency_key) as rows_for_key,
+      (select count(*)::int from enquiries d where d.enquiry_id = e.enquiry_id) as rows_for_id,
+      email_status, email_attempts, email_last_error, (email_message_id is not null) as email_has_id,
+      zoho_status, zoho_attempts, zoho_last_error,
+      confirm_status, confirm_attempts, confirm_last_error,
+      (lease_owner is not null) as leased, recovered_from
+    from enquiries e order by submitted_at desc limit 10`) as Record<string, unknown>[];
+  for (const r of rows) {
+    const n = await enquiryRows(String(r.enquiry_id));
+    r.zoho_rows = n.ok ? n.value : n.code;
+  }
+  return { count: rows.length, rows };
 }
 
 export async function selftest() {

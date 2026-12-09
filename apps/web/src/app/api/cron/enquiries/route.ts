@@ -1,5 +1,5 @@
 import { alertStuck, recoverFromSheet, retryPending } from "@/lib/enquiries";
-import { selftest } from "@/lib/enquirySelftest";
+import { inspect, selftest } from "@/lib/enquirySelftest";
 
 /**
  * Daily enquiry job (vercel.json "crons"; Vercel Hobby runs it once a day, so this is a safety net, not
@@ -7,8 +7,8 @@ import { selftest } from "@/lib/enquirySelftest";
  * missed, then alerts the team about deliveries still failing after the retry limit.
  *
  * Vercel sends "Authorization: Bearer $CRON_SECRET"; the same header triggers it manually for testing.
- * Responses carry counts only. `?selftest=1` runs the Preview integration self-test instead (404 on
- * Production).
+ * Responses carry counts only. `?selftest=1` runs the Preview integration self-test and `?inspect=1`
+ * lists recent enquiry statuses without personal data (both 404 on Production).
  */
 export async function GET(req: Request) {
   const secret = process.env.CRON_SECRET;
@@ -17,10 +17,13 @@ export async function GET(req: Request) {
     return Response.json({ error: "unauthorized" }, { status: 401 });
   const noStore = { "Cache-Control": "no-store" };
 
-  if (new URL(req.url).searchParams.get("selftest") === "1") {
+  // Preview-only QA tools: the integration self-test and a no-personal-data view of recent enquiries.
+  const q = new URL(req.url).searchParams;
+  if (q.get("selftest") === "1" || q.get("inspect") === "1") {
     if (process.env.VERCEL_ENV === "production")
       return Response.json({ error: "not-found" }, { status: 404 });
-    return Response.json(await selftest(), { headers: noStore });
+    const body = q.get("selftest") === "1" ? await selftest() : await inspect();
+    return Response.json(body, { headers: noStore });
   }
 
   const retried = await retryPending();

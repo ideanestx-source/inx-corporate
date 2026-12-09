@@ -95,11 +95,17 @@ export async function appendRow(row: Record<string, string>): Promise<Result> {
   return r.ok ? { ok: true, value: undefined } : r;
 }
 
-/** Whether a row with this Enquiry ID already exists (retries check this before appending again). */
-export async function hasEnquiry(id: string): Promise<Result<boolean>> {
+/** Number of rows with this Enquiry ID (retries check it before appending again). */
+export async function enquiryRows(id: string): Promise<Result<number>> {
   const r = await call({ method: "worksheet.records.fetch", criteria: `"Enquiry ID"="${id}"` });
   if (!r.ok) return r;
-  return { ok: true, value: Array.isArray(r.value.records) && r.value.records.length > 0 };
+  return { ok: true, value: Array.isArray(r.value.records) ? r.value.records.length : 0 };
+}
+
+/** Whether a row with this Enquiry ID already exists. */
+export async function hasEnquiry(id: string): Promise<Result<boolean>> {
+  const r = await enquiryRows(id);
+  return r.ok ? { ok: true, value: r.value > 0 } : r;
 }
 
 /** All rows, for recovering website enquiries the database missed. */
