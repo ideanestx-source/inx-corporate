@@ -5,7 +5,7 @@ import type { LegalDoc } from "./types";
  * In a body array, a string is a paragraph and a string[] is a bulleted list.
  */
 /** Shown on every legal page; change it whenever the text changes. */
-export const LEGAL_UPDATED = "2026-12-09";
+export const LEGAL_UPDATED = "2026-12-10";
 
 export const LEGAL: LegalDoc[] = [
   {
@@ -29,8 +29,9 @@ export const LEGAL: LegalDoc[] = [
         body: [
           "We collect only the personal data you choose to give us, and limited technical data needed to run the site:",
           [
-            "Enquiry forms: your name, company, work email, the service you are interested in, budget range, timeline and the details you write.",
+            "Enquiry form: the type of enquiry, your name, company and work email, the message you write and, for a project enquiry, the service you are interested in, budget range and timeline.",
             "Hire engineers form: role requirements, your name, company and work email, and any notes.",
+            "For each enquiry, a reference number (Enquiry ID), the time it was sent and the page it was sent from.",
             "Careers form: your name, email, area of interest, location, profile and CV links, and your cover note.",
             "Emails you send us, and our replies.",
             "Technical data: server logs (such as IP address, browser type and pages requested) kept by our hosting provider for security and reliability.",
@@ -42,7 +43,7 @@ export const LEGAL: LegalDoc[] = [
         heading: "Why we use it",
         body: [
           [
-            "To reply to your enquiry and discuss a possible engagement.",
+            "To reply to your enquiry and discuss a possible engagement, and to email you a confirmation that we received it.",
             "To assess job applications.",
             "To protect the site against spam and abuse.",
             "To understand, in aggregate, how the site is used, where you have consented to analytics.",
@@ -56,9 +57,10 @@ export const LEGAL: LegalDoc[] = [
         body: [
           "We use a small number of service providers, acting as Data Processors on our instructions:",
           [
-            "Vercel, to host the website.",
-            "Resend, to deliver form submissions to our inbox.",
-            "Zoho, for our customer relationship management and, if you subscribe, our newsletter.",
+            "Vercel, to host the website. Our forms are processed in Vercel's Singapore region.",
+            "Neon, to store enquiries in our database, hosted in Singapore.",
+            "Resend, to deliver form submissions to our inbox and send you a confirmation email.",
+            "Zoho, for the register our team uses to follow up enquiries (Zoho Sheet, India data centre), discovery-call bookings (Zoho Bookings) and, if you subscribe, our newsletter (Zoho Campaigns).",
             "Cloudflare Turnstile, to check that form submissions come from people.",
             "Google Analytics, only if analytics is enabled and you consent.",
           ],
@@ -68,7 +70,8 @@ export const LEGAL: LegalDoc[] = [
       {
         heading: "How long we keep it",
         body: [
-          "We keep enquiry and application data only for as long as needed for the purpose it was collected, and then delete it, unless the law requires us to keep it longer.",
+          "We keep enquiries for up to 24 months after our last contact with you, and then delete them, unless they lead to an engagement or the law requires us to keep them longer.",
+          "We keep application data only for as long as needed to assess the application, and then delete it, unless the law requires us to keep it longer.",
         ],
       },
       {
