@@ -12,9 +12,15 @@
 
   -CheckOnly: asks for Client ID, Secret and refresh token (hidden), proves they work, stores nothing.
 
+  -Production -Workbook <LIVE workbook ID>: same flow for the separate client "INX Corporate Website -
+  Production Sheet", validated against the LIVE workbook's "Website Enquiries" tab, stored in Vercel
+  PRODUCTION only (Sensitive). Asks you to type PRODUCTION before anything is requested or stored.
+  Run it only with the owner's approval for that change.
+
   Run from apps/web:  powershell -ExecutionPolicy Bypass -File scripts\zoho-sheet-auth.ps1 [-CheckOnly]
+                      [-Production -Workbook <id>]
 #>
-param([switch]$CheckOnly, [int]$Port = 8765, [string]$StatusFile)
+param([switch]$CheckOnly, [int]$Port = 8765, [string]$StatusFile, [switch]$Production, [string]$Workbook)
 $ErrorActionPreference = "Stop"
 # Windows PowerShell 5.1 may default to TLS 1.0/1.1, which Zoho and Vercel refuse.
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
@@ -32,7 +38,18 @@ trap {
 
 $Accounts = "https://accounts.zoho.in"
 $Sheet = "https://sheet.zoho.in"
-$Workbook = "4tcp2dd6f60bcf03b4285b83423b83ee76afb"   # TEST workbook only
+$TestWorkbook = "4tcp2dd6f60bcf03b4285b83423b83ee76afb"
+if ($Production) {
+  # Production: the LIVE workbook must be named explicitly and can never be the test workbook.
+  if ($Workbook -notmatch '^[A-Za-z0-9]{20,64}$') { throw "-Production needs -Workbook <LIVE workbook ID>." }
+  if ($Workbook -eq $TestWorkbook) { throw "-Workbook is the TEST workbook; Production must use the live workbook." }
+  $Target = "production"; $Label = "PRODUCTION"; $Book = "LIVE"
+  if ((Read-Host "This stores Zoho credentials in Vercel PRODUCTION. Type PRODUCTION to continue") -cne "PRODUCTION") {
+    throw "Not confirmed. Nothing was requested or stored."
+  }
+} else {
+  $Workbook = $TestWorkbook; $Target = "preview"; $Label = "Preview"; $Book = "TEST"
+}
 $Worksheet = "Website Enquiries"
 $Scope = "ZohoSheet.dataAPI.UPDATE,ZohoSheet.dataAPI.READ"
 $Redirect = "http://localhost:$Port/zoho/callback"
@@ -56,7 +73,7 @@ function Test-SheetAccess([string]$Id, [string]$Secret, [string]$Refresh) {
     -Headers @{ Authorization = "Zoho-oauthtoken $($t.access_token)" } `
     -Body @{ method = "worksheet.records.fetch"; worksheet_name = $Worksheet; count = "1" }
   if ($r.status -ne "success") { throw "Reading '$Worksheet' failed (error code: $($r.error_code))." }
-  Say "OK  read access to the TEST workbook, worksheet '$Worksheet'"
+  Say "OK  read access to the $Book workbook, worksheet '$Worksheet'"
 }
 
 $ClientId = (Read-Host "Zoho Client ID").Trim()
@@ -106,17 +123,17 @@ Say "OK  authorization code exchanged"
 # 3. Prove it works before storing anything.
 Test-SheetAccess $ClientId $ClientSecret $Refresh
 
-# 4. Store in Vercel PREVIEW only, as Sensitive (upsert replaces an earlier Preview value).
+# 4. Store in Vercel, one environment only (Preview by default, Production with -Production), as Sensitive.
 $vt = (Get-Content (Join-Path $env:APPDATA "com.vercel.cli\Data\auth.json") -Raw | ConvertFrom-Json).token
 $vars = [ordered]@{
   ZOHO_SHEET_CLIENT_ID = $ClientId; ZOHO_SHEET_CLIENT_SECRET = $ClientSecret; ZOHO_SHEET_REFRESH_TOKEN = $Refresh
 }
 foreach ($k in $vars.Keys) {
-  $body = @{ key = $k; value = $vars[$k]; type = "sensitive"; target = @("preview") } | ConvertTo-Json
+  $body = @{ key = $k; value = $vars[$k]; type = "sensitive"; target = @($Target) } | ConvertTo-Json
   $null = Invoke-RestMethod -Method Post -ContentType "application/json" -Body $body `
     -Uri "https://api.vercel.com/v10/projects/$ProjectId/env?teamId=$TeamId&upsert=true" `
     -Headers @{ Authorization = "Bearer $vt" }
-  Say "OK  $k stored in Vercel (Preview only, Sensitive)"
+  Say "OK  $k stored in Vercel ($Label only, Sensitive)"
 }
 $ClientSecret = $null; $Refresh = $null; $vt = $null; $tok = $null
-Say "Done. Tell Claude 'Zoho stored' to redeploy the Preview and run the self-test."
+Say "Done. Tell Claude 'Zoho stored' ($Label) so it can verify the variables."
