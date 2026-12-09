@@ -30,6 +30,7 @@ export function Header() {
             <button
               type="button"
               className="hdr-menu"
+              aria-label="Menu"
               aria-expanded={menu !== null}
               aria-controls="site-menu"
               onClick={() => setMenu((m) => (m ? null : "services"))}
@@ -74,7 +75,12 @@ export function Header() {
                 Ctrl K
               </kbd>
             </button>
-            <button type="button" className="hdr-ask" onClick={() => openChat()}>
+            <button
+              type="button"
+              className="hdr-ask"
+              aria-label="Ask INX"
+              onClick={() => openChat()}
+            >
               <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true">
                 <path
                   d="M12 3l1.8 4.9L19 9.7l-5.2 1.8L12 16.5l-1.8-5L5 9.7l5.2-1.8z M18.5 15l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"

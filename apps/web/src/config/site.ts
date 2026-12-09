@@ -13,7 +13,7 @@ export const SITE = {
   title: "INX — Make It Perform.",
   description:
     "INX is a technology consulting and engineering firm. We design the architecture first, then deliver software, AI and enterprise systems.",
-  url: "https://ideanestx.com", // metadata base only; this repo makes no DNS or live-site changes
+  url: "https://www.ideanestx.com", // canonical host: the apex redirects to www (D62)
   emails: {
     general: "contact@ideanestx.com",
     partnerships: "reach_us@ideanestx.com",

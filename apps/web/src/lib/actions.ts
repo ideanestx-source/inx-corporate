@@ -74,7 +74,7 @@ async function handle(
   if (result.reason === "not-connected") {
     return {
       status: "not-connected",
-      message: `Your details are complete, but online delivery is not yet connected on this preview, so nothing has been sent. Please email ${SITE.emails.general} instead.`,
+      message: `Your details are complete, but online delivery is not available right now, so nothing has been sent. Please email ${SITE.emails.general} instead.`,
       values,
     };
   }
@@ -136,8 +136,7 @@ export async function subscribeNewsletter(_: FormState, data: FormData): Promise
   if (r === "not-connected")
     return {
       status: "not-connected",
-      message:
-        "Newsletter sign-up is not yet connected on this preview, so your address was not saved.",
+      message: "Newsletter sign-up is not available right now, so your address was not saved.",
       values: { email },
     };
   return { status: "error", message: "Sign-up failed. Please try again later.", values: { email } };

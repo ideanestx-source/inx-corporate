@@ -4,15 +4,16 @@ import type { NextConfig } from "next";
  * 301 redirects for every old URL on the live site (BRIEF.md section 11a). Paths that keep the same
  * address (/services, /case-studies and its four slugs, /insights, the four migrated articles, /about,
  * /industries, /careers, /contact, the legal pages, and two service slugs) need no redirect.
- * Games moved to their own subdomain (brief section 10); the store lives at store.ideanestx.com.
+ * Games will move to their own subdomain (brief section 10); the store lives at store.ideanestx.com.
  */
-const GAMES = "https://games.ideanestx.com";
 const STORE = "https://store.ideanestx.com";
+// games.ideanestx.com is not live yet (D62): old game URLs go to the game-development case study.
+const GAME_WORK = "/case-studies/unity-mobile-game-development";
 
 const MOVED: [from: string, to: string][] = [
   ["/work", "/case-studies"],
   ["/products", "/services"],
-  ["/games", GAMES],
+  ["/games", GAME_WORK],
   ["/labs", "/insights"],
   ["/store", STORE],
   ["/technologies", "/#technology"],
@@ -26,7 +27,7 @@ const MOVED: [from: string, to: string][] = [
   ["/services/mobile-app-development", "/services/custom-software-development"],
   ["/services/saas-custom-software", "/services/custom-software-development"],
   ["/services/ai-automation", "/services/ai-intelligent-automation"],
-  ["/services/game-development", GAMES],
+  ["/services/game-development", GAME_WORK],
   ["/services/ui-ux-product-design", "/services/ui-ux-design"],
   ["/services/system-integrations", "/services/enterprise-applications"],
   ["/services/dedicated-development-teams", "/services/dedicated-teams"],
@@ -35,7 +36,7 @@ const MOVED: [from: string, to: string][] = [
   ["/industries/healthcare-software-development", "/industries/healthcare-technology"],
   ["/industries/fintech-software-development", "/industries/fintech"],
   ["/industries/ecommerce-development", "/industries/retail-ecommerce"],
-  ["/industries/gaming-software-development", GAMES],
+  ["/industries/gaming-software-development", GAME_WORK],
   // Articles not yet migrated go to the Insights index until they are (four are migrated as-is).
   ...[
     "why-operational-context-matters",

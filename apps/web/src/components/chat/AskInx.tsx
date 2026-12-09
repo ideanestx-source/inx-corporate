@@ -161,7 +161,7 @@ export function AskInx() {
             {state === "not-connected" ? (
               <div className="chat-note">
                 <p>
-                  <b>Ask INX is not connected on this preview.</b> No messages are sent anywhere.
+                  <b>Ask INX is not available right now.</b> No messages are sent anywhere.
                 </p>
                 <p>
                   For questions about INX, use the <Link href="/contact">contact form</Link> or email{" "}

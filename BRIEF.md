@@ -80,6 +80,7 @@
 | D59 | Consent banner and share image | The cookie banner is server-rendered so it paints with the page (first-visit LCP); a head script hides it before paint for visitors who already chose. Every page now carries the site Open Graph image (a page-level `openGraph` replaces the root one, so `pageMeta` restates it). |
 | D60 | Practice Atlas numbering | Owner-set order: 08 Staff Augmentation, 09 Dedicated Teams, 10 Managed Services & Support, 11 Recruitment & Talent Solutions, 12 Training & Technical Enablement. The atlas keeps three bands of four in that order, so band 2 holds Staff Augmentation and band 3 holds Managed Services; the nav and content-model groups are unchanged. |
 | D61 | Go-live indexing | `ALLOW_INDEXING` is true only when `VERCEL_ENV === "production"`; preview and local builds stay noindex with robots.txt closed. |
+| D62 | Launch preparation | Canonical host is `https://www.ideanestx.com` (the apex redirects to www). games.ideanestx.com is not live, so `/games`, `/services/game-development` and `/industries/gaming-software-development` go to the game-development case study until it is. Header icon buttons carry accessible names on mobile; visitor messages no longer mention "preview". |
 
 ### Email addresses (both sites)
 
