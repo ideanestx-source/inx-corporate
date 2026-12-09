@@ -1,8 +1,8 @@
 /**
- * PREVIEW SAFETY: false keeps every page noindex and robots.txt closed (layout.tsx and robots.ts read it).
- * Flip to true only when Sai says go live (brief phase 9).
+ * PREVIEW SAFETY: only Vercel production builds are indexable (owner approved go-live, D61); previews and
+ * local builds stay noindex with robots.txt closed (layout.tsx and robots.ts read it).
  */
-export const ALLOW_INDEXING = false;
+export const ALLOW_INDEXING = process.env.VERCEL_ENV === "production";
 
 /** Company facts — single source. Values come from Sai (BRIEF.md decisions log). No phone number by decision D9. */
 export const SITE = {
