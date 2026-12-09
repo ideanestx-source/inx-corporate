@@ -9,6 +9,7 @@ import {
 } from "@/components/site/Mocks";
 import { ArchitectureMap } from "@/components/site/ArchitectureMap";
 import { HeroStage } from "@/components/site/HeroStage";
+import { HeroCapabilities } from "@/components/site/HeroCapabilities";
 import { PageFx } from "@/components/site/PageFx";
 import { TechOrbit } from "@/components/site/TechOrbit";
 import { ParticleField } from "@/components/site/ParticleField";
@@ -143,29 +144,29 @@ export default function Home() {
         </div>
         <div className="hero2-grid" aria-hidden="true" />
         <div className="wrap hero2-inner">
-          <h1 id="hero-h" className="hero2-title">
-            <span className="hmask">
-              <span className="hw" style={d(0)}>
-                Make
+          <div className="hero2-head">
+            <h1 id="hero-h" className="hero2-title">
+              <span className="hmask">
+                <span className="hw" style={d(0)}>
+                  Make
+                </span>
+              </span>{" "}
+              <span className="hmask">
+                <span className="hw" style={d(1)}>
+                  It
+                </span>
+              </span>{" "}
+              <span className="hmask">
+                <span className="hw gradient-text" style={d(2)}>
+                  Perform.
+                </span>
               </span>
-            </span>{" "}
-            <span className="hmask">
-              <span className="hw" style={d(1)}>
-                It
-              </span>
-            </span>{" "}
-            <span className="hmask">
-              <span className="hw hroll" style={d(2)}>
-                <span className="gradient-text hroll-a">Perform.</span>
-                <span className="gradient-text hroll-b" data-text="Perform." aria-hidden="true" />
-              </span>
-            </span>
-          </h1>
-          <p className="lead hero2-lead hin" style={d(3)}>
-            INX is a technology consulting and engineering firm. We design the architecture first,
-            then deliver software, AI and enterprise systems, led by senior engineers accountable
-            for the result.
-          </p>
+            </h1>
+            <HeroCapabilities />
+            <p className="lead hero2-lead hin" style={d(3.5)}>
+              Ideas into products. Complexity into technology. Possibilities into reality.
+            </p>
+          </div>
           <div className="hero2-cta hin" style={d(4)}>
             <Link className="btn btn-primary btn-glow" href="/contact">
               Start a project <Arrow />
