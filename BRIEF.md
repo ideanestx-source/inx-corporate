@@ -81,6 +81,7 @@
 | D60 | Practice Atlas numbering | Owner-set order: 08 Staff Augmentation, 09 Dedicated Teams, 10 Managed Services & Support, 11 Recruitment & Talent Solutions, 12 Training & Technical Enablement. The atlas keeps three bands of four in that order, so band 2 holds Staff Augmentation and band 3 holds Managed Services; the nav and content-model groups are unchanged. |
 | D61 | Go-live indexing | `ALLOW_INDEXING` is true only when `VERCEL_ENV === "production"`; preview and local builds stay noindex with robots.txt closed. |
 | D62 | Launch preparation | Canonical host is `https://www.ideanestx.com` (the apex redirects to www). games.ideanestx.com is not live, so `/games`, `/services/game-development` and `/industries/gaming-software-development` go to the game-development case study until it is. Header icon buttons carry accessible names on mobile; visitor messages no longer mention "preview". |
+| D63 | Games link while games.ideanestx.com is not live | The footer "INX Games" link is hidden by `SITE.sister.games.live: false` (configuration kept); the three game URLs keep redirecting to the game-development case study. Restore steps and the redirect plan: `docs/games-launch-handoff.md`. The corporate launch does not depend on the games launch. |
 
 ### Email addresses (both sites)
 

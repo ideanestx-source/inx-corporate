@@ -87,12 +87,13 @@ export function Footer() {
               ))}
             </ul>
             <ul className="ftr-sister">
-              <li>
-                <a href={SITE.sister.games.href}>{SITE.sister.games.label}</a>
-              </li>
-              <li>
-                <a href={SITE.sister.store.href}>{SITE.sister.store.label}</a>
-              </li>
+              {Object.values(SITE.sister)
+                .filter((s) => s.live)
+                .map((s) => (
+                  <li key={s.href}>
+                    <a href={s.href}>{s.label}</a>
+                  </li>
+                ))}
             </ul>
           </div>
         </div>

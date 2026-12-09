@@ -48,8 +48,10 @@ export const SITE = {
   ],
   /** 30-minute discovery call on Zoho Bookings (brief section 14). Opens in a new tab: no third-party script. */
   bookingUrl: "https://ideanestxprivatelimited.zohobookings.in/#/ProjectDiscovery",
+  // Footer shows a sister site only when live: true. Games stays hidden until games.ideanestx.com is
+  // publicly live (D63; restore steps in docs/games-launch-handoff.md).
   sister: {
-    games: { label: "INX Games", href: "https://games.ideanestx.com" },
-    store: { label: "INX Store", href: "https://store.ideanestx.com" },
+    games: { label: "INX Games", href: "https://games.ideanestx.com", live: false },
+    store: { label: "INX Store", href: "https://store.ideanestx.com", live: true },
   },
 } as const;
