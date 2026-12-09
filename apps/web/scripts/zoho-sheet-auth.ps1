@@ -8,12 +8,27 @@
   Sensitive variables through the Vercel API (your logged-in Vercel CLI token). Nothing secret is
   printed, written to disk or put in a URL. No automatic retries (Zoho rate-limits token calls).
 
+  -StatusFile <path>: also appends the same non-secret progress lines (OK / FAILED) to that file.
+
   -CheckOnly: asks for Client ID, Secret and refresh token (hidden), proves they work, stores nothing.
 
   Run from apps/web:  powershell -ExecutionPolicy Bypass -File scripts\zoho-sheet-auth.ps1 [-CheckOnly]
 #>
-param([switch]$CheckOnly, [int]$Port = 8765)
+param([switch]$CheckOnly, [int]$Port = 8765, [string]$StatusFile)
 $ErrorActionPreference = "Stop"
+# Windows PowerShell 5.1 may default to TLS 1.0/1.1, which Zoho and Vercel refuse.
+[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+
+function Say([string]$Line) {
+  Write-Host $Line
+  if ($StatusFile) { Add-Content -Path $StatusFile -Value ("{0:HH:mm:ss} {1}" -f (Get-Date), $Line) }
+}
+# Any failure: report the non-secret error text (HTTP status / provider error code) and stop. No retries.
+trap {
+  $detail = if ($_.ErrorDetails.Message) { " | " + $_.ErrorDetails.Message.Substring(0, [Math]::Min(200, $_.ErrorDetails.Message.Length)) } else { "" }
+  Say ("FAILED: " + $_.Exception.Message + $detail)
+  break
+}
 
 $Accounts = "https://accounts.zoho.in"
 $Sheet = "https://sheet.zoho.in"
@@ -36,12 +51,12 @@ function Test-SheetAccess([string]$Id, [string]$Secret, [string]$Refresh) {
     grant_type = "refresh_token"; client_id = $Id; client_secret = $Secret; refresh_token = $Refresh
   }
   if (-not $t.access_token) { throw "Refresh token did not return an access token (error: $($t.error))." }
-  Write-Host "OK  refresh token returns an access token"
+  Say "OK  refresh token returns an access token"
   $r = Invoke-RestMethod -Method Post -Uri "$Sheet/api/v2/$Workbook" `
     -Headers @{ Authorization = "Zoho-oauthtoken $($t.access_token)" } `
     -Body @{ method = "worksheet.records.fetch"; worksheet_name = $Worksheet; count = "1" }
   if ($r.status -ne "success") { throw "Reading '$Worksheet' failed (error code: $($r.error_code))." }
-  Write-Host "OK  read access to the TEST workbook, worksheet '$Worksheet'"
+  Say "OK  read access to the TEST workbook, worksheet '$Worksheet'"
 }
 
 $ClientId = (Read-Host "Zoho Client ID").Trim()
@@ -50,7 +65,7 @@ $ClientSecret = Read-Secret "Zoho Client Secret (hidden)"
 if ($CheckOnly) {
   $Refresh = Read-Secret "Zoho refresh token (hidden)"
   Test-SheetAccess $ClientId $ClientSecret $Refresh
-  Write-Host "Check complete. Nothing was stored."
+  Say "Check complete. Nothing was stored."
   return
 }
 
@@ -64,7 +79,7 @@ $listener.Prefixes.Add("http://localhost:$Port/zoho/")
 $listener.Start()
 try {
   Start-Process "$Accounts/oauth/v2/auth?$q"
-  Write-Host "Approve access in the browser (waiting up to 5 minutes)..."
+  Say "Approve access in the browser (waiting up to 5 minutes)..."
   $pending = $listener.BeginGetContext($null, $null)
   if (-not $pending.AsyncWaitHandle.WaitOne(300000)) { throw "Timed out waiting for Zoho consent." }
   $ctx = $listener.EndGetContext($pending)
@@ -86,7 +101,7 @@ $tok = Invoke-RestMethod -Method Post -Uri "$Accounts/oauth/v2/token" -Body @{
 }
 if (-not $tok.refresh_token) { throw "No refresh token returned (error: $($tok.error)). Do not retry at once; Zoho rate-limits this." }
 $Refresh = $tok.refresh_token
-Write-Host "OK  authorization code exchanged"
+Say "OK  authorization code exchanged"
 
 # 3. Prove it works before storing anything.
 Test-SheetAccess $ClientId $ClientSecret $Refresh
@@ -101,7 +116,7 @@ foreach ($k in $vars.Keys) {
   $null = Invoke-RestMethod -Method Post -ContentType "application/json" -Body $body `
     -Uri "https://api.vercel.com/v10/projects/$ProjectId/env?teamId=$TeamId&upsert=true" `
     -Headers @{ Authorization = "Bearer $vt" }
-  Write-Host "OK  $k stored in Vercel (Preview only, Sensitive)"
+  Say "OK  $k stored in Vercel (Preview only, Sensitive)"
 }
 $ClientSecret = $null; $Refresh = $null; $vt = $null; $tok = $null
-Write-Host "Done. Tell Claude 'Zoho stored' to redeploy the Preview and run the self-test."
+Say "Done. Tell Claude 'Zoho stored' to redeploy the Preview and run the self-test."
