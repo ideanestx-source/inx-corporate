@@ -85,17 +85,28 @@ export function ConsentProvider({ children, gaId }: { children: ReactNode; gaId?
   return (
     <ConsentCtx.Provider value={{ consent, known: raw !== null, save, manage }}>
       {children}
-      {raw === "" && !centre && <CookieBanner onSave={save} onManage={manage} />}
+      {/* Rendered on the server too (raw === null), so the banner paints with the page instead of after
+          hydration; the head script hides it for visitors who already chose. */}
+      {raw !== null && raw !== "" ? null : !centre && <CookieBanner live={raw === ""} onSave={save} onManage={manage} />}
       {centre && <CentreDialog consent={consent} onSave={save} onClose={() => setCentre(false)} />}
     </ConsentCtx.Provider>
   );
 }
 
-function CookieBanner({ onSave, onManage }: { onSave: (c: Omit<Consent, "ts">) => void; onManage: () => void }) {
+function CookieBanner({
+  live,
+  onSave,
+  onManage,
+}: {
+  live: boolean;
+  onSave: (c: Omit<Consent, "ts">) => void;
+  onManage: () => void;
+}) {
   const ref = useRef<HTMLDivElement>(null);
   const head = useRef<HTMLHeadingElement>(null);
   // Escape is treated as "Reject non-essential": nothing optional is ever set without a positive choice.
-  useDialog(true, ref, () => onSave(NONE), { lockScroll: false, initial: head });
+  // Focus moves in only once the cookie is known to be unset (not during hydration).
+  useDialog(live, ref, () => onSave(NONE), { lockScroll: false, initial: head });
   return (
     <div
       ref={ref}

@@ -46,7 +46,7 @@ export const viewport: Viewport = { themeColor: "#f6f5f1", width: "device-width"
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={serif.variable + " " + sans.variable + " " + mono.variable}>
+    <html lang="en" suppressHydrationWarning className={serif.variable + " " + sans.variable + " " + mono.variable}>
       <head>
         {/* Consent Mode v2 defaults (all denied) before anything else; static text, no interpolation. */}
         <script dangerouslySetInnerHTML={{ __html: CONSENT_DEFAULTS_SCRIPT }} />

@@ -15,14 +15,13 @@ import { TechOrbit } from "@/components/site/TechOrbit";
 import { ParticleField } from "@/components/site/ParticleField";
 import { NewsletterForm } from "@/components/forms/NewsletterForm";
 import { Carousel } from "@/components/page/Carousel";
-import { TopicTiles } from "@/components/page/Modules";
 import { InsightCard, StoryCard } from "@/components/page/Page";
 import { AskButton } from "@/components/shell/ShellButtons";
 import { SITE } from "@/config/site";
 import { CLIENT_CASES } from "@/content/caseStudies";
 import { INSIGHTS } from "@/content/insights";
 import { INDUSTRIES, INDUSTRY_PHOTO } from "@/config/industries";
-import { PRACTICE_GROUPS, PRACTICES } from "@/config/practices";
+import { PracticeAtlas } from "@/components/site/PracticeAtlas";
 import { TECH_STACK } from "@/config/techstack";
 
 /* Homepage keeps the layout's default title; it only adds its canonical URL (brief section 11). */
@@ -293,35 +292,19 @@ export default function Home() {
         </div>
       </section>
 
-      {/* PRACTICES: topic tiles, one group per row heading */}
+      {/* PRACTICES: the INX Practice Atlas */}
       <section id="practices" className="section" aria-labelledby="practices-h">
         <div className="wrap">
           <div className="section-head split-head">
             <div>
-              <p className="kicker">Practices</p>
+              <p className="kicker">The INX Practice Atlas</p>
               <h2 id="practices-h" className="h1 mt-4">
-                Twelve practices, <em>one engineering standard</em>
+                Twelve practices. <em>One engineering standard.</em>
               </h2>
             </div>
-            <p className="lead">
-              Every engagement begins with the architecture, whichever practice leads it. Select a
-              practice to see its scope, offerings and engagement approach.
-            </p>
+            <p className="lead">Connected capabilities. One accountable engineering approach.</p>
           </div>
-          {PRACTICE_GROUPS.map((g) => (
-            <div key={g} className="tile-group">
-              <h3 className="tile-group-h">{g}</h3>
-              <TopicTiles
-                cols={4}
-                items={PRACTICES.filter((p) => p.group === g).map((p) => ({
-                  title: p.name,
-                  href: "/services/" + p.slug,
-                  body: p.outcome,
-                  eyebrow: p.offerings.slice(0, 2).join(" · "),
-                }))}
-              />
-            </div>
-          ))}
+          <PracticeAtlas />
         </div>
       </section>
 
