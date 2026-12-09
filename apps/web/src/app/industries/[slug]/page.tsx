@@ -5,7 +5,6 @@ import {
   CtaBand,
   JsonLd,
   PageHero,
-  Placeholder,
   PointGrid,
   RelatedCaseStudies,
   SectionHead,
@@ -20,8 +19,7 @@ import { pageMeta, serviceLd } from "@/lib/seo";
 
 /*
  * Industry page (brief section 8): typical challenges, what INX builds, related practices, real case
- * studies only, and three use cases that stay visibly marked as placeholders until Sai supplies real
- * projects (D11). Photographs are licensed stand-ins (D26), credited at /credits.
+ * studies only, and labelled project experience from Sai's portfolio (D51). Photographs are licensed stand-ins (D26), credited at /credits.
  */
 
 export function generateStaticParams() {
@@ -98,7 +96,7 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
           { id: "builds", label: "What we build" },
           { id: "practices", label: "Practices" },
           { id: "case-studies", label: "Case studies" },
-          { id: "use-cases", label: "Use cases" },
+          ...(c.useCases.length ? [{ id: "use-cases", label: "Experience" }] : []),
         ]}
       />
 
@@ -164,28 +162,29 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
 
       <RelatedCaseStudies slugs={c.caseStudies} title={`Documented results in *${ind.name}*`} />
 
-      {/* USE CASES: PLACEHOLDERS until Sai supplies real projects for this industry (D11). */}
-      <section id="use-cases" className="section rule-top" aria-labelledby="uc-h">
-        <div className="wrap">
-          <SectionHead
-            id="uc-h"
-            kicker="Use cases"
-            title="Typical engagements in *this sector*"
-            lead="Illustrative scopes only, pending documented projects. No client, figure or outcome is implied."
-            split
-          />
-          <ul className="usecases">
-            {c.useCases.map((u, i) => (
-              <li key={u.title} className="usecase ph-box" data-reveal>
-                <Placeholder />
-                <span className="usecase-no">0{i + 1}</span>
-                <h3 className="point-title">{u.title}</h3>
-                <p className="point-body">{u.scope}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      {c.useCases.length > 0 && (
+        <section id="use-cases" className="section rule-top" aria-labelledby="uc-h">
+          <div className="wrap">
+            <SectionHead
+              id="uc-h"
+              kicker="Project experience"
+              title="Our work in *this sector*"
+              lead="Each entry is labelled by status: client engineering, internal work, proposal or solution concept. Client identities and confidential details are withheld."
+              split
+            />
+            <ul className="usecases">
+              {c.useCases.map((u, i) => (
+                <li key={u.title} className="usecase" data-reveal>
+                  <span className="uc-status">{u.status}</span>
+                  <span className="usecase-no">0{i + 1}</span>
+                  <h3 className="point-title">{u.title}</h3>
+                  <p className="point-body">{u.scope}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
 
       <section className="section rule-top" aria-labelledby="other-h">
         <div className="wrap">

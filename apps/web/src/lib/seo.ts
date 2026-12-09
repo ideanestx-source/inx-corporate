@@ -90,7 +90,7 @@ export function articleLd(input: {
   };
 }
 
-/** JobPosting structured data. Built only for real openings in content/roles.ts (OPEN_ROLES is empty until INX supplies some). */
+/** JobPosting structured data for the openings in content/roles.ts. */
 export function jobPostingLd(r: {
   slug: string;
   title: string;
@@ -103,7 +103,7 @@ export function jobPostingLd(r: {
 }) {
   const employmentType =
     r.type === "Full-time" ? "FULL_TIME" : r.type === "Contract" ? "CONTRACTOR" : "INTERN";
-  const office = SITE.offices.find((o) => r.location.startsWith(o.label.split(" ")[0])) ?? SITE.offices[0];
+  const office = SITE.offices.find((o) => o.label.includes(r.location.split(" ")[0])) ?? SITE.offices[0];
   return {
     "@context": "https://schema.org",
     "@type": "JobPosting",

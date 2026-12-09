@@ -4,7 +4,7 @@ import { Arrow, CtaBand, PageHero, SectionHead, StoryCard } from "@/components/p
 import { PromoPair, SectionBar } from "@/components/page/Modules";
 import { PageFx } from "@/components/site/PageFx";
 import { INDUSTRIES, INDUSTRY_PHOTO } from "@/config/industries";
-import { CASE_STUDIES } from "@/content/caseStudies";
+import { CLIENT_CASES } from "@/content/caseStudies";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
@@ -113,7 +113,7 @@ export default function IndustriesPage() {
             }
           />
           <ul className="stories stories--4">
-            {CASE_STUDIES.map((cs, i) => (
+            {CLIENT_CASES.map((cs, i) => (
               <li key={cs.slug}>
                 <StoryCard cs={cs} delay={i * 100} />
               </li>

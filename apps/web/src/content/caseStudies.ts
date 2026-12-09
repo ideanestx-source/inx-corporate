@@ -1,8 +1,10 @@
 import type { CaseStudy } from "./types";
 
 /**
- * The four documented case studies, migrated from the live site (read 2026-11-30) and rewritten.
- * Outcomes are limited to those recorded in BRIEF.md section 8a. Client names are withheld by agreement.
+ * The four client case studies, migrated from the live site (read 2026-11-30) and rewritten, with outcomes
+ * limited to BRIEF.md section 8a and client names withheld by agreement. Then INX's internal engineering and
+ * products from "IDEANEST X Additional Case Studies" (supplied 2026-12-09, D52): always labelled with `kind`,
+ * figures exactly as documented, each with its evidence qualification.
  */
 export const CASE_STUDIES: CaseStudy[] = [
   {
@@ -246,6 +248,182 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
     technologies: ["Next.js", "Node.js", "PostgreSQL", "Redis", "Stripe Connect", "WebSocket", "React"],
   },
+  {
+    slug: "corporate-website-technical-seo",
+    kind: "Internal engineering",
+    title: "Corporate Website Engineering and Technical SEO Remediation",
+    cardTitle: "Corporate website engineering and technical SEO",
+    keyword: "technical SEO remediation case study",
+    metaDescription:
+      "Technical SEO remediation case study: INX re-engineered its corporate website on Next.js, fixing 29 technical issues and generating 67 static pages.",
+    industryLabel: "Web engineering",
+    industries: [],
+    practices: ["custom-software-development", "ui-ux-design"],
+    scale: "67 static pages",
+    summary:
+      "A technical revamp of the INX corporate website addressed architecture, SEO, rendering and deployment issues to improve maintainability and search visibility.",
+    tone: "story-ink",
+    headline: { figure: "29", measure: "technical issues fixed" },
+    challenge: [
+      "The corporate website required a technical revamp to address architectural, SEO, rendering and deployment-related issues while improving maintainability and search visibility.",
+    ],
+    approach: [
+      "The work treated the website as an engineering system: architecture and front end first, then technical SEO, then the build and release path, each verified before the next.",
+    ],
+    implementation: [
+      { title: "Architecture and front end", body: "Website architecture and front-end improvements to make the codebase easier to maintain and extend." },
+      { title: "Technical SEO remediation", body: "Search-related defects were corrected, including the sitemap and the URL structure." },
+      { title: "Static page generation", body: "Pages are generated statically at build time, so they are served fast and consistently." },
+      { title: "Build optimisation and verification", body: "The build was optimised and the production build verified before release." },
+    ],
+    outcomes: [
+      { value: "29", label: "Technical issues fixed" },
+      { value: "67", label: "Static pages generated successfully" },
+      { value: "Passed", label: "Recorded production build" },
+    ],
+    evidence:
+      "These are engineering outputs, not measured traffic, ranking, lead-generation or conversion improvements.",
+    technologies: ["Next.js", "Tailwind CSS", "TypeScript", "Vercel"],
+  },
+  {
+    slug: "ai-lead-intelligence-revenue-automation",
+    kind: "Internal product",
+    title: "AI-Powered Lead Intelligence and Revenue Automation",
+    cardTitle: "AI lead intelligence and revenue automation",
+    keyword: "AI lead qualification case study",
+    metaDescription:
+      "AI lead qualification case study: an internal INX pipeline that collects leads, discovers email addresses, scores prospects with Claude and syncs to Zoho.",
+    industryLabel: "AI & automation",
+    industries: [],
+    practices: ["ai-intelligent-automation", "data-analytics"],
+    scale: "9 industries, 33 niches configured",
+    summary:
+      "An automated revenue intelligence pipeline that collects business leads, scores them with AI, recommends relevant services and drafts outreach for the business development team.",
+    tone: "story-ink",
+    headline: { figure: "40", measure: "leads collected by the v1.0 pipeline" },
+    challenge: [
+      "Manual prospect research, email discovery and lead qualification created operational overhead and made it difficult to prioritise sales opportunities consistently.",
+    ],
+    approach: [
+      "INX built one pipeline from lead collection to sales-facing output: leads are gathered and enriched, assessed by AI against defined criteria, and handed to business development with a recommended offer and reasoning.",
+    ],
+    implementation: [
+      { title: "Lead collection", body: "Business leads are collected automatically and stored in a structured database." },
+      { title: "Email discovery", body: "Available email addresses are discovered for each prospect." },
+      { title: "AI scoring and classification", body: "Each prospect is evaluated with AI, scored from 1 to 100, classified as hot, warm or cold, and assessed for digital maturity." },
+      { title: "Recommendations and drafts", body: "The pipeline recommends relevant services and generates outreach drafts and talking points for business development." },
+      { title: "Zoho synchronisation", body: "Structured results are synchronised with Zoho Sheet and surfaced in a dashboard." },
+    ],
+    outcomes: [
+      { value: "40", label: "Leads collected" },
+      { value: "15", label: "Email addresses discovered" },
+      { value: "9", label: "Industries configured" },
+      { value: "33", label: "Niches configured" },
+    ],
+    evidence:
+      "These are historical internal pipeline figures. They do not represent verified customer acquisition, revenue, conversion rates or campaign deliverability.",
+    technologies: ["Python", "Apify", "SQLite", "Anthropic Claude API", "Zoho Sheet", "Zoho Mail"],
+  },
+  {
+    slug: "inx-growth-os",
+    kind: "Internal product",
+    title: "INX Growth OS: Business Intelligence and Growth Platform",
+    cardTitle: "INX Growth OS, a business intelligence and growth platform",
+    keyword: "business operations platform case study",
+    metaDescription:
+      "INX Growth OS: an internal platform consolidating operational workflows, growth management, business intelligence and automation into one workspace.",
+    industryLabel: "Enterprise software",
+    industries: ["saas"],
+    practices: ["enterprise-applications", "custom-software-development", "ai-intelligent-automation"],
+    scale: "12 planned applications",
+    summary:
+      "An integrated internal platform that brings operational workflows, growth management, business intelligence and automation into a coordinated workspace.",
+    tone: "story-ink",
+    headline: { figure: "10/12", measure: "planned applications implemented" },
+    challenge: [
+      "Business operations and growth activities required multiple disconnected tools, making it difficult to consolidate workflows and management visibility.",
+    ],
+    approach: [
+      "Rather than adding another standalone tool, INX is building one workspace whose applications share data, integrations and AI-enabled automation, delivered application by application.",
+    ],
+    implementation: [
+      { title: "Operational workflows", body: "Day-to-day operational workflows consolidated into a single workspace." },
+      { title: "Growth management", body: "Growth activities managed alongside operations rather than in a separate tool." },
+      { title: "Business intelligence", body: "Management visibility across the workspace from shared data." },
+      { title: "AI-enabled automation", body: "Integrations and automation connect the applications to each other." },
+    ],
+    outcomes: [{ value: "10 of 12", label: "Planned applications implemented" }],
+    evidence:
+      "This is implementation progress by application count, not a customer adoption or business-performance metric. The complete production stack is not confirmed in the project record.",
+    technologies: [],
+  },
+  {
+    slug: "oppora-opportunity-intelligence",
+    kind: "Internal product",
+    title: "OPPORA: Opportunity Intelligence Platform",
+    cardTitle: "OPPORA, an opportunity intelligence platform",
+    keyword: "procurement opportunity platform",
+    metaDescription:
+      "OPPORA is an INX product initiative that aggregates public procurement and grant opportunities from UK Contracts Finder and Grants.gov in one place.",
+    industryLabel: "GovTech · SaaS",
+    industries: [],
+    practices: ["custom-software-development", "data-analytics"],
+    scale: "2 opportunity sources in scope",
+    summary:
+      "A product initiative to help organisations discover public procurement opportunities and grant programmes without searching multiple portals by hand.",
+    tone: "story-ink",
+    headline: { figure: "2", measure: "opportunity sources in product scope" },
+    challenge: [
+      "Businesses and organisations may need to discover relevant public procurement opportunities and grant programmes without manually searching multiple portals.",
+    ],
+    approach: [
+      "The product direction centres on structured opportunity information and centralised discovery, starting from two public sources.",
+    ],
+    implementation: [
+      { title: "Source integration", body: "Opportunities aggregated from UK Contracts Finder and Grants.gov." },
+      { title: "Structured opportunity data", body: "Opportunity information normalised into one structure for discovery." },
+      { title: "Centralised discovery", body: "One place to find relevant opportunities instead of several portals." },
+    ],
+    outcomes: [{ value: "2", label: "Opportunity-source platforms in product scope" }],
+    evidence:
+      "Internal product initiative. No opportunity volume, active users, paying customers, revenue or conversion figures are claimed.",
+    technologies: ["Python"],
+  },
+  {
+    slug: "unity-mobile-game-development",
+    kind: "Internal product",
+    title: "Unity-Based Mobile Game Development",
+    cardTitle: "Unity mobile game development",
+    keyword: "Unity mobile game development",
+    metaDescription:
+      "INX's internal Unity game portfolio, including Candle Runner, BeatRunner and The Light Keeper: gameplay, design documents, UI, optimisation and Android release.",
+    industryLabel: "Gaming",
+    industries: [],
+    practices: ["custom-software-development", "ui-ux-design"],
+    scale: "3 named game initiatives",
+    summary:
+      "Internal game development initiatives covering gameplay, game design documentation, interface work, optimisation and Android publishing preparation.",
+    tone: "story-ink",
+    headline: { figure: "3", measure: "named internal game initiatives" },
+    challenge: [
+      "Mobile game concepts require engaging mechanics, responsive gameplay, performance optimisation and compatibility with Android publishing requirements.",
+    ],
+    approach: [
+      "Each title runs from a game design document through gameplay and interface implementation to optimisation, testing and publishing preparation.",
+    ],
+    implementation: [
+      { title: "Candle Runner", body: "An internal Unity mobile game initiative." },
+      { title: "BeatRunner", body: "An internal Unity mobile game initiative." },
+      { title: "The Light Keeper", body: "A game initiative supported by a game design document and a planned Unity implementation." },
+      { title: "Optimisation and release", body: "UI implementation, performance optimisation, testing and Android publishing preparation." },
+    ],
+    outcomes: [{ value: "3", label: "Named internal game initiatives" }],
+    evidence: "Release status varies by title; downloads, players and revenue are not claimed here.",
+    technologies: ["Unity", "C#", "Android"],
+  },
 ];
+
+/** Client engagements only, for the homepage and industries index "Documented results". */
+export const CLIENT_CASES = CASE_STUDIES.filter((c) => !c.kind);
 
 export const getCaseStudy = (slug: string) => CASE_STUDIES.find((c) => c.slug === slug);

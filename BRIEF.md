@@ -58,16 +58,23 @@
 | D37 | Redirect judgement calls (Sai to confirm) | 301s live in `next.config.ts`. `/products` → `/services`, `/labs` → `/insights`, `/technologies` → `/#technology`, `/partnerships` and `/why-inx` → `/about`. `/games`, `/services/game-development` and `/industries/gaming-software-development` → games.ideanestx.com, and `/store` → store.ideanestx.com (**both subdomains are not live yet**). The 11 articles not yet migrated → `/insights`. |
 | D38 | Indexing switch | `ALLOW_INDEXING` in `config/site.ts` drives both the layout's robots meta and `robots.txt`. It stays `false` (noindex, disallow all) until Sai says go live. Organization JSON-LD is emitted once, from the root layout. |
 | D39 | Case-study figures | Only section 8a outcomes are shown. Extra figures on the live pages were left out pending Sai's confirmation: dispatch driver location updates "sub-5-second" and a "30% increase in daily volume"; multi-location "three POS systems" (written as "several"). |
-| D40 | Leadership | Names only. Titles, biographies, photos and LinkedIn URLs are placeholders, and the site does not call them founders until confirmed. |
+| D40 | Leadership | Superseded by D50. Names only. Titles, biographies, photos and LinkedIn URLs are placeholders, and the site does not call them founders until confirmed. |
 | D41 | Insight dates | The live articles show only a month, so the 1st of that month is used (`published` in `content/insights.ts`). |
 | D42 | Not in this pass | Newsletter sign-up (Zoho Campaigns), LinkedIn and YouTube embeds, the cookie consent banner and GA4, and Open Graph images. The cookie notice states that analytics stays off until a consent mechanism exists. Superseded: the newsletter, cookie consent and GA4 are built (D45); embeds and Open Graph images are not. |
 | D43 | Reference is layout only | The reference site (bcg.com, studied read-only on 2026-12-01; see `docs/reference-sitemap.md` and `docs/reference-notes.md`) supplies page templates, the navigation model and the feature set. INX keeps its own palette (logo gradient only), type (Newsreader, Manrope, JetBrains Mono), surfaces and radii. Sai's instruction: "just layout not theme or font or style". |
 | D44 | Ask INX and consent | The chat is treated as strictly necessary once the visitor opens it: it never opens on its own, stores nothing in cookies or browser storage, and so needs no Functional consent. The disclaimer says messages are processed by Anthropic. Handoff to `/contact` happens only after the visitor confirms in the chat, and the visitor still submits the form. |
 | D45 | Cookie consent | One first-party cookie `inx_consent` (versioned, 180 days). Accept all, Reject non-essential and Manage preferences are equally weighted. Optional categories default to off. Escape means reject non-essential. Consent Mode v2 defaults are all denied. GA4 loads only after Analytics consent; the area map only after Functional consent. |
-| D46 | Open roles empty by design | `OPEN_ROLES` in `content/roles.ts` is empty until INX supplies real openings. The role list, filters, detail pages and JobPosting JSON-LD all key off it, so nothing is invented. Cache Components needs one static param, so the empty case uses a reserved slug that returns 404. |
-| D47 | Map is area-level | The offices map shows the Chennai area, not pins: exact coordinates and office photos are placeholders for INX. Offices have no phone numbers (D9). |
+| D46 | Open roles empty by design (superseded by D54) | `OPEN_ROLES` in `content/roles.ts` is empty until INX supplies real openings. The role list, filters, detail pages and JobPosting JSON-LD all key off it, so nothing is invented. Cache Components needs one static param, so the empty case uses a reserved slug that returns 404. |
+| D47 | Map is area-level (superseded by D53) | The offices map shows the Chennai area, not pins: exact coordinates and office photos are placeholders for INX. Offices have no phone numbers (D9). |
 | D48 | Security baseline | Security headers (CSP, HSTS, nosniff, frame denial, referrer and permissions policies), server-only secrets, per-client rate limits on forms, newsletter and chat, same-origin check on `/api/chat`, CV upload checks by file signature, control-character stripping, and the `cross-spawn` override. There is no database, no accounts and no admin area, so no passwords or admin routes exist to protect. |
 | D49 | Skipped for lack of content | Alumni, press and newsroom, events, podcasts and video, collections, partner ecosystem, country hubs, person profiles and pull quotes are not built: INX has no real content for them (listed in `docs/reference-notes.md` section 9).
+| D50 | Leadership | One leader on the site: Sai Vignesh Purushothaman, Founder & Director, with the photo, biography and LinkedIn URL Sai supplied (photo cropped 4:5, WebP, metadata stripped). Sai asked that everything about the second co-founder be removed; nothing about him remains in the site code. |
+| D51 | Industry experience | Industry pages show Sai's "Industry Case Studies & Project Experience" entries, each labelled with its evidence status (client engineering, client workstream, internal product, internal R&D, discovery/proposal, requirements workstream, solution concept). The document's eight sectors differ from the site's eight industries, so entries are mapped where they fit; Retail & eCommerce and Manufacturing have none and hide the section. Real estate and education concepts, and the two immersive demos (publish only with a build), are not used. The prospect name in the voice-inventory entry is withheld. |
+| D52 | Internal case studies | Five internal case studies from "Additional Case Studies" (corporate website, AI lead intelligence, INX Growth OS, OPPORA, Unity games) carry `kind`, a dark card tone, a Type filter and the document's evidence qualification; figures are exactly as documented. The homepage and industries index show client engagements only (`CLIENT_CASES`). The index carries the portfolio disclaimer. |
+| D53 | Offices and booking | Spencer Plaza is the registered office (as the privacy notice states) and Avadi the operational office. Each gets a pinned OpenStreetMap map behind Functional consent; Avadi's pin is at locality level because the building is not in OpenStreetMap. Address links open Google Maps. The discovery call links to Zoho Bookings in a new tab instead of loading the Bookings embed script, so there is no third-party script, no CSP change and no clash with the Ask INX launcher. |
+| D54 | Careers | Four openings from Sai's role profiles (Business Development, Sales, Presales, HR & Talent Acquisition), all full-time, on-site in Chennai, 0-2 years, posted 2026-12-09, with JobPosting JSON-LD. The eight-step "How we hire" process and Sai's recruitment statement are on /careers; the application form gains matching areas of interest. |
+| D55 | Insights | Ten corporate articles added as supplied, alongside the four migrated ones; Sai approved all 14, so the Draft markers are removed. New categories: AI & Automation, Strategy, Security. |
+| D56 | Approvals and keys | Sai approved the legal pages, About story and culture text, and the D39 figures. Legal pages show "Last updated 9 December 2026" (`LEGAL_UPDATED`). The placeholder component and its styles are deleted. Keys for Anthropic, Resend (send-only; sender forms@ideanestx.com, tested) and GA4 live only in the gitignored `apps/web/.env.local`. |
 
 ### Email addresses (both sites)
 
@@ -250,7 +257,7 @@ This page has its own conversion path, because staff augmentation buyers act dif
 - **Case studies:** keep the current format: challenge, approach, implementation details, outcomes and technologies. Add filters for industry and practice. Use real projects only, five to six at launch (D11: migrate the 4 existing + at least 3 use cases per industry). Every outcome must be one the client would confirm.
 - **Industries:** one page per industry with typical challenges, what INX builds for that industry, and related case studies. Only claim industries where at least one real project exists, or where the team has direct experience.
 - **How we work:** the five phases in detail, engagement models compared in a table, and what the client receives at each phase.
-- **About:** company story, leadership (P Sai Vignesh and Mohamed Farid, with photos and LinkedIn links), principles, delivery model, credentials and the legal entity. Aim the copy at growth-stage companies and funded startups as well as enterprises.
+- **About:** company story, leadership (Sai Vignesh Purushothaman, Founder & Director, with photo, biography and LinkedIn link; D50), principles, delivery model, credentials and the legal entity. Aim the copy at growth-stage companies and funded startups as well as enterprises.
 - **Insights:** technical articles and architecture write-ups. Launch with three posts minimum, then publish at least two a month.
 - **Careers:** culture, open roles and a general application form.
 - **Contact:** a qualifying form (name, company, email, service needed, budget range, timeline, message), office address, email, and a booking link for a 30-minute discovery call. **Do not show any phone number on either site for now.** An AI agent phone line may be added later.
@@ -361,10 +368,10 @@ The site should feel premium and alive, without slowing it down or distracting f
 - [ ] Brand colours and fonts (Claude proposes, Sai approves)
 - [ ] Domain and hosting access for the switch-over at launch
 - [x] Email addresses that receive form enquiries (see decisions log). [x] CRM: Zoho CRM
-- [ ] Professional headshots of P Sai Vignesh and Mohamed Farid (+ LinkedIn URLs)
+- [x] Headshot, title, biography and LinkedIn URL of Sai Vignesh Purushothaman (D50)
 - [ ] Privacy policy aligned with India's DPDP Act, plus a cookie consent notice for analytics
-- [ ] Booking link for discovery calls (Zoho Bookings, free solo plan, 30-minute Discovery Call)
-- [ ] Details of the case study projects not yet on the current site (≥3 per industry)
+- [x] Booking link for discovery calls (Zoho Bookings, 30-minute Project Discovery; D53)
+- [x] Portfolio and additional case studies supplied (D51, D52)
 - [x] Registration and partner credentials at launch: CIN only, no partner programs
 - [ ] Google Play links and download counts for the five published games
 
@@ -375,4 +382,4 @@ The site should feel premium and alive, without slowing it down or distracting f
 - ~~Partner programs at launch~~: none (D16).
 - ~~Insights authorship~~: Sai, using Claude (D17).
 - Industries: which of the 8 industries does INX have a real project or direct experience in? (Brief: only claim those.) Sai asked for at least 3 use cases each; confirm all 8 stay.
-- Discovery booking link (Zoho Bookings) URL.
+- ~~Discovery booking link~~: supplied (D53).

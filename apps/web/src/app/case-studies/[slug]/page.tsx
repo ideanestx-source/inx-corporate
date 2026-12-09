@@ -76,8 +76,8 @@ export default async function CaseStudyPage({ params }: PageProps<"/case-studies
         aside={
           <dl className="facts">
             <div>
-              <dt>Client</dt>
-              <dd>Client name withheld by agreement</dd>
+              <dt>{c.kind ? "Type" : "Client"}</dt>
+              <dd>{c.kind ? c.kind + " (IDEANEST X)" : "Client name withheld by agreement"}</dd>
             </div>
             <div>
               <dt>Industry</dt>
@@ -110,14 +110,18 @@ export default async function CaseStudyPage({ params }: PageProps<"/case-studies
           { id: "challenge", label: "Challenge" },
           { id: "approach", label: "Approach" },
           { id: "implementation", label: "Implementation" },
-          { id: "technology", label: "Technologies" },
+          ...(c.technologies.length ? [{ id: "technology", label: "Technologies" }] : []),
         ]}
       />
 
       {/* OUTCOMES first: the documented results, as recorded (BRIEF.md 8a) */}
       <section id="outcomes" className="section" aria-labelledby="out-h">
         <div className="wrap">
-          <SectionHead id="out-h" kicker="Outcomes" title="What the client *recorded*" />
+          <SectionHead
+            id="out-h"
+            kicker="Outcomes"
+            title={c.kind ? "What the project record *shows*" : "What the client *recorded*"}
+          />
           <ul className={"outcomes " + c.tone}>
             {c.outcomes.map((o, i) => (
               <li key={o.label} data-reveal style={d("--d", i * 90 + "ms")}>
@@ -126,6 +130,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/case-studies
               </li>
             ))}
           </ul>
+          {c.evidence && <p className="mt-6 max-w-[70ch] text-[14px] text-muted">{c.evidence}</p>}
         </div>
       </section>
 
@@ -162,7 +167,11 @@ export default async function CaseStudyPage({ params }: PageProps<"/case-studies
             kicker="Implementation"
             title="The engineering *in detail*"
             split
-            lead="The decisions that carried the outcome, documented for the client's team to operate and extend."
+            lead={
+              c.kind
+                ? "What was built, as recorded in the project history."
+                : "The decisions that carried the outcome, documented for the client's team to operate and extend."
+            }
           />
           <TabExplorer
             label="Implementation steps"
@@ -176,11 +185,15 @@ export default async function CaseStudyPage({ params }: PageProps<"/case-studies
         </div>
       </section>
 
-      <section id="technology" className="section rule-top" aria-labelledby="tech-h">
+      <section id="technology" className="section rule-top" aria-labelledby={c.technologies.length ? "tech-h" : undefined}>
         <div className="wrap">
-          <SectionHead id="tech-h" kicker="Technologies" title="The stack *we used*" />
-          <TechTiles names={c.technologies} />
-          <div className="mt-12">
+          {c.technologies.length > 0 && (
+            <>
+              <SectionHead id="tech-h" kicker="Technologies" title="The stack *we used*" />
+              <TechTiles names={c.technologies} />
+            </>
+          )}
+          <div className={c.technologies.length ? "mt-12" : ""}>
             <Share url={abs(path)} title={c.title} />
           </div>
         </div>

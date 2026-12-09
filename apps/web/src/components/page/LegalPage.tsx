@@ -1,14 +1,11 @@
 import Link from "next/link";
-import { LEGAL, getLegal } from "@/content/legal";
+import { LEGAL, LEGAL_UPDATED, getLegal } from "@/content/legal";
 import type { LegalDoc } from "@/content/types";
 import { pageMeta } from "@/lib/seo";
 import { PreferenceCentreInline } from "@/components/consent/PreferenceCentre";
-import { CtaBand, PageHero } from "./Page";
+import { CtaBand, PageHero, formatDate } from "./Page";
 
-/**
- * Shared template for the six legal pages. Every page carries a visible "Draft: pending legal review"
- * marker until a lawyer has approved the text (brief section 14).
- */
+/** Shared template for the six legal pages (text approved by Sai, D56). */
 
 export const legalMeta = (slug: LegalDoc["slug"]) => {
   const doc = getLegal(slug);
@@ -35,9 +32,7 @@ export function LegalPage({ slug }: { slug: LegalDoc["slug"] }) {
       <section className="section" aria-label={doc.title}>
         <div className="wrap article">
           <aside className="article-aside">
-            {/* REVIEW MARKER: remove once the text has passed legal review. */}
-            <span className="ph-tag">Draft: pending legal review</span>
-            <p className="legal-status">Not yet reviewed by legal counsel. The review date will appear here once it has been done.</p>
+            <p className="legal-status">Last updated {formatDate(LEGAL_UPDATED)}</p>
             <nav aria-label="On this page" className="article-box">
               <p className="phase-k">On this page</p>
               <ul>

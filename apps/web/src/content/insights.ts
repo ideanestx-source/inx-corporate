@@ -1,7 +1,8 @@
+import { CORPORATE_INSIGHTS } from "./insightsCorporate";
 import type { Insight } from "./types";
 
-/** Migrated from the live site and rewritten. DRAFT: every article awaits Sai's review before publication (D17). */
-export const INSIGHTS: Insight[] = [
+/** Migrated from the live site and rewritten; approved by Sai (D55). */
+const MIGRATED: Insight[] = [
   {
     slug: "saas-multi-tenancy-architecture-decisions",
     legacySlug: "saas-multi-tenancy-architecture-decisions",
@@ -348,5 +349,8 @@ export const INSIGHTS: Insight[] = [
     ],
   },
 ];
+
+/** All articles; pages sort by `published` where order matters. */
+export const INSIGHTS: Insight[] = [...CORPORATE_INSIGHTS, ...MIGRATED];
 
 export const getInsight = (slug: string) => INSIGHTS.find((p) => p.slug === slug);

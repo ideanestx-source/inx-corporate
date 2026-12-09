@@ -1,11 +1,12 @@
 import type { LegalDoc } from "./types";
 
 /**
- * Legal pages. DRAFTS written by Claude for INX: every page is shown as "Draft: pending legal review"
- * and must be reviewed by a qualified lawyer before launch (brief section 14). Emails follow the
- * decisions log: privacy@ for privacy, cookies, security and confidentiality; contact@ otherwise.
+ * Legal pages, approved by Sai on 2026-12-09 (D56). Emails follow the decisions log: privacy@ for privacy, cookies, security and confidentiality; contact@ otherwise.
  * In a body array, a string is a paragraph and a string[] is a bulleted list.
  */
+/** Shown on every legal page; change it whenever the text changes. */
+export const LEGAL_UPDATED = "2026-12-09";
+
 export const LEGAL: LegalDoc[] = [
   {
     slug: "privacy",
@@ -191,7 +192,7 @@ export const LEGAL: LegalDoc[] = [
       {
         heading: "Functional cookies",
         body: [
-          "Functional cookies enable embedded features from third parties. At present this is the area map on the offices page, provided by OpenStreetMap. The map is not requested, and nothing is shared with OpenStreetMap, until you allow the Functional category.",
+          "Functional cookies enable embedded features from third parties. At present these are the office maps on the offices page, provided by OpenStreetMap. The maps are not requested, and nothing is shared with OpenStreetMap, until you allow the Functional category.",
         ],
       },
       {

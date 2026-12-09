@@ -18,7 +18,7 @@ import { TopicTiles } from "@/components/page/Modules";
 import { InsightCard, StoryCard } from "@/components/page/Page";
 import { AskButton } from "@/components/shell/ShellButtons";
 import { SITE } from "@/config/site";
-import { CASE_STUDIES } from "@/content/caseStudies";
+import { CLIENT_CASES } from "@/content/caseStudies";
 import { INSIGHTS } from "@/content/insights";
 import { INDUSTRIES, INDUSTRY_PHOTO } from "@/config/industries";
 import { PRACTICE_GROUPS, PRACTICES } from "@/config/practices";
@@ -248,7 +248,7 @@ export default function Home() {
             </Link>
           </div>
           <Carousel label="Case studies" wideFirst>
-            {CASE_STUDIES.map((cs) => (
+            {CLIENT_CASES.map((cs) => (
               <StoryCard key={cs.slug} cs={cs} reveal={false} />
             ))}
           </Carousel>

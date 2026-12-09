@@ -4,7 +4,6 @@ import {
   Arrow,
   CtaBand,
   PageHero,
-  Placeholder,
   SectionHead,
   Tick,
 } from "@/components/page/Page";
@@ -24,12 +23,20 @@ export const metadata = pageMeta({
 
 /*
  * About (brief section 8). Facts only: legal entity and CIN (D7), offices (D8), proof numbers (D6).
- * Leadership photos, titles, bios and LinkedIn URLs are PLACEHOLDERS until Sai supplies them (brief 14).
+ * Leadership: name, title, biography, photograph and LinkedIn URL supplied by Sai.
  * Credentials come from config/credentials.ts; at launch only the company registration is enabled (D16).
- * The story copy is Claude's draft for Sai's review.
+ * Story copy approved by Sai.
  */
 
-const LEADERS = ["P Sai Vignesh", "Mohamed Farid"];
+const LEADERS = [
+  {
+    name: "Sai Vignesh Purushothaman",
+    title: "Founder & Director",
+    photo: "/assets/img/people/sai-vignesh-purushothaman.webp",
+    linkedin: "https://www.linkedin.com/in/vickysp/",
+    bio: "Sai Vignesh Purushothaman is the Founder and Director of IDEANEST X, where he leads the company's strategic direction, business development and technology-driven growth initiatives. He oversees the development of digital products, enterprise software solutions and emerging technology ventures, with a focus on aligning engineering capabilities with business objectives. His leadership emphasises strategic thinking, technical excellence and building scalable, sustainable technology solutions that create long-term value for businesses.",
+  },
+];
 
 const PRINCIPLES = [
   ["Architecture before code", "We decide how a system will work, scale and fail before we commit budget to building it."],
@@ -116,35 +123,27 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* LEADERSHIP: PLACEHOLDER photos, titles, bios and LinkedIn URLs until supplied by Sai. */}
       <section className="section rule-top" aria-labelledby="lead-h">
         <div className="wrap">
-          <SectionHead
-            id="lead-h"
-            kicker="Leadership"
-            title="The people *accountable for delivery*"
-            split
-            lead="Titles, biographies and photographs will be added once confirmed."
-          />
-          <ul className="leaders">
-            {LEADERS.map((name) => (
-              <li key={name} className="leader" data-reveal>
-                <div
-                  className="leader-photo ph-box"
-                  role="img"
-                  aria-label={"Photograph of " + name + " to follow"}
-                >
-                  <span aria-hidden="true">
-                    {name
-                      .split(" ")
-                      .filter((w) => w.length > 1)
-                      .map((w) => w[0])
-                      .join("")}
-                  </span>
-                </div>
+          <SectionHead id="lead-h" kicker="Leadership" title="The people *accountable for delivery*" split />
+          <ul className="leaders leaders--solo">
+            {LEADERS.map((l) => (
+              <li key={l.name} className="leader" data-reveal>
+                <img
+                  className="leader-photo"
+                  src={l.photo}
+                  alt={"Portrait of " + l.name}
+                  width={640}
+                  height={800}
+                  loading="lazy"
+                />
                 <div className="leader-body">
-                  <h3 className="leader-name">{name}</h3>
-                  <Placeholder>photo, title, biography and LinkedIn link</Placeholder>
+                  <h3 className="leader-name">{l.name}</h3>
+                  <p className="kicker">{l.title}, {SITE.legalName}</p>
+                  <p className="leader-bio">{l.bio}</p>
+                  <a className="link" href={l.linkedin} target="_blank" rel="noopener noreferrer">
+                    LinkedIn profile<span className="sr-only"> of {l.name} (opens in a new tab)</span> <Arrow />
+                  </a>
                 </div>
               </li>
             ))}

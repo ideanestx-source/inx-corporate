@@ -1,38 +1,43 @@
 "use client";
 
 import { useConsent } from "@/components/consent/ConsentProvider";
+import { SITE } from "@/config/site";
 
 /**
- * Area map (docs/reference-notes.md section 3.8). Nothing is requested from OpenStreetMap until the visitor
- * has allowed Functional cookies; before that, a card explains what loading it would share. The view covers
- * Chennai and Avadi at area level: exact pins are a placeholder INX can supply (D44).
+ * Office maps (docs/reference-notes.md section 3.8). Nothing is requested from OpenStreetMap until the visitor
+ * has allowed Functional cookies; before that, a card explains what loading it would share. One pinned map
+ * per office in SITE.offices.
  */
-const SRC =
-  "https://www.openstreetmap.org/export/embed.html?bbox=79.98%2C12.98%2C80.34%2C13.2&layer=mapnik";
+const D = 0.012;
+const embed = ({ lat, lon }: { lat: number; lon: number }) =>
+  `https://www.openstreetmap.org/export/embed.html?bbox=${lon - D}%2C${lat - D}%2C${lon + D}%2C${lat + D}&layer=mapnik&marker=${lat}%2C${lon}`;
 
 export function ConsentMap() {
   const { consent, known, save, manage } = useConsent();
   if (known && consent?.functional) {
     return (
       <div className="map">
-        <iframe
-          title="Map of the Chennai area, showing where the INX offices are"
-          src={SRC}
-          loading="lazy"
-          referrerPolicy="no-referrer"
-          sandbox="allow-scripts allow-same-origin"
-        />
-        <p className="map-note">
-          Area map © OpenStreetMap contributors. It shows the Chennai area, not the exact entrances.
-        </p>
+        <div className="map-grid">
+          {SITE.offices.map((o) => (
+            <iframe
+              key={o.label}
+              title={"Map showing the INX " + o.label}
+              src={embed(o.pin)}
+              loading="lazy"
+              referrerPolicy="no-referrer"
+              sandbox="allow-scripts allow-same-origin"
+            />
+          ))}
+        </div>
+        <p className="map-note">Maps © OpenStreetMap contributors.</p>
       </div>
     );
   }
   return (
     <div className="map map--gate">
-      <h3 className="map-h">Show the area map</h3>
+      <h3 className="map-h">Show the office maps</h3>
       <p>
-        The map is provided by OpenStreetMap. Loading it shares your IP address with that service and
+        The maps are provided by OpenStreetMap. Loading them shares your IP address with that service and
         needs Functional cookies. Until you allow them, nothing is requested from it.
       </p>
       <div className="map-actions">
@@ -42,7 +47,7 @@ export function ConsentMap() {
           disabled={!known}
           onClick={() => save({ analytics: consent?.analytics ?? false, functional: true, marketing: consent?.marketing ?? false })}
         >
-          Allow functional cookies and show map
+          Allow functional cookies and show maps
         </button>
         <button type="button" className="btn btn-choice" onClick={manage}>
           Manage preferences

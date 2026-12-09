@@ -1,6 +1,6 @@
 import { LegalPage, legalMeta } from "@/components/page/LegalPage";
 
-/* Legal page: draft text in content/legal.ts, pending legal review. */
+/* Legal page: text in content/legal.ts. */
 export const metadata = legalMeta("accessibility");
 
 export default function Page() {

@@ -18,11 +18,11 @@ import { pageMeta } from "@/lib/seo";
 export const metadata = pageMeta({
   title: "Software Architecture and Engineering Insights",
   description:
-    "Software architecture and engineering insights from INX: multi-tenancy, technical debt, the move from MVP to production, and choosing a delivery model.",
+    "Insights from INX on software architecture, AI and automation, SaaS, integration, security, technical debt and technology strategy for growing businesses.",
   path: "/insights",
 });
 
-/* Newest first. Every article is a migrated draft awaiting Sai's review (D17); the cards say so. */
+/* Newest first. */
 const POSTS = [...INSIGHTS].sort((a, b) => b.published.localeCompare(a.published));
 
 export default function InsightsPage() {
@@ -58,8 +58,6 @@ export default function InsightsPage() {
             </span>
             <span className="lead post-lead-desc">{first.description}</span>
             <span className="post-foot">
-              {/* REVIEW MARKER: remove once Sai approves the article for publication (D17). */}
-              <span className="ph-tag">Draft: pending review by INX</span>
               <span className="post-go">
                 Read the article <Arrow />
               </span>

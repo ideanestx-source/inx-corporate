@@ -2,7 +2,7 @@ import type { IndustryContent } from "./types";
 
 /**
  * Industry pages, joined to config/industries.ts by slug and kept in the same order.
- * Use cases are placeholders until Sai supplies real projects (D11): illustrative scope only.
+ * Use cases are Sai's portfolio entries (D51), each with its evidence status.
  */
 export const INDUSTRY_CONTENT: IndustryContent[] = [
   {
@@ -67,19 +67,22 @@ export const INDUSTRY_CONTENT: IndustryContent[] = [
     caseStudies: ["compliance-saas-performance-remediation"],
     useCases: [
       {
-        title: "Tenant isolation review for a B2B platform",
+        title: "B2B compliance SaaS platform remediation",
+        status: "Client engineering",
         scope:
-          "Illustrative scope: assess how tenant boundaries are enforced across the database, caches and background jobs, then introduce row-level security and automated isolation tests.",
+          "Performance and architecture remediation for a B2B compliance software platform, focused on system structure, maintainability and operational performance.",
       },
       {
-        title: "Usage-based billing for a subscription product",
+        title: "INX Growth OS",
+        status: "Internal product",
         scope:
-          "Illustrative scope: model plans and usage meters, integrate a billing provider, and centralise entitlement checks so pricing changes do not require code changes across the product.",
+          "An integrated internal platform that consolidates operational workflows, growth management, business intelligence and automation into one workspace.",
       },
       {
-        title: "Performance remediation ahead of a growth phase",
+        title: "INX ONE business operations SaaS",
+        status: "Internal product initiative",
         scope:
-          "Illustrative scope: profile the slowest endpoints, restructure queries and indexes, add a caching layer and load tests, and set latency budgets for each critical path.",
+          "Productising an integrated business operations (ERP) platform as a subscription offering, with a defined commercial and payment model. No production deployment or customer adoption is claimed.",
       },
     ],
   },
@@ -141,19 +144,22 @@ export const INDUSTRY_CONTENT: IndustryContent[] = [
     caseStudies: ["dispatch-tracking-platform"],
     useCases: [
       {
-        title: "Route optimisation for a regional fleet",
+        title: "Last-mile dispatch and tracking platform",
+        status: "Client engineering",
         scope:
-          "Illustrative scope: model vehicles, depots, time windows and shift rules, generate daily routes for planner review, and feed planned routes to the driver app.",
+          "An enterprise platform supporting dispatch and tracking workflows, real-time visibility and coordination across last-mile logistics operations.",
       },
       {
-        title: "Driver app with offline proof of delivery",
+        title: "Voice-based inventory capture",
+        status: "Discovery / proposal",
         scope:
-          "Illustrative scope: a cross-platform driver app that captures scans, photos and signatures without connectivity and synchronises job status when the device reconnects.",
+          "Exploring a workflow that converts spoken inventory descriptions into structured records, with item identification and spreadsheet output. At discovery stage; not deployed.",
       },
       {
-        title: "Shipper integration layer for a warehouse operator",
+        title: "Inventory and asset data structuring",
+        status: "Requirements workstream",
         scope:
-          "Illustrative scope: a single integration API that normalises inbound orders from customer portals and files, validates them and routes them into warehouse and dispatch workflows.",
+          "Defining a consistent data model for item descriptions, quantities, departments, locations and dimensions, with validation rules and integration-ready exports. Part of the same discovery.",
       },
     ],
   },
@@ -213,23 +219,7 @@ export const INDUSTRY_CONTENT: IndustryContent[] = [
       "ui-ux-design",
     ],
     caseStudies: [],
-    useCases: [
-      {
-        title: "Unified inventory across store and online channels",
-        scope:
-          "Illustrative scope: consolidate stock positions from warehouse and store systems, publish availability to each channel through events, and add reservation rules for checkout.",
-      },
-      {
-        title: "Order management for a multi-channel retailer",
-        scope:
-          "Illustrative scope: a central order service that receives orders from every channel, orchestrates payment, fulfilment and returns, and exposes order status to customer support.",
-      },
-      {
-        title: "Headless storefront rebuild",
-        scope:
-          "Illustrative scope: replace a templated storefront with a headless front end, keep the existing commerce back end, and design checkout and product pages for speed and accessibility.",
-      },
-    ],
+    useCases: [],
   },
   {
     slug: "hospitality",
@@ -289,19 +279,22 @@ export const INDUSTRY_CONTENT: IndustryContent[] = [
     caseStudies: ["multi-location-platform-consolidation"],
     useCases: [
       {
-        title: "Kitchen display system for a restaurant group",
+        title: "Multi-location F&B operations platform",
+        status: "Client engineering",
         scope:
-          "Illustrative scope: route orders from every channel to kitchen stations, show preparation status to front of house, and record timings for service reporting.",
+          "Disconnected point-of-sale systems and spreadsheet reporting consolidated into a unified, multi-tenant, event-driven operations platform supporting 40+ locations.",
       },
       {
-        title: "Template-based onboarding for new locations",
+        title: "Operational reporting and data consolidation",
+        status: "Client workstream",
         scope:
-          "Illustrative scope: define site templates for menus, staff roles, payment accounts and integrations so a new location is configured by operations rather than engineering.",
+          "A consolidated information layer that standardises location-level operational data for consistent management reporting. A workstream of the platform above.",
       },
       {
-        title: "Recipe costing and stock control",
+        title: "Location onboarding workflow",
+        status: "Client workstream",
         scope:
-          "Illustrative scope: link recipes to stock items, capture counts and wastage per site, and report theoretical against actual consumption at group level.",
+          "A standardised onboarding workflow on the unified platform that reduced new-location onboarding from three weeks to four days. A workstream of the platform above.",
       },
     ],
   },
@@ -367,19 +360,16 @@ export const INDUSTRY_CONTENT: IndustryContent[] = [
     caseStudies: [],
     useCases: [
       {
-        title: "Patient portal with consent controls",
+        title: "Healthcare workflow automation",
+        status: "Solution concept",
         scope:
-          "Illustrative scope: a portal for appointments, results and messaging, with consent recorded per data category and enforced across the portal, its APIs and staff tools.",
+          "Standardising information intake, task routing and operational coordination for administrative workflows, with human oversight retained. A capability concept, not a completed engagement.",
       },
       {
-        title: "FHIR integration layer for a care provider",
+        title: "Healthcare information management application",
+        status: "Solution concept",
         scope:
-          "Illustrative scope: an integration service that maps records from existing systems to FHIR resources, validates them and logs every exchange for audit.",
-      },
-      {
-        title: "Audit trail for an administrative system",
-        scope:
-          "Illustrative scope: introduce an append-only audit store that records every read and change to patient data, with access reports for compliance reviews.",
+          "A modular application for structured non-clinical records, user administration, dashboards and operational workflows. A capability concept, not a live product.",
       },
     ],
   },
@@ -441,19 +431,10 @@ export const INDUSTRY_CONTENT: IndustryContent[] = [
     caseStudies: ["compliance-saas-performance-remediation"],
     useCases: [
       {
-        title: "Automated reconciliation for a payments product",
+        title: "Compliance platform remediation",
+        status: "Client engineering",
         scope:
-          "Illustrative scope: ingest gateway and bank settlement files, match them against the internal ledger, and route unmatched items to an exception queue with a full audit trail.",
-      },
-      {
-        title: "Compliance case management workflow",
-        scope:
-          "Illustrative scope: a workflow for reviews, approvals and evidence capture, with role-based access, configurable rules and an immutable history of each case.",
-      },
-      {
-        title: "Tenant isolation hardening for a financial platform",
-        scope:
-          "Illustrative scope: review data access paths, introduce row-level security and per-tenant encryption keys, and add automated tests that prove isolation on every release.",
+          "Architecture and performance remediation for a B2B compliance software platform, improving system structure, maintainability and operational stability.",
       },
     ],
   },
@@ -515,19 +496,22 @@ export const INDUSTRY_CONTENT: IndustryContent[] = [
     caseStudies: ["document-intelligence-pipeline"],
     useCases: [
       {
-        title: "Contract review assistant for a legal team",
+        title: "AI document intelligence pipeline",
+        status: "Client engineering",
         scope:
-          "Illustrative scope: extract key clauses and obligations from incoming contracts, flag deviations from standard positions, and route every result to a lawyer for review.",
+          "A document intelligence workflow for a professional services organisation, using large language models and retrieval-augmented generation to extract information and support process workflows.",
       },
       {
-        title: "Client onboarding automation for an advisory firm",
+        title: "AI sales intelligence and lead qualification",
+        status: "Internal product",
         scope:
-          "Illustrative scope: collect and classify onboarding documents, extract identity and entity details, and drive approvals and conflict checks through a tracked workflow.",
+          "An automated pipeline that collects business leads, scores prospects with AI, recommends relevant services and drafts outreach for business development.",
       },
       {
-        title: "Knowledge retrieval over firm precedents",
+        title: "INX AIOS multi-agent architecture",
+        status: "Internal R&D",
         scope:
-          "Illustrative scope: index precedents and internal guidance, answer questions with cited sources, and enforce matter-level permissions on every retrieval.",
+          "A multi-agent automation architecture with supervisory, managerial and shared-worker roles, 22 roles in all. Defined as an architecture; production operation is not claimed.",
       },
     ],
   },
@@ -591,23 +575,7 @@ export const INDUSTRY_CONTENT: IndustryContent[] = [
       "training-technical-enablement",
     ],
     caseStudies: [],
-    useCases: [
-      {
-        title: "Preventive maintenance programme on Infor MP2",
-        scope:
-          "Illustrative scope: build the asset register and preventive schedules, standardise work order types and closure codes, and link spare parts usage to each job.",
-      },
-      {
-        title: "ERP rollout for a production plant",
-        scope:
-          "Illustrative scope: map production, inventory and purchasing processes, configure the ERP to match, migrate master data and train plant users before go-live.",
-      },
-      {
-        title: "Supplier and inventory integration",
-        scope:
-          "Illustrative scope: connect purchasing, warehouse and supplier systems so planners see open orders, stock and expected receipts in one place.",
-      },
-    ],
+    useCases: [],
   },
 ];
 

@@ -38,11 +38,12 @@ export default function CaseStudiesPage() {
       <PageHero
         crumbs={[{ name: "Case studies", href: "/case-studies" }]}
         kicker="Case studies"
-        title="Documented results for *our clients*"
+        title="Client engagements and *our own products*"
         lead={
           <p>
-            Each case study sets out the challenge, the approach, the implementation and the outcomes
-            the client recorded. Client names are withheld under confidentiality agreements.
+            Each case study sets out the challenge, the approach, the implementation and the documented
+            outcomes. Client engagements are anonymised; INX&apos;s own engineering and products are
+            labelled as internal work.
           </p>
         }
         actions={
@@ -71,7 +72,7 @@ export default function CaseStudiesPage() {
           <SectionHead
             id="list-h"
             kicker="All case studies"
-            title="Filter by *industry or practice*"
+            title="Filter by *industry, practice or type*"
             lead="More case studies will be published as engagements complete and clients approve the detail."
             split
           />
@@ -81,15 +82,26 @@ export default function CaseStudiesPage() {
             facets={[
               { key: "industry", label: "Industry", options: usedInd.map((i) => ({ slug: i.slug, name: i.name })) },
               { key: "practice", label: "Practice", options: usedPr.map((p) => ({ slug: p.slug, name: p.name })) },
+              {
+                key: "kind",
+                label: "Type",
+                options: [
+                  { slug: "client", name: "Client engagement" },
+                  { slug: "internal", name: "INX internal work" },
+                ],
+              },
             ]}
             items={CASE_STUDIES.map((cs) => ({
               id: cs.slug,
-              tags: { industry: cs.industries, practice: cs.practices },
+              tags: { industry: cs.industries, practice: cs.practices, kind: [cs.kind ? "internal" : "client"] },
               node: <StoryCard cs={cs} reveal={false} />,
             }))}
           />
-          <p className="mt-6 text-[14px] text-muted">
-            Client names are withheld under confidentiality agreements.
+          <p className="mt-6 max-w-[80ch] text-[14px] text-muted">
+            The project summaries presented here include anonymised engineering work and internal product
+            initiatives. Client identities and confidential information are withheld. Project
+            classifications, delivery status and results are stated according to the evidence available
+            and approved for disclosure.
           </p>
         </div>
       </section>

@@ -9,12 +9,12 @@ import { pageMeta } from "@/lib/seo";
 export const metadata = pageMeta({
   title: "INX Offices: Chennai and Avadi, Tamil Nadu",
   description:
-    "INX offices in Chennai and Avadi, Tamil Nadu, India: addresses, the email to use for each kind of enquiry, and an area map that loads only with your consent.",
+    "INX offices in Chennai and Avadi, Tamil Nadu, India: addresses, the email to use for each kind of enquiry, and office maps that load only with your consent.",
   path: "/about/offices",
 });
 
 const openInMaps = (lines: readonly string[]) =>
-  "https://www.openstreetmap.org/search?query=" + encodeURIComponent(lines.join(", "));
+  "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(lines.join(", "));
 
 export default function OfficesPage() {
   return (
@@ -63,7 +63,7 @@ export default function OfficesPage() {
                 <p className="office-meta">
                   <a href={"mailto:" + SITE.emails.general}>{SITE.emails.general}</a>
                   <a href={openInMaps(o.lines)} target="_blank" rel="noopener noreferrer">
-                    Find on OpenStreetMap<span className="sr-only"> (opens in a new tab)</span>
+                    Open in Google Maps<span className="sr-only"> (opens in a new tab)</span>
                   </a>
                 </p>
               </li>
@@ -71,7 +71,6 @@ export default function OfficesPage() {
           </ul>
 
           <div className="mt-10">
-            {/* PLACEHOLDER: exact building pins and office photographs, to be supplied by INX. */}
             <ConsentMap />
           </div>
         </div>

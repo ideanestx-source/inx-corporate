@@ -75,6 +75,9 @@ export const HIRE_SPEC: Spec = {
 
 export const INTEREST_OPTIONS = [
   "General application",
+  "Business development and sales",
+  "Presales and solution consulting",
+  "Human resources",
   "Software engineering",
   "Quality engineering",
   "Data and AI",

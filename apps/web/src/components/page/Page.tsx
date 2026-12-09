@@ -188,16 +188,6 @@ export function SectionHead({
   );
 }
 
-/** Visible marker for content INX has not yet supplied. Always pair with a code comment at the call site. */
-export function Placeholder({ children }: { children?: ReactNode }) {
-  return (
-    <span className="ph-tag">
-      Placeholder: to be supplied by INX
-      {children ? <span className="ph-note"> · {children}</span> : null}
-    </span>
-  );
-}
-
 /** Numbered point cards (problems, deliverables, challenges). */
 export function PointGrid({
   items,
@@ -309,22 +299,24 @@ export function StoryCard({
       data-reveal={reveal || undefined}
       style={v("--d", delay + "ms")}
     >
-      <span className="story-eyebrow">{cs.industryLabel}</span>
+      <span className="story-eyebrow">{cs.kind ? cs.kind + " · " + cs.industryLabel : cs.industryLabel}</span>
       <span className="story-figure" data-count>
         {cs.headline.figure}
       </span>
       <span className="story-measure">{cs.headline.measure}</span>
-      <span className="story-bars">
-        {(["before", "after"] as const).map((k) => (
-          <span key={k} className={"sbar sbar--" + k}>
-            <span className="sbar-k">{k === "before" ? "Before" : "After"}</span>
-            <span className="sbar-track">
-              <span className="sbar-fill" style={v("--w", cs.headline[k][1] + "%")} />
+      {cs.headline.before && cs.headline.after && (
+        <span className="story-bars">
+          {([["Before", cs.headline.before], ["After", cs.headline.after]] as const).map(([k, [val, w]]) => (
+            <span key={k} className={"sbar sbar--" + k.toLowerCase()}>
+              <span className="sbar-k">{k}</span>
+              <span className="sbar-track">
+                <span className="sbar-fill" style={v("--w", w + "%")} />
+              </span>
+              <span className="sbar-v">{val}</span>
             </span>
-            <span className="sbar-v">{cs.headline[k][0]}</span>
-          </span>
-        ))}
-      </span>
+          ))}
+        </span>
+      )}
       <span className="story-title">{cs.cardTitle}</span>
       <span className="story-go">
         Read the case study <Arrow />
@@ -434,7 +426,7 @@ export function Prose({ blocks }: { blocks: Block[] }) {
   );
 }
 
-/** Insight card: category chip, mono meta, serif title, clamped description, draft marker (D17). */
+/** Insight card: category chip, mono meta, serif title, clamped description. */
 export function InsightCard({ post }: { post: Insight }) {
   return (
     <Link className="post spot" href={"/insights/" + post.slug}>
@@ -445,8 +437,6 @@ export function InsightCard({ post }: { post: Insight }) {
       <span className="post-title">{post.title}</span>
       <span className="post-desc">{post.description}</span>
       <span className="post-foot">
-        {/* REVIEW MARKER: remove once Sai approves the article for publication (D17). */}
-        <span className="ph-tag">Draft: pending review by INX</span>
         <span className="pcard-go" aria-hidden="true">
           →
         </span>

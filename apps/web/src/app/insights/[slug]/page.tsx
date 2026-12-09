@@ -17,10 +17,7 @@ import { PRACTICES } from "@/config/practices";
 import { getInsight, INSIGHTS } from "@/content/insights";
 import { abs, articleLd, pageMeta } from "@/lib/seo";
 
-/*
- * Insights article. Migrated from the live site and rewritten; every article is a DRAFT awaiting
- * Sai's review (D17), marked visibly beside the text until approved.
- */
+/* Insights article (approved by Sai, D55). */
 
 export function generateStaticParams() {
   return INSIGHTS.map((p) => ({ slug: p.slug }));
@@ -75,8 +72,6 @@ export default async function InsightPage({ params }: PageProps<"/insights/[slug
       <section className="section" aria-label="Article">
         <div className="wrap article">
           <aside className="article-aside">
-            {/* REVIEW MARKER: remove once Sai approves the article for publication (D17). */}
-            <span className="ph-tag">Draft: pending review by INX</span>
             {practices.length > 0 && (
               <div className="article-box">
                 <p className="phase-k">Related practices</p>

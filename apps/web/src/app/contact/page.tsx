@@ -1,5 +1,5 @@
 import { ContactForm } from "@/components/forms/ContactForm";
-import { PageHero, Placeholder } from "@/components/page/Page";
+import { PageHero } from "@/components/page/Page";
 import { SectionBar } from "@/components/page/Modules";
 import { PageFx } from "@/components/site/PageFx";
 import { SITE } from "@/config/site";
@@ -15,7 +15,7 @@ export const metadata = pageMeta({
 
 /*
  * Contact (brief section 8). No phone number anywhere (D9). The 30-minute discovery call link is a
- * PLACEHOLDER until Sai supplies the Zoho Bookings URL (SITE.bookingUrl).
+ * Discovery call: Zoho Bookings link in SITE.bookingUrl.
  */
 
 const EMAILS = [
@@ -64,27 +64,14 @@ export default function ContactPage() {
               <p className="mt-3 text-[15px] text-[#c9c8d2]">
                 A short call to understand your goals, constraints and timeline, with no obligation.
               </p>
-              {SITE.bookingUrl ? (
-                <a
-                  className="btn btn-primary btn-sm mt-6"
-                  href={SITE.bookingUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Book a discovery call
-                </a>
-              ) : (
-                <div className="mt-6 grid justify-items-start gap-3">
-                  {/* PLACEHOLDER: booking link to be supplied by INX (Zoho Bookings, brief section 14). */}
-                  <span
-                    className="btn btn-primary btn-sm pointer-events-none opacity-60"
-                    aria-disabled="true"
-                  >
-                    Book a discovery call
-                  </span>
-                  <Placeholder>booking link</Placeholder>
-                </div>
-              )}
+              <a
+                className="btn btn-primary btn-sm mt-6"
+                href={SITE.bookingUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Book a discovery call<span className="sr-only"> (opens Zoho Bookings in a new tab)</span>
+              </a>
             </div>
 
             <div className="contact-box">

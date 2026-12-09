@@ -2,19 +2,19 @@ import { CareersForm } from "@/components/forms/CareersForm";
 import Link from "next/link";
 import { FilterGrid } from "@/components/page/FilterGrid";
 import { SectionBar } from "@/components/page/Modules";
-import { Arrow, CtaBand, Faq, PageHero, Placeholder, PointGrid, SectionHead } from "@/components/page/Page";
+import { Arrow, CtaBand, Faq, PageHero, PointGrid, SectionHead, Steps } from "@/components/page/Page";
 import { PageFx } from "@/components/site/PageFx";
 import { OPEN_ROLES } from "@/content/roles";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
-  title: "Careers at INX: Software Engineering Jobs in Chennai",
+  title: "Careers at INX: Jobs in Chennai, Tamil Nadu",
   description:
-    "Software engineering jobs in Chennai at INX: architecture-first delivery, senior-led code review and documented work. See open roles or apply in general.",
+    "Careers at INX in Chennai: open roles in business development, sales, presales and HR, a clear eight-step hiring process, and general applications.",
   path: "/careers",
 });
 
-/* Careers (brief section 8). Culture copy is Claude's draft for Sai's review. Open roles: PLACEHOLDER. */
+/* Careers (brief section 8). Culture copy approved by Sai; roles and hiring process supplied by Sai (D54). */
 
 const CULTURE = [
   {
@@ -33,6 +33,17 @@ const CULTURE = [
     title: "Real production systems",
     body: "The work spans software, AI and enterprise platforms in production for clients across industries, with outcomes that are measured.",
   },
+];
+
+const HIRING = [
+  { title: "Apply", body: "Submit your application." },
+  { title: "Screening", body: "Profile and eligibility review." },
+  { title: "HR discussion", body: "Initial conversation." },
+  { title: "Assessment", body: "Role-specific evaluation." },
+  { title: "Interview", body: "Technical or functional discussion." },
+  { title: "Final review", body: "Management evaluation." },
+  { title: "Offer", body: "Compensation and offer." },
+  { title: "Onboarding", body: "Joining and orientation." },
 ];
 
 export default function CareersPage() {
@@ -77,7 +88,6 @@ export default function CareersPage() {
         </div>
       </section>
 
-      {/* OPEN ROLES: PLACEHOLDER until Sai supplies current openings. */}
       <section id="roles" className="section dark" aria-labelledby="roles-h">
         <div className="wrap">
           <SectionHead
@@ -115,13 +125,7 @@ export default function CareersPage() {
             />
           ) : (
             <div className="roles-empty">
-              {/* OPEN ROLES: PLACEHOLDER until INX supplies current openings (content/roles.ts OPEN_ROLES). */}
-              <Placeholder>current open roles</Placeholder>
-              <p>
-                Open positions will be listed here with location, experience and the team you would
-                join, and you will be able to filter them. In the meantime, send a general application
-                below.
-              </p>
+              <p>There are no open positions right now. A general application is always welcome.</p>
               <a className="link text-white" href="#apply">
                 Send a general application <Arrow />
               </a>
@@ -130,7 +134,21 @@ export default function CareersPage() {
         </div>
       </section>
 
-      <section id="apply" className="section" aria-labelledby="apply-h">
+      <section id="hiring" className="section" aria-labelledby="hire-h">
+        <div className="wrap duo">
+          <div className="duo-head">
+            <SectionHead
+              id="hire-h"
+              kicker="How we hire"
+              title="A clear, *role-specific* process"
+              lead="We follow a role-specific recruitment process designed to understand each candidate's skills, experience and suitability for the position. Candidates whose profile aligns with the role requirements will be contacted by our recruitment team, and further details are shared during the process."
+            />
+          </div>
+          <Steps items={HIRING} />
+        </div>
+      </section>
+
+      <section id="apply" className="section rule-top" aria-labelledby="apply-h">
         <div className="wrap duo">
           <div className="duo-head">
             <SectionHead
@@ -156,8 +174,8 @@ export default function CareersPage() {
             items={[
               { q: "Can I apply if no role matches?", a: "Yes. A general application is always welcome, including for internships. Choose the area closest to your work." },
               { q: "How should I share my CV?", a: "Upload a PDF, DOC or DOCX file of up to 5 MB, or paste a link to it. A link to your LinkedIn profile or portfolio is required." },
-              { q: "What happens after I apply?", a: "We read every application and reply if there is a suitable opening. Applications are used only for recruitment; see our privacy notice." },
-              { q: "Where would I work?", a: "INX has offices in Chennai and Avadi, Tamil Nadu. Each role states its location." },
+              { q: "What happens after I apply?", a: "Our recruitment team reviews every application and contacts candidates whose profile aligns with the role requirements. Applications are used only for recruitment; see our privacy notice." },
+              { q: "Where would I work?", a: "Current openings are full-time and on-site in Chennai, Tamil Nadu. Each role states its location and work arrangement." },
             ]}
           />
         </div>

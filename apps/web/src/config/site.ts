@@ -22,14 +22,18 @@ export const SITE = {
   },
   offices: [
     {
-      label: "Chennai office",
+      label: "Registered office, Chennai",
+      /** OpenStreetMap pin: Spencer Plaza building. */
+      pin: { lat: 13.0615837, lon: 80.2609416 },
       lines: [
         "S101, 769, Suite No. 429, Spencer Plaza, 2nd Floor",
         "Anna Road, Chennai, Tamil Nadu 600002, India",
       ],
     },
     {
-      label: "Avadi office",
+      label: "Operational office, Avadi",
+      /** OpenStreetMap pin: Thirumullaivoyal locality (the building itself is not mapped in OpenStreetMap). */
+      pin: { lat: 13.1327622, lon: 80.1315317 },
       lines: [
         "60A, 1st Floor, CTH Road, Thirumullaivoyal, Ambattur",
         "Avadi, Tamil Nadu 600062, India",
@@ -42,11 +46,8 @@ export const SITE = {
     { value: 5, suffix: "", label: "Mobile titles on Google Play" },
     { value: 4, suffix: "+", label: "Industries served" },
   ],
-  /**
-   * 30-minute discovery call (Zoho Bookings, brief section 14). PLACEHOLDER: null until Sai supplies the
-   * URL; /contact shows a visible placeholder while this is null.
-   */
-  bookingUrl: null as string | null,
+  /** 30-minute discovery call on Zoho Bookings (brief section 14). Opens in a new tab: no third-party script. */
+  bookingUrl: "https://ideanestxprivatelimited.zohobookings.in/#/ProjectDiscovery",
   sister: {
     games: { label: "INX Games", href: "https://games.ideanestx.com" },
     store: { label: "INX Store", href: "https://store.ideanestx.com" },
