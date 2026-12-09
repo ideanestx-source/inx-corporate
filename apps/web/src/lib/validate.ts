@@ -29,6 +29,8 @@ export type FieldRule = {
   min?: number;
   /** Allowed values for a select. */
   oneOf?: readonly string[];
+  /** Required only when another field has this value (e.g. budget only for a project enquiry). */
+  requiredWhen?: { field: string; equals: string };
 };
 
 export type Spec = Record<string, FieldRule>;
@@ -49,15 +51,23 @@ export function validate(data: FormData, spec: Spec): Validated {
     // Strip control characters (keeping newlines and tabs in long text) before any other check.
     const clean =
       typeof raw === "string"
-        ? raw.replace(rule.kind === "long" ? /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g : /[\u0000-\u001f\u007f]/g, "")
+        ? raw.replace(
+            rule.kind === "long"
+              ? /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g
+              : /[\u0000-\u001f\u007f]/g,
+            "",
+          )
         : "";
     const v = clean.trim();
     values[name] = v;
     const max = rule.max ?? (rule.kind === "long" ? 4000 : rule.kind === "url" ? 320 : 200);
     const label = rule.label.toLowerCase();
     if (!v) {
-      if (rule.required)
-        errors[name] = rule.oneOf ? `Select ${article(label)}${label}.` : `Enter ${article(label)}${label}.`;
+      const w = rule.requiredWhen;
+      if (rule.required || (w && data.get(w.field) === w.equals))
+        errors[name] = rule.oneOf
+          ? `Select ${article(label)}${label}.`
+          : `Enter ${article(label)}${label}.`;
       continue;
     }
     if (v.length > max) errors[name] = `${rule.label} must be ${max} characters or fewer.`;
@@ -69,7 +79,8 @@ export function validate(data: FormData, spec: Spec): Validated {
       errors[name] = "Enter a full web address, starting with https://.";
     else if (rule.kind === "date" && !DATE.test(v)) errors[name] = "Enter a valid date.";
     else if (rule.kind === "number" && !/^\d{1,3}$/.test(v)) errors[name] = "Enter a whole number.";
-    else if (rule.oneOf && !rule.oneOf.includes(v)) errors[name] = `Select ${article(label)}${label}.`;
+    else if (rule.oneOf && !rule.oneOf.includes(v))
+      errors[name] = `Select ${article(label)}${label}.`;
   }
   return { values, errors };
 }

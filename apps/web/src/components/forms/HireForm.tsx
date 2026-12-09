@@ -12,28 +12,40 @@ import {
   SENIORITY_OPTIONS,
   TIMEZONE_OPTIONS,
 } from "@/lib/formSpecs";
-import { Field, FormStatus, Honeypot, Sent, Submit, Turnstile, labelsOf } from "./Fields";
+import {
+  EnquirySent,
+  Field,
+  FormStatus,
+  Honeypot,
+  Submit,
+  Turnstile,
+  labelsOf,
+  useIdempotent,
+} from "./Fields";
 
 const F = "hire";
 
 /** "Hire engineers" (brief section 7): role, seniority, number of people, start date, duration, timezone. */
 export function HireForm() {
-  const [state, action] = useActionState(submitHire, IDLE);
+  const [state, dispatch] = useActionState(submitHire, IDLE);
+  const action = useIdempotent(dispatch);
 
-  if (state.status === "sent") {
-    return (
-      <Sent>
-        <p className="form-sent-title">Thank you. Your requirement has been sent.</p>
-        <p>We reply within one business day to confirm the brief and next steps.</p>
-      </Sent>
-    );
-  }
+  if (state.status === "sent") return <EnquirySent state={state} what="requirement" />;
 
   return (
     <form action={action} className="form" noValidate>
       <p className="form-note field-wide">All fields are required unless marked optional.</p>
       <FormStatus form={F} state={state} labels={labelsOf(HIRE_SPEC)} />
-      <Field form={F} state={state} name="role" label="Role" as="select" options={ROLE_OPTIONS} required wide />
+      <Field
+        form={F}
+        state={state}
+        name="role"
+        label="Role"
+        as="select"
+        options={ROLE_OPTIONS}
+        required
+        wide
+      />
       <Field
         form={F}
         state={state}
@@ -83,7 +95,14 @@ export function HireForm() {
         required
       />
       <Field form={F} state={state} name="name" label="Full name" required autoComplete="name" />
-      <Field form={F} state={state} name="company" label="Company" required autoComplete="organization" />
+      <Field
+        form={F}
+        state={state}
+        name="company"
+        label="Company"
+        required
+        autoComplete="organization"
+      />
       <Field
         form={F}
         state={state}

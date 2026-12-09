@@ -1,5 +1,6 @@
 import { PRACTICES } from "@/config/practices";
 import { ROLE_NAMES } from "@/content/roles";
+import type { Outcome } from "./enquiryCore";
 import type { Spec } from "./validate";
 
 /**
@@ -30,14 +31,18 @@ export const TIMELINE_OPTIONS = [
   "Exploring options",
 ] as const;
 
+export const ENQUIRY_TYPE_OPTIONS = ["Project", "Partnership", "Other"] as const;
+const IF_PROJECT = { field: "enquiryType", equals: "Project" };
+
 export const CONTACT_SPEC: Spec = {
+  enquiryType: { label: "Enquiry type", required: true, oneOf: ENQUIRY_TYPE_OPTIONS },
   name: { label: "Full name", required: true, max: 120 },
   company: { label: "Company", max: 160 },
   email: { label: "Work email", required: true, kind: "email" },
-  service: { label: "Service needed", required: true, oneOf: SERVICE_OPTIONS },
-  budget: { label: "Budget range", required: true, oneOf: BUDGET_OPTIONS },
-  timeline: { label: "Timeline", required: true, oneOf: TIMELINE_OPTIONS },
-  message: { label: "Project details", required: true, kind: "long", min: 20 },
+  service: { label: "Service needed", requiredWhen: IF_PROJECT, oneOf: SERVICE_OPTIONS },
+  budget: { label: "Budget range", requiredWhen: IF_PROJECT, oneOf: BUDGET_OPTIONS },
+  timeline: { label: "Timeline", requiredWhen: IF_PROJECT, oneOf: TIMELINE_OPTIONS },
+  message: { label: "Message", required: true, kind: "long", min: 20 },
 };
 
 export const SENIORITY_OPTIONS = ["Mid-level", "Senior", "Lead or architect"] as const;
@@ -103,6 +108,9 @@ export type FormState = {
   message?: string;
   errors?: Record<string, string>;
   values?: Record<string, string>;
+  /** Contact and hire enquiries: the reference and what actually happened (lib/enquiryCore.ts outcome). */
+  enquiryId?: string;
+  outcome?: Outcome;
 };
 
 export const IDLE: FormState = { status: "idle" };

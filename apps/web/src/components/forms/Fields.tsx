@@ -3,6 +3,7 @@
 import Script from "next/script";
 import { useEffect, useRef, type ReactNode } from "react";
 import { useFormStatus } from "react-dom";
+import { SITE } from "@/config/site";
 import type { FormState } from "@/lib/formSpecs";
 
 /**
@@ -194,6 +195,45 @@ export function Sent({ children }: { children: ReactNode }) {
       <div>{children}</div>
     </div>
   );
+}
+
+/** Contact and hire result: says only what happened (saved, reached the team, or both) and the reference. */
+export function EnquirySent({ state, what }: { state: FormState; what: string }) {
+  const title =
+    state.outcome === "delivered"
+      ? `Thank you. Your ${what} has reached our team.`
+      : state.outcome === "saved"
+        ? `Thank you. Your ${what} has been saved.`
+        : `Thank you. Your ${what} has been received.`;
+  return (
+    <Sent>
+      <p className="form-sent-title">{title}</p>
+      <p>
+        Your reference is <strong>{state.enquiryId}</strong>. We aim to reply within one business
+        day.
+        {state.outcome !== "complete" && (
+          <>
+            {" "}
+            If you have not heard from us by then, email{" "}
+            <a className="link" href={`mailto:${SITE.emails.general}`}>
+              {SITE.emails.general}
+            </a>{" "}
+            and quote your reference.
+          </>
+        )}
+      </p>
+    </Sent>
+  );
+}
+
+/** One key per form visit, sent with every submit, so a double submit or a retry is stored only once. */
+export function useIdempotent(action: (data: FormData) => void) {
+  const key = useRef<string | null>(null);
+  return (data: FormData) => {
+    key.current ??= crypto.randomUUID();
+    data.set("idem", key.current);
+    action(data);
+  };
 }
 
 export const labelsOf = (spec: Record<string, { label: string }>) =>

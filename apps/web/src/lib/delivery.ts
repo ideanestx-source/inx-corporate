@@ -10,7 +10,8 @@ import "server-only";
  * pretends a message was sent.
  */
 
-export type Delivery = { ok: true } | { ok: false; reason: "not-connected" | "failed" };
+export type Delivery =
+  { ok: true; id?: string } | { ok: false; reason: "not-connected" | "failed" };
 export type Attachment = { filename: string; content: string };
 
 export const turnstileEnabled = () =>
@@ -36,6 +37,8 @@ const RESEND_ERRORS = [
   "invalid_from_address",
   "invalid_access",
   "validation_error",
+  "invalid_idempotent_request",
+  "concurrent_idempotent_requests",
   "missing_required_field",
   "invalid_parameter",
   "invalid_attachment",
@@ -139,6 +142,10 @@ export async function sendEmail(
     fields: [label: string, value: string][];
     to?: string;
     attachments?: Attachment[];
+    /** Plain-text body; defaults to the fields as "Label:\nValue" blocks. */
+    text?: string;
+    /** Resend Idempotency-Key: a retry with the same key never sends a second email. */
+    idempotencyKey?: string;
   },
   ref?: string,
 ): Promise<Delivery> {
@@ -150,12 +157,17 @@ export async function sendEmail(
     vercelEnv: process.env.VERCEL_ENV ?? null,
   });
   if (!key) return { ok: false, reason: "not-connected" };
-  const text = input.fields.map(([k, v]) => `${k}:\n${v || "(not provided)"}`).join("\n\n");
+  const text =
+    input.text ?? input.fields.map(([k, v]) => `${k}:\n${v || "(not provided)"}`).join("\n\n");
   try {
     diag(ref, "resend.request", { attachments: input.attachments?.length ?? 0 });
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
-      headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+      headers: {
+        Authorization: `Bearer ${key}`,
+        "Content-Type": "application/json",
+        ...(input.idempotencyKey ? { "Idempotency-Key": input.idempotencyKey } : {}),
+      },
       body: JSON.stringify({
         from: process.env.FORMS_FROM_EMAIL ?? "INX website <forms@ideanestx.com>",
         to: [input.to ?? process.env.FORMS_TO_EMAIL ?? "contact@ideanestx.com"],
@@ -165,11 +177,12 @@ export async function sendEmail(
         ...(input.attachments?.length ? { attachments: input.attachments } : {}),
       }),
       cache: "no-store",
+      signal: AbortSignal.timeout(8000),
     });
+    // The raw Resend message is never logged: only the email id and an allowlisted error name.
+    const body = (await res.json().catch(() => ({}))) as { id?: unknown; name?: unknown };
+    const id = typeof body.id === "string" && /^[0-9a-f-]{36}$/i.test(body.id) ? body.id : null;
     if (ref) {
-      // Body read only for diagnostics; the raw Resend message is never logged.
-      const body = (await res.json().catch(() => ({}))) as { id?: unknown; name?: unknown };
-      const id = typeof body.id === "string" && /^[0-9a-f-]{36}$/i.test(body.id) ? body.id : null;
       diag(ref, "resend.response", {
         httpStatus: res.status,
         ok: res.ok,
@@ -177,7 +190,11 @@ export async function sendEmail(
         errorName: res.ok ? null : allow(body.name, RESEND_ERRORS),
       });
     }
-    return res.ok ? { ok: true } : { ok: false, reason: "failed" };
+    // 409 invalid_idempotent_request: this key already sent an email (a retry whose body changed), so it is
+    // delivered. A concurrent-request 409 stays a failure and is retried.
+    const already =
+      input.idempotencyKey && res.status === 409 && body.name === "invalid_idempotent_request";
+    return res.ok || already ? { ok: true, id: id ?? undefined } : { ok: false, reason: "failed" };
   } catch (e) {
     // Thrown before any response: e.g. an invalid character in the Authorization header, or network.
     diag(ref, "resend.threw", thrown(e));
