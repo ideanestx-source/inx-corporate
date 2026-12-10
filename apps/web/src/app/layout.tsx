@@ -7,7 +7,7 @@ import { JsonLd } from "@/components/page/Page";
 import { Footer } from "@/components/shell/Footer";
 import { Header } from "@/components/shell/Header";
 import { ALLOW_INDEXING, SITE } from "@/config/site";
-import { organizationLd } from "@/lib/seo";
+import { HOME_DESCRIPTION, HOME_TITLE, organizationLd } from "@/lib/seo";
 import "./globals.css";
 
 /*
@@ -24,13 +24,12 @@ const serif = Newsreader({
 const sans = Manrope({ subsets: ["latin"], variable: "--font-manrope", display: "swap" });
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jbmono", display: "swap" });
 
-const TITLE = "INX: technology consulting and engineering, architecture first";
+const TITLE = HOME_TITLE;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: { default: TITLE, template: "%s | INX" },
-  description:
-    "INX is a Chennai technology consulting and engineering firm. We design the architecture first, then deliver senior-led software, AI and enterprise systems.",
+  description: HOME_DESCRIPTION,
   // PREVIEW SAFETY: keep the preview out of search engines until Sai says go live (phase 9).
   robots: { index: ALLOW_INDEXING, follow: ALLOW_INDEXING },
   openGraph: {
@@ -53,7 +52,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body>
         <JsonLd data={organizationLd()} />
-        <ConsentProvider gaId={process.env.NEXT_PUBLIC_GA_ID}>
+        {/* GA4 on Production only: Preview and Development share the ID but must never send events to it. */}
+        <ConsentProvider gaId={process.env.VERCEL_ENV === "production" ? process.env.NEXT_PUBLIC_GA_ID : undefined}>
           <Header />
           <main id="main" tabIndex={-1}>
             {children}

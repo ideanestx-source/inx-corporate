@@ -40,6 +40,23 @@ export function pageMeta(input: {
 
 export const ORG_ID = abs("/#organization");
 
+export const HOME_TITLE = "INX: technology consulting and engineering, architecture first";
+export const HOME_DESCRIPTION =
+  "INX is a Chennai technology consulting and engineering firm. We design the architecture first, then deliver senior-led software, AI and enterprise systems.";
+
+/** Homepage only: gives search engines the site name (INX) and its longer form. */
+export function websiteLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": abs("/#website"),
+    name: SITE.name,
+    alternateName: "IDEANEST X",
+    url: SITE.url,
+    publisher: { "@id": ORG_ID },
+  };
+}
+
 export function organizationLd() {
   return {
     "@context": "https://schema.org",
