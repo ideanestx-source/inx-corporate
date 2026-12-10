@@ -15,7 +15,8 @@ import { TechOrbit } from "@/components/site/TechOrbit";
 import { ParticleField } from "@/components/site/ParticleField";
 import { NewsletterForm } from "@/components/forms/NewsletterForm";
 import { Carousel } from "@/components/page/Carousel";
-import { InsightCard, StoryCard } from "@/components/page/Page";
+import { InsightCard, JsonLd, StoryCard } from "@/components/page/Page";
+import { HOME_DESCRIPTION, HOME_TITLE, pageMeta, websiteLd } from "@/lib/seo";
 import { AskButton } from "@/components/shell/ShellButtons";
 import { SITE } from "@/config/site";
 import { CLIENT_CASES } from "@/content/caseStudies";
@@ -24,8 +25,8 @@ import { INDUSTRIES, INDUSTRY_PHOTO } from "@/config/industries";
 import { PracticeAtlas } from "@/components/site/PracticeAtlas";
 import { TECH_STACK } from "@/config/techstack";
 
-/* Homepage keeps the layout's default title; it only adds its canonical URL (brief section 11). */
-export const metadata = { alternates: { canonical: "/" } };
+/* Homepage: the layout's default title and description, plus canonical and og:url (brief section 11). */
+export const metadata = pageMeta({ title: HOME_TITLE, description: HOME_DESCRIPTION, path: "/" });
 
 /*
  * Homepage (brief section 5). Every figure is real: the proof numbers come from Sai (D6) and the
@@ -125,6 +126,7 @@ const WAVES = [
 export default function Home() {
   return (
     <>
+      <JsonLd data={websiteLd()} />
       <PageFx />
 
       {/* HERO */}
