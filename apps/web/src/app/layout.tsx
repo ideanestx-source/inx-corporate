@@ -52,7 +52,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body>
         <JsonLd data={organizationLd()} />
-        <ConsentProvider gaId={process.env.NEXT_PUBLIC_GA_ID}>
+        {/* GA4 on Production only: Preview and Development share the ID but must never send events to it. */}
+        <ConsentProvider gaId={process.env.VERCEL_ENV === "production" ? process.env.NEXT_PUBLIC_GA_ID : undefined}>
           <Header />
           <main id="main" tabIndex={-1}>
             {children}
